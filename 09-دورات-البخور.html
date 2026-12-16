@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دورات البخور في القداس</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the teal ground of part 2; a top-view church map is the playing board. */
+:root{
+  color-scheme:dark;
+  --night:#0f2a2c; --night-2:#1f4f52; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --pc:#e4572e; --xc:#2f9e6a; --gc:#7b4fc9;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse .el,.open .el{font-family:var(--body);display:inline;font-size:inherit;color:inherit;opacity:1}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.big.soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9b48a;border:3px solid var(--crust)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.chip:focus-visible,.way:focus-visible,.seg button:focus-visible,nav button:focus-visible,.dots button:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+
+/* the map */
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:start}
+.map{display:block;width:100%;max-width:340px;height:auto;margin:6px auto 8px;border-radius:18px;touch-action:manipulation}
+#ex [data-k]{cursor:pointer}
+.h{opacity:0;transition:opacity .3s}
+.f-altar .h-altar,.f-iconos .h-iconos,.f-gospel .h-gospel,.f-front .h-front,.f-nave .h-nave{opacity:.35}
+.hl-altar .h-altar,.hl-iconos .h-iconos,.hl-gospel .h-gospel,.hl-front .h-front,.hl-nave .h-nave{opacity:1;animation:glow .8s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 5px #ff7a3d)}}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(13px,3.4vw,16px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+.whiff{animation:whiff 1.8s forwards;transform-box:fill-box;transform-origin:center}
+@keyframes whiff{from{opacity:.9}to{opacity:0;transform:scale(2.4)}}
+
+/* rounds */
+.rname{font-family:var(--display);font-size:clamp(24px,6vw,32px);text-align:center;margin:0 0 4px}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.way{border:4px solid var(--crust);border-radius:16px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.25;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.way svg{width:100%;max-width:110px;height:auto;display:block}
+.way.bad{background:#fde3df;border-color:var(--no)}
+.way.ok{background:#dff5e8;border-color:var(--ok)}
+.way:disabled{cursor:default}
+.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:800;font-size:16px;margin:0 0 6px}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;vertical-align:middle;margin-left:4px}
+.legend span{opacity:.3}
+.legend span.on{opacity:1}
+
+/* draw */
+.seg{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.seg button{font-family:var(--display);font-size:clamp(18px,4.6vw,22px);min-height:48px;border-radius:14px;border:3px solid var(--crust);background:#fff;color:var(--ink);padding:4px 14px 0;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--star);border-color:var(--ink)}
+.seg button.ok::after{content:' ✓';color:var(--ok)}
+.seg button.on.ok::after{color:#8fe3b5}
+#pad{touch-action:none;cursor:crosshair}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:600px){.board{grid-template-columns:1fr}}
+@media (max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">دورات البخور في القداس<small>الدرس 9 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore the map -->
+    <section data-step>
+      <h2>خريطة المشاوير 🗺️</h2>
+      <p class="lead">أبونا مش بيبخّر مرة واحدة: كل دورة بخور ليها <b>وقت</b> و<b>مشوار</b> مختلف. <span class="hint">الأول اعرف الأماكن: اضغط على الخريطة، فيه 5.</span></p>
+      <svg class="map" id="ex" viewBox="0 0 400 620" aria-label="خريطة الكنيسة من فوق، اضغط على أجزائها"></svg>
+      <div class="chips" id="chips"></div>
+      <div class="say" id="say0">دوّر على الـ 5 أماكن…</div>
+      <div class="verse" id="v0" hidden>«فصعد دخان البخور مع صلوات القديسين<span class="el">…</span> أمام الله»<span>رؤيا 8: 4</span></div>
+    </section>
+
+    <!-- 1: pick the path -->
+    <section data-step hidden>
+      <h2>أبونا هيلف فين؟ 🔄</h2>
+      <div class="board">
+        <div>
+          <div class="legend" id="legend"><span data-r="P"><i style="background:var(--pc)"></i>البولس</span><span data-r="X"><i style="background:var(--xc)"></i>الإبركسيس</span><span data-r="G"><i style="background:var(--gc)"></i>الإنجيل</span></div>
+          <svg class="map" id="walk" viewBox="0 0 400 620" aria-label="الكاهن بيلف بالشورية في الكنيسة"></svg>
+        </div>
+        <div>
+          <p class="hint" id="rcount" style="text-align:center;margin:0"></p>
+          <div class="rname" id="rname"></div>
+          <p class="lead" style="text-align:center">اختار المشوار الصح 👇</p>
+          <div class="ways" id="ways"></div>
+          <div class="row" style="margin-top:12px"><button class="big" id="nextR" hidden>الدورة اللي بعدها ⬅</button></div>
+        </div>
+      </div>
+      <div class="say" id="say1" style="margin-top:12px"></div>
+    </section>
+
+    <!-- 2: draw it -->
+    <section data-step hidden>
+      <h2>ارسم مشوار أبونا ✏️</h2>
+      <p class="lead">اختار الدورة، وارسم المشوار بصباعك على الخريطة.</p>
+      <div class="seg" id="seg"><button data-r="P" class="on">البولس</button><button data-r="X">الإبركسيس</button><button data-r="G">الإنجيل</button></div>
+      <svg class="map" id="pad" viewBox="0 0 400 620" aria-label="خريطة الكنيسة، ارسم عليها"></svg>
+      <div class="row"><button class="big" id="check">خلصت ✔</button><button class="big soft" id="wipe">امسح 🧽</button></div>
+      <div class="say" id="say2" style="margin-top:12px"></div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> في القداس الجاي، تابع أبونا بعينك وهو بيبخّر: دي دورة أنهي؟ ولما يعدّي جنبك، قول في قلبك صلاة صغيرة تطلع مع البخور.</div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+
+/* ---------- the church, seen from above (east = top) ---------- */
+const PATHS={
+  P:'M200 130 V172 H62 V566 H338 V172 H200 V130',
+  X:'M200 130 V184 H80 V298 H320 V184 H200 V130',
+  G:'M200 130 H262 V36 H138 V130 H200 V178'
+};
+const COL={P:'#e4572e',X:'#2f9e6a',G:'#7b4fc9'};
+const FONT=`font-family="'Baloo Bhaijaan 2',Tahoma,sans-serif" font-weight="800"`;
+function church(o){
+  o=Object.assign({mini:false,labels:true},o);
+  let s=`<rect x="20" y="20" width="360" height="580" rx="16" fill="#f6ead0" stroke="#8a5a2c" stroke-width="${o.mini?10:6}"/>
+    <rect x="23" y="23" width="354" height="137" rx="13" fill="#fbf3df"/>
+    <rect x="26" y="166" width="348" height="144" fill="#ffe3a3" opacity=".55"/>
+    <rect x="165" y="55" width="70" height="60" rx="6" fill="#fff" stroke="#d9a84e" stroke-width="4"/>
+    <path d="M200 66 V104 M184 82 H216" stroke="#d9a84e" stroke-width="5" stroke-linecap="round"/>
+    <rect x="20" y="154" width="152" height="12" fill="#a87a2a"/><rect x="228" y="154" width="152" height="12" fill="#a87a2a"/>
+    <rect x="180" y="592" width="40" height="16" fill="#f6ead0"/>`;
+  if(!o.mini){
+    s+=`<g fill="#e9c46a" stroke="#8a5a2c" stroke-width="1.5">${[40,72,104,136,244,276,308,340].map(x=>`<rect x="${x}" y="150" width="20" height="20" rx="3"/>`).join('')}</g>
+      <g fill="#c99a6a">${[214,250,346,382,418,454,490,526].map(y=>`<rect x="88" y="${y}" width="84" height="14" rx="4"/><rect x="228" y="${y}" width="84" height="14" rx="4"/>`).join('')}</g>
+      <rect x="186" y="196" width="28" height="22" rx="3" fill="#b0182a" stroke="#6d1418" stroke-width="2"/><path d="M200 200 V214 M194 206 H206" stroke="#f3d48a" stroke-width="2.5"/>`;
+  }else{
+    s+=`<rect x="184" y="194" width="32" height="26" rx="3" fill="#b0182a"/>
+      <g fill="#dcc29a">${[230,300,370,440,510].map(y=>`<rect x="88" y="${y}" width="84" height="22" rx="4"/><rect x="228" y="${y}" width="84" height="22" rx="4"/>`).join('')}</g>`;
+  }
+  if(o.labels&&!o.mini){
+    s+=`<g ${FONT} font-size="17" fill="#6d4c2a" text-anchor="middle"><text x="300" y="92">الهيكل</text><text x="108" y="92">المذبح</text><text x="268" y="214">الإنجيل</text>
+      <text x="200" y="324">أول الكنيسة</text><text x="200" y="585">آخر الكنيسة</text></g>`;
+  }
+  return s;
+}
+const priestG=`<g><circle r="17" fill="#fff" stroke="#b9a27a" stroke-width="2"/><path d="M0 -17 V17 M-17 0 H17" stroke="#d9a84e" stroke-width="2.5"/><circle r="8" fill="#1e120a"/>
+  <path d="M10 -10 L20 -20" stroke="#a87a2a" stroke-width="2"/><circle cx="22" cy="-22" r="6" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/></g>`;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+
+/* ---------- 0: explore ---------- */
+const KEYS=['altar','iconos','gospel','front','nave'];
+const INFO={
+  altar:{n:'المذبح',t:'ده <b>المذبح</b> جوّه <b>الهيكل</b>، ناحية الشرق ⛪. أبونا بيبدأ من عنده.'},
+  iconos:{n:'حامل الأيقونات',t:'ده <b>حامل الأيقونات</b>، وفي نصّه <b>باب الهيكل</b>. أبونا بيطلع منه بالشورية للشعب.'},
+  gospel:{n:'الإنجيل',t:'ده <b>الإنجيل</b> 📖، كلام يسوع نفسه. ليه <b>دورة بخور مخصوص</b>.'},
+  front:{n:'أول الكنيسة',t:'ده <b>أول الكنيسة</b>: الصفوف اللي قدّام. افتكره كويس!'},
+  nave:{n:'الكنيسة كلها',t:'ودي <b>الكنيسة كلها</b>، من أول صف <b>لحد آخر صف</b>. هنا بنقف إحنا كلنا.'}
+};
+const HOT={nave:[26,310,348,286],front:[26,168,348,142],gospel:[176,186,110,42],iconos:[20,146,360,24],altar:[150,44,100,104]};
+const HORD=['nave','front','gospel','iconos','altar'];
+const ex=$('#ex');
+ex.innerHTML=church({})+`<g fill="none" stroke="#ff7a3d" stroke-width="5">${HORD.map(k=>{const [x,y,w,h]=HOT[k];return `<rect class="h h-${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>`;}).join('')}</g>
+  <g>${HORD.map(k=>{const [x,y,w,h]=HOT[k];return `<rect data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`;}).join('')}</g>`;
+const found=new Set(), chips=$('#chips');
+chips.innerHTML=KEYS.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+function reveal(k){
+  found.add(k);
+  ex.setAttribute('class','map '+[...found].map(x=>'f-'+x).join(' ')+' hl-'+k);
+  $$('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?INFO[c.dataset.k].n:'؟';});
+  const left=KEYS.length-found.size;
+  $('#say0').innerHTML=`<span class="pop">${INFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+ex.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(t.dataset.k);});
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+
+/* ---------- 1: pick the path ---------- */
+const ROUNDS=[
+  {k:'P',n:'بخور البولس ✉️',order:['X','P','G'],
+   ok:'صح! <b>بخور البولس</b>: دورة في <b>الكنيسة كلها</b>، زي بولس اللي بشّر <b>العالم كله</b> 🌍',hint:'افتكر: بولس بشّر <b>العالم كله</b>… يبقى المشوار كبير!'},
+  {k:'X',n:'بخور الإبركسيس 🔥',order:['G','P','X'],
+   ok:'صح! <b>بخور الإبركسيس</b>: دورة <b>صغيرة</b> في <b>أول الكنيسة بس</b>.',hint:'دي دورة <b>صغيرة</b>… في أول الكنيسة بس.'},
+  {k:'G',n:'بخور الإنجيل 📖',order:['P','G','X'],
+   ok:'صح! <b>بخور الإنجيل</b>: <b>حوالين المذبح</b>، وبعدين <b>قدّام الإنجيل</b> 📖 لأنه كلام يسوع نفسه.',hint:'الدورة دي <b>حوالين المذبح</b> وقدّام الإنجيل.'}
+];
+const WAYN={P:'الكنيسة كلها',X:'أول الكنيسة بس',G:'حوالين المذبح وقدّام الإنجيل'};
+const walk=$('#walk');
+walk.innerHTML=church({})+`<g id="trails"></g><g id="whiffs"></g><g id="priest" transform="translate(200 130)">${priestG}</g>`;
+let ri=0, busy=false;
+function roundShow(){
+  const r=ROUNDS[ri];
+  $('#rcount').textContent=`دورة ${ri+1} من 3`;
+  $('#rname').textContent=r.n;
+  $('#ways').innerHTML=r.order.map(k=>`<button class="way" data-k="${k}"><svg viewBox="0 0 400 620" aria-hidden="true">${church({mini:true})}<path d="${PATHS[k]}" fill="none" stroke="#e4572e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="130" r="18" fill="#2c1a0b"/></svg>${WAYN[k]}</button>`).join('');
+  $('#nextR').hidden=true;
+  $('#say1').innerHTML=`<span>أبونا ماسك الشورية قدّام المذبح… في <b>${r.n.replace(/ \S+$/,'')}</b> هيلف فين؟</span>`;
+}
+function animate(k,done_){
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',PATHS[k]);p.setAttribute('fill','none');p.setAttribute('stroke',COL[k]);
+  p.setAttribute('stroke-width','7');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');p.setAttribute('opacity','.85');
+  $('#trails').appendChild(p);
+  const L=p.getTotalLength(), pr=$('#priest');
+  p.style.strokeDasharray=L+' '+L;
+  const end=()=>{p.style.strokeDashoffset=0;const e=p.getPointAtLength(L);pr.setAttribute('transform',`translate(${e.x} ${e.y})`);done_();};
+  if(RM){end();return;}
+  const T=Math.max(3500,L*4.2), t0=Date.now(); let n=0;
+  const iv=setInterval(()=>{
+    const f=Math.min(1,(Date.now()-t0)/T), pt=p.getPointAtLength(L*f);
+    p.style.strokeDashoffset=L*(1-f);
+    pr.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    if(++n%6===0){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',pt.x+20);c.setAttribute('cy',pt.y-22);c.setAttribute('r','7');c.setAttribute('fill','#fff');c.setAttribute('stroke','#d9cfbd');c.setAttribute('class','whiff');$('#whiffs').appendChild(c);setTimeout(()=>c.remove(),1800);}
+    if(f>=1){clearInterval(iv);end();}
+  },30);
+}
+$('#ways').addEventListener('click',e=>{
+  const b=e.target.closest('.way'); if(!b||busy)return;
+  const r=ROUNDS[ri];
+  if(b.dataset.k!==r.k){b.classList.add('bad','shake');setTimeout(()=>b.classList.remove('bad','shake'),450);$('#say1').innerHTML='<span>لأ… ده مشوار دورة تانية 🙂 '+r.hint+'</span>';return;}
+  busy=true; b.classList.add('ok'); $$('.way').forEach(x=>x.disabled=true);
+  $('#say1').innerHTML='👀 شوف أبونا ماشي بالشورية…';
+  $(`#legend [data-r="${r.k}"]`).classList.add('on');
+  animate(r.k,()=>{
+    busy=false;
+    $('#say1').innerHTML=`<span class="pop">${r.ok}</span>`;
+    if(ri<2){$('#nextR').hidden=false;}
+    else{$('#say1').innerHTML=`<span class="pop">${r.ok}<br>🎉 برافو! عرفت الـ 3 دورات. شوف الـ 3 مشاوير على الخريطة.</span>`;finish(1);
+      $('#nextR').hidden=false;$('#nextR').textContent='من الأول ↻';}
+    $('#priest').setAttribute('transform','translate(200 130)');
+  });
+});
+$('#nextR').onclick=()=>{
+  if(ri>=2){ri=0;$('#trails').innerHTML='';$$('#legend span').forEach(s=>s.classList.remove('on'));$('#nextR').textContent='الدورة اللي بعدها ⬅';}
+  else ri++;
+  roundShow();
+};
+roundShow();
+
+/* ---------- 2: draw it ---------- */
+const pad=$('#pad');
+pad.innerHTML=church({})+`<polyline id="ink" fill="none" stroke="#e4572e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" points=""/><g transform="translate(200 130)">${priestG}</g>`;
+let dr='P', pts=[], drawing=false; const okR=new Set();
+function svgPt(e){const p=pad.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const m=pad.getScreenCTM();return m?p.matrixTransform(m.inverse()):{x:0,y:0};}
+function redraw(){const ink=$('#ink');ink.setAttribute('points',pts.map(p=>p.x.toFixed(0)+','+p.y.toFixed(0)).join(' '));ink.setAttribute('stroke',COL[dr]);}
+pad.addEventListener('pointerdown',e=>{drawing=true;try{pad.setPointerCapture(e.pointerId);}catch(_){}
+  if(!pts.length){$('#say2').innerHTML='كمّل… <span class="hint">ولما تخلص اضغط «خلصت»</span>';}
+  pts.push(svgPt(e));redraw();e.preventDefault();});
+pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=svgPt(e),l=pts[pts.length-1];if(!l||Math.hypot(p.x-l.x,p.y-l.y)>4){pts.push(p);redraw();}});
+const stop=()=>{drawing=false;};
+pad.addEventListener('pointerup',stop);pad.addEventListener('pointercancel',stop);
+const DSAY={P:'ارسم <b>بخور البولس</b>: ابدأ من المذبح 👆',X:'ارسم <b>بخور الإبركسيس</b>: ابدأ من المذبح 👆',G:'ارسم <b>بخور الإنجيل</b>: ابدأ من المذبح 👆'};
+function setDr(r){dr=r;pts=[];redraw();$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));$('#say2').innerHTML='<span>'+DSAY[r]+'</span>';}
+$$('#seg button').forEach(b=>b.onclick=()=>setDr(b.dataset.r));
+$('#wipe').onclick=()=>{pts=[];redraw();$('#say2').innerHTML='<span>'+DSAY[dr]+'</span>';};
+function judge(){
+  if(pts.length<8)return [false,'لسه مارسمتش المشوار ✏️ ارسم بصباعك على الخريطة.'];
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y), maxY=Math.max(...ys), minY=Math.min(...ys);
+  const zone=(a,b)=>pts.filter(p=>p.y>=a&&p.y<=b);
+  if(dr==='P'){
+    if(maxY>=470&&Math.min(...xs)<=140&&Math.max(...xs)>=260)return [true,'برافو! ✓ <b>بخور البولس</b> في <b>الكنيسة كلها</b>، زي بولس اللي بشّر العالم كله 🌍'];
+    if(maxY<340)return [false,'ده مشوار صغير… <b>بخور البولس</b> في <b>الكنيسة كلها</b>، لحد آخر صف!'];
+    return [false,'قرّبت! لف <b>الكنيسة كلها</b>: من الناحيتين ولحد آخر صف.'];
+  }
+  if(dr==='X'){
+    if(maxY>345)return [false,'كده رحت بعيد! <b>الإبركسيس</b> دورة صغيرة في <b>أول الكنيسة بس</b>.'];
+    const f=zone(166,345); if(f.length>=4){const fx=f.map(p=>p.x);if(Math.min(...fx)<=150&&Math.max(...fx)>=250)return [true,'برافو! ✓ <b>بخور الإبركسيس</b>: دورة صغيرة في <b>أول الكنيسة بس</b>.'];}
+    return [false,'اطلع من باب الهيكل ولف في <b>أول الكنيسة</b>، من الناحيتين.'];
+  }
+  if(maxY>260)return [false,'<b>بخور الإنجيل</b> مش في الكنيسة كلها: <b>حوالين المذبح</b> وبعدين <b>قدّام الإنجيل</b>.'];
+  const h=zone(0,160), hx=h.map(p=>p.x);
+  const around=h.length>=4&&Math.min(...hx)<=168&&Math.max(...hx)>=232&&minY<=58;
+  const book=pts.some(p=>p.y>=166&&p.y<=240&&p.x>=140&&p.x<=260);
+  if(around&&book)return [true,'برافو! ✓ <b>بخور الإنجيل</b>: <b>حوالين المذبح</b> وقدّام <b>الإنجيل</b> 📖'];
+  if(!around)return [false,'لف <b>حوالين المذبح كله</b> 🔄 وبعدين قف قدّام الإنجيل.'];
+  return [false,'حلو! دلوقتي انزل <b>قدّام الإنجيل</b> 📖'];
+}
+$('#check').onclick=()=>{
+  const [ok,msg]=judge();
+  $('#say2').innerHTML=`<span class="pop">${msg}</span>`;
+  if(!ok){pad.classList.remove('shake');void pad.getBoundingClientRect();pad.classList.add('shake');return;}
+  okR.add(dr);$(`#seg [data-r="${dr}"]`).classList.add('ok');
+  if(okR.size===3){$('#me').hidden=false;finish(2);$('#say2').innerHTML=`<span class="pop">${msg}<br>🎉 رسمت الـ 3 دورات!</span>`;}
+  else{const n=['P','X','G'].find(r=>!okR.has(r));$('#say2').insertAdjacentHTML('beforeend',` <button class="big" id="goN" style="font-size:20px;padding:6px 16px 2px">اللي بعدها</button>`);$('#goN').onclick=()=>setDr(n);}
+};
+setDr('P');
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['بخور البولس بيلف فين؟',['الكنيسة كلها','حوالين المذبح بس','مابيلفّش خالص'],0],
+  ['ليه بخور البولس في الكنيسة كلها؟',['علشان الكنيسة كبيرة','زي بولس اللي بشّر العالم كله','علشان الناس تصحى'],1],
+  ['بخور الإبركسيس بيلف فين؟',['آخر الكنيسة','بره الكنيسة','أول الكنيسة بس'],2],
+  ['بخور الإنجيل بيكون فين؟',['حوالين المذبح وقدّام الإنجيل','في الشارع','عند باب الكنيسة اللي برّه'],0],
+  ['دخان البخور بيطلع مع إيه قدّام ربنا؟',['المطر','صلوات القديسين','الهوا'],1]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! إنت دلوقتي عارف مشوار أبونا في كل دورة.</p><div class="verse">«فصعد دخان البخور مع صلوات القديسين<span class="el">…</span> أمام الله»<span>رؤيا 8: 4</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

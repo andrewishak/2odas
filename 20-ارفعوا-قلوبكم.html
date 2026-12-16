@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ارفعوا قلوبكم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the wine-dark ground of قداس المؤمنين. */
+:root{
+  color-scheme:dark;
+  --night:#2a1216; --night-2:#4d1f24; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.resp:focus-visible,nav button:focus-visible,.dots button:focus-visible,[data-k]:focus-visible,[data-a]:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* dialogue box (priest / people) */
+.dlg{display:grid;gap:8px;margin-top:10px}
+.dl{display:flex;align-items:center;gap:10px;border-radius:16px;padding:8px 14px;font-weight:800;font-size:clamp(18px,4.6vw,22px)}
+.dl i{font-style:normal;font-family:var(--emoji);font-size:26px}
+.dl q{quotes:none;font-family:var(--display);font-weight:400;font-size:clamp(22px,5.6vw,30px);color:#9c3d12}
+.dl.p{background:#fff;border:3px solid var(--gold)}
+.dl.c{background:var(--ink);color:var(--room)}
+.dl.c q{color:var(--star)}
+
+/* 0: where is my heart */
+[data-k],[data-a]{cursor:pointer}
+.mh{transition:transform 1.1s cubic-bezier(.4,1.3,.5,1)}
+.bub{transition:opacity .6s}
+.bub.gone{opacity:.35}
+.upglow{opacity:.35;transition:opacity .8s}
+.allup .upglow{opacity:1}
+.nudge{transform-box:fill-box;transform-origin:center;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:scale(1.08)}}
+.gone .nudge{animation:none}
+
+/* 1: responses */
+.callrow{display:flex;align-items:center;gap:10px;margin:6px 0 8px}
+.callrow svg{width:96px;height:auto;flex:none}
+.callb{flex:1;position:relative;background:#fff;border:4px solid var(--gold);border-radius:20px;padding:10px 14px;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+.callb small{font-weight:700;color:var(--ink-soft);font-size:16px}
+.callb q{quotes:none;font-family:var(--display);font-size:clamp(28px,7.5vw,42px);line-height:1.25;color:#9c3d12}
+.resps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.resp{font-family:var(--display);font-size:clamp(24px,6.4vw,34px);line-height:1.3;padding:16px 8px 10px;border-radius:20px;border:4px solid var(--crust);background:var(--ink);color:var(--star);cursor:pointer;min-height:96px}
+.resp small{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.8;font-weight:700}
+.resp.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.resp.wrong{background:var(--no);border-color:var(--no);color:#fff}
+.hearts{display:flex;gap:6px;justify-content:center;font-family:var(--emoji);font-size:24px;line-height:1}
+.hearts i{font-style:normal;opacity:.22;filter:grayscale(1)}
+.hearts i.on{opacity:1;filter:none}
+
+/* 2: heaven */
+.ang .w{fill:#6e6590;transition:fill .5s}
+.ang .w2{fill:#857ca6;transition:fill .5s}
+.ang .fc{fill:#a59cc0;transition:fill .5s}
+.ang .eye{fill:#4b4468;transition:fill .5s}
+.ang .halo{opacity:0;transition:opacity .5s}
+.ang .sing{opacity:0;transition:opacity .4s}
+.ang.lit .w{fill:#ffd76a}.ang.lit .w2{fill:#fff0b8}.ang.lit .fc{fill:#f3d3ae}.ang.lit .eye{fill:#2b5d9c}
+.ang.lit .halo,.ang.lit .sing{opacity:1}
+.ang.lit .bob{animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.ang:not(.lit) .bob{animation:nudge 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.glory{opacity:.25;transition:opacity 1s}
+.n1 .glory{opacity:.4}.n3 .glory{opacity:.6}.n5 .glory{opacity:.8}.n6 .glory,.sung .glory{opacity:1}
+.ppl .pp{opacity:.45;transition:opacity .6s}
+.sung .ppl .pp{opacity:1}
+.ppl .ps{opacity:0;transition:opacity .6s}
+.sung .ppl .ps{opacity:1}
+.holy3{display:flex;gap:8px;justify-content:center;margin:0 0 8px}
+.holy3 i{font-style:normal;font-family:var(--display);font-size:clamp(22px,6vw,30px);border:3px dashed var(--crust);border-radius:14px;padding:2px 14px 0;color:#c9b48a}
+.holy3 i.on{border-style:solid;border-color:var(--gold);background:var(--ink);color:var(--star)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:420px){.callrow svg{width:72px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">ارفعوا قلوبكم<small>الدرس 20 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: where is my heart -->
+    <section data-step>
+      <h2>قلبي فين؟ ❤️</h2>
+      <p class="lead">ساعات وإحنا في القداس، قلبنا بيبقى <b>مشغول بحاجات تانية</b>. <span class="hint">اضغط على كل فقاعة علشان القلب يطلع لفوق عند ربنا.</span></p>
+      <svg class="scene" id="ex" viewBox="0 0 640 430" aria-label="ولد في الكنيسة وحواليه حاجات بتشغل قلبه"></svg>
+      <div class="say" id="say0">قلبه مشغول بـ 4 حاجات…</div>
+      <div id="dlg0" hidden>
+        <div class="dlg pop">
+          <div class="dl p"><i>⛪</i><span>الكاهن:</span><q>«ارفعوا قلوبكم»</q></div>
+          <div class="dl c"><i>🙋</i><span>الشعب:</span><q>«هي عند الرب»</q></div>
+        </div>
+        <p class="lead" style="margin:10px 0 0">يعني: قلوبنا <b>مش هنا</b> في الحاجات دي، قلوبنا <b>فوق عند ربنا</b>. ⬆️</p>
+      </div>
+    </section>
+
+    <!-- 1: responses -->
+    <section data-step hidden>
+      <h2>أبونا بيقول… وإحنا بنرد!</h2>
+      <p class="lead">اقرا كلام أبونا، واضغط على <b>رد الشعب</b> الصح.</p>
+      <div class="hearts" id="hearts"></div>
+      <div class="callrow">
+        <svg id="prSvg" viewBox="-50 -52 100 160" aria-hidden="true"></svg>
+        <div class="callb" id="callb"><small>الكاهن بيقول:</small><q id="call"></q></div>
+      </div>
+      <div class="resps" id="resps"></div>
+      <div class="say" id="say1">إنت الشعب. رد على أبونا!</div>
+      <div id="end1" hidden>
+        <div class="dlg pop">
+          <div class="dl p"><i>⛪</i><span>الكاهن:</span><q>«ارفعوا قلوبكم»</q></div>
+          <div class="dl c"><i>🙋</i><span>الشعب:</span><q>«هي عند الرب»</q></div>
+          <div class="dl p"><i>⛪</i><span>الكاهن:</span><q>«فلنشكر الرب»</q></div>
+          <div class="dl c"><i>🙋</i><span>الشعب:</span><q>«مستحق وعادل»</q></div>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="big" id="again1">العب تاني</button></div>
+      </div>
+    </section>
+
+    <!-- 2: heaven -->
+    <section data-step hidden>
+      <h2>بنسبّح مع الملايكة 👼</h2>
+      <p class="lead">وقت القداس، <b>الملايكة</b> واقفين حوالين المذبح! <span class="hint">اضغط على كل ملاك علشان ينوّر ويسبّح.</span></p>
+      <svg class="scene" id="hv" viewBox="0 0 640 470" aria-label="المذبح والملايكة حواليه"></svg>
+      <div class="holy3" id="holy3"><i>قدوس</i><i>قدوس</i><i>قدوس</i></div>
+      <div class="say" id="say2">لسه 6 ملايكة مستنيين…</div>
+      <div class="row" id="singRow" hidden style="margin-top:12px"><button class="big" id="sing">🙌 قول معاهم: قدوس!</button></div>
+      <div id="end2" hidden>
+        <div class="verse pop">«قدوس قدوس قدوس رب الجنود، مجده ملء كل الأرض»<span>إشعياء 6: 3</span></div>
+        <div class="me">❤️ <b>وأنا؟</b> القداس الجاي، لما أبونا يقول «ارفعوا قلوبكم»، هسيب كل حاجة شاغلاني، وأقف كويس، وأرد <b>بصوت عالي</b>: «هي عند الرب». وأفتكر إن الملايكة بيسبّحوا معايا!</div>
+      </div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const EMO="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif";
+
+/* ---------- people ---------- */
+const SKIN='#e0b48a';
+function person(x,y,o){
+  o=Object.assign({s:1,robe:'#fbf7ee',edge:'#d9a84e',hair:'#3a2414',arms:'down',priest:false,girl:false},o);
+  const armC=o.robe==='#fbf7ee'?'#efe6d2':o.robe;
+  const A={down:[[18,8,28,62],[-18,8,-28,62]],up:[[18,8,44,-34],[-18,8,-44,-34]]}[o.arms];
+  let s=`<g transform="translate(${x} ${y}) scale(${o.s})">`;
+  if(o.girl)s+=`<path d="M-22 -26 Q-26 6 -14 10 L14 10 Q26 6 22 -26 Z" fill="${o.hair}"/>`;
+  s+=`<path d="M-20 0 Q0 -6 20 0 L32 100 Q0 108 -32 100 Z" fill="${o.robe}" stroke="${o.edge}" stroke-width="2.5"/>`;
+  if(o.priest)s+=`<path d="M0 10 V84 M-12 30 H12" stroke="#d9a84e" stroke-width="5" stroke-linecap="round"/>`;
+  s+=A.map(a=>`<path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]}" stroke="${armC}" stroke-width="12" stroke-linecap="round"/><circle cx="${a[2]}" cy="${a[3]}" r="6.5" fill="${SKIN}"/>`).join('');
+  s+=`<circle cy="-22" r="21" fill="${SKIN}"/>`;
+  if(o.priest)s+=`<path d="M-16 -16 Q-14 14 0 16 Q14 14 16 -16 Q8 -8 0 -9 Q-8 -8 -16 -16 Z" fill="#2a1d16"/><path d="M-22 -24 A22 22 0 0 1 22 -24 Z" fill="#1c1410"/><path d="M-4 -38 H4 M0 -42 V-34" stroke="#d9a84e" stroke-width="2"/>`;
+  else s+=`<path d="M-21 -24 Q-20 -46 0 -45 Q20 -46 21 -24 Q12 -34 0 -33 Q-12 -34 -21 -24 Z" fill="${o.hair}"/>`;
+  s+=`<circle cx="-7" cy="-24" r="2.6" fill="#2c1a0b"/><circle cx="7" cy="-24" r="2.6" fill="#2c1a0b"/><path d="M-7 -14 Q0 -8 7 -14" fill="none" stroke="#7a2e14" stroke-width="2.5" stroke-linecap="round"/>`;
+  return s+`</g>`;
+}
+const heartP=(x,y,r)=>`<path d="M${x} ${y+r*.9} C${x-r*1.6} ${y-r*.1} ${x-r*.9} ${y-r*1.3} ${x} ${y-r*.45} C${x+r*.9} ${y-r*1.3} ${x+r*1.6} ${y-r*.1} ${x} ${y+r*.9} Z" fill="#e0364a" stroke="#fff" stroke-width="2.5"/>`;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+
+/* ---------- 0: where is my heart ---------- */
+const BUB=[
+  {k:'ball',x:110,y:215,e:'⚽',t:'⚽ الماتش والعجلة؟ <b>بعد القداس</b>. دلوقتي قلبي عند ربنا.'},
+  {k:'phone',x:530,y:215,e:'📱',t:'📱 الموبايل والألعاب؟ <b>بقفلها</b> ومش ببص عليها جوه الكنيسة.'},
+  {k:'food',x:110,y:350,e:'🍫',t:'🍫 جعان ومستني الأكل؟ ربنا هيدّيني <b>أحلى أكل</b>: جسده ودمه.'},
+  {k:'worry',x:530,y:350,e:'😟',t:'😟 قلقان من حاجة؟ <b>بحطها في إيد ربنا</b>، وهو شايل همّي.'}
+];
+const SLOT=[[260,82],[300,82],[340,82],[380,82]];
+const ex=$('#ex');
+ex.innerHTML=`
+  <defs><radialGradient id="up" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#f6dc9a" stop-opacity="0"/></radialGradient>
+  <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#ecdfc6"/><path d="M40 0H0V40" fill="none" stroke="#dccaa8" stroke-width="2"/></pattern></defs>
+  <rect width="640" height="430" fill="#f3e6c8"/>
+  <rect y="380" width="640" height="50" fill="url(#tile)"/><path d="M0 380 H640" stroke="#c9a46a" stroke-width="4"/>
+  <ellipse class="upglow" cx="320" cy="80" rx="230" ry="80" fill="url(#up)"/>
+  <path d="M320 18 V60 M302 34 H338" stroke="#d9a84e" stroke-width="7" stroke-linecap="round"/>
+  <text x="320" y="138" text-anchor="middle" font-size="20" font-weight="800" fill="#9c3d12" font-family="Tahoma,sans-serif">عند الرب</text>
+  ${SLOT.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#d9a84e" stroke-width="2.5" stroke-dasharray="4 4"/>`).join('')}
+  ${person(320,262,{robe:'#3d8a8f',edge:'#2a6266',hair:'#2c1a0b',s:1.15})}
+  ${BUB.map((b,i)=>`<g class="bub" data-k="${b.k}" role="button" tabindex="0" aria-label="فقاعة ${i+1}">
+    <path d="M${b.x<320?b.x+58:b.x-58} ${b.y+10} L320 ${b.y<300?250:300}" stroke="#c9b48a" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
+    <g class="nudge"><circle cx="${b.x}" cy="${b.y}" r="62" fill="#fff" stroke="#c9b48a" stroke-width="3"/>
+    <text x="${b.x}" y="${b.y+22}" text-anchor="middle" font-size="58" font-family="${EMO}">${b.e}</text></g></g>`).join('')}
+  ${BUB.map((b,i)=>`<g class="mh" id="mh${i}">${heartP(b.x+44,b.y-44,16)}</g>`).join('')}`;
+const upSet=new Set();
+$$('#ex [data-k]').forEach(g=>press(g,()=>{
+  const i=BUB.findIndex(b=>b.k===g.dataset.k), b=BUB[i];
+  if(!upSet.has(i)){
+    upSet.add(i); g.classList.add('gone');
+    const [sx,sy]=SLOT[upSet.size-1];
+    $('#mh'+i).style.transform=`translate(${sx-(b.x+44)}px,${sy-(b.y-44)}px)`;
+  }
+  const left=BUB.length-upSet.size;
+  $('#say0').innerHTML=`<span class="pop">${b.t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){ex.classList.add('allup');$('#dlg0').hidden=false;finish(0);}
+}));
+
+/* ---------- 1: responses ---------- */
+const PAIRS=[['«ارفعوا قلوبكم»','«هي عند الرب»','يعني قلوبنا <b>فوق عند ربنا</b> ❤️⬆️'],['«فلنشكر الرب»','«مستحق وعادل»','يعني ربنا <b>يستاهل</b> نشكره، وده <b>الصح</b> 🙏']];
+const ROUNDS=[0,1,1,0,1,0];
+$('#prSvg').innerHTML=person(0,26,{priest:true,arms:'up',s:.9});
+$('#resps').innerHTML=PAIRS.map((p,i)=>`<button class="resp" data-r="${i}"><small>الشعب:</small>${p[1]}</button>`).join('');
+$('#hearts').innerHTML='<i>❤️</i>'.repeat(ROUNDS.length);
+let ri=0, lock=false;
+function round(){
+  [...$('#hearts').children].forEach((h,n)=>h.className=n<ri?'on':'');
+  $$('.resp').forEach(b=>{b.classList.remove('right','wrong');b.disabled=false;});
+  if(ri>=ROUNDS.length){$('#callb').hidden=true;$('#resps').hidden=true;$('#prSvg').parentNode.hidden=true;$('#end1').hidden=false;
+    $('#say1').innerHTML='<span class="pop">برافو! 🎉 دلوقتي قولوها <b>كلكم مع بعض بصوت عالي</b>، الخادم يقول كلام أبونا وإنتو تردّوا.</span>';finish(1);return;}
+  $('#callb').hidden=false;$('#resps').hidden=false;$('#prSvg').parentNode.hidden=false;$('#end1').hidden=true;
+  $('#call').textContent=PAIRS[ROUNDS[ri]][0];
+  $('#callb').classList.remove('pop');void $('#callb').offsetWidth;$('#callb').classList.add('pop');
+  $('#say1').innerHTML=`مرة ${ri+1} من ${ROUNDS.length}: الشعب بيرد بإيه؟`;
+  lock=false;
+}
+$$('.resp').forEach(b=>b.onclick=()=>{
+  if(lock)return; const want=ROUNDS[ri];
+  if(+b.dataset.r===want){lock=true;b.classList.add('right');$$('.resp').forEach(x=>x.disabled=true);
+    $('#say1').innerHTML=`<span class="pop">صح! ${PAIRS[want][1]}: ${PAIRS[want][2]}</span>`;ri++;setTimeout(round,1500);}
+  else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('wrong','shake'),500);
+    $('#say1').innerHTML=`<span>لأ… لما أبونا يقول ${PAIRS[want][0]} بنرد <b>${PAIRS[want][1]}</b> 🙂</span>`;}
+});
+$('#again1').onclick=()=>{ri=0;round();};
+round();
+
+/* ---------- 2: heaven ---------- */
+const wing=(ang,L,w,c)=>`<path class="${c}" d="M0 0 Q${w} ${-L*.55} 0 ${-L} Q${-w} ${-L*.55} 0 0 Z" transform="rotate(${ang})" stroke="#00000022" stroke-width="1.5"/>`;
+const glowA=`<circle class="halo" r="58" fill="url(#ag)"/>`;
+const faceA=(y)=>`<circle class="fc" cy="${y}" r="15"/><circle class="eye" cx="-5" cy="${y-1}" r="2"/><circle class="eye" cx="5" cy="${y-1}" r="2"/><path d="M-5 ${y+6} Q0 ${y+10} 5 ${y+6}" stroke="#7a2e14" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse class="halo" cy="${y-22}" rx="13" ry="4" fill="none" stroke="#ffe08a" stroke-width="3.5"/>`;
+function seraph(){
+  return `<g class="bob">${glowA}
+  ${wing(-70,64,20,'w')}${wing(70,64,20,'w')}
+  ${wing(-150,50,16,'w2')}${wing(150,50,16,'w2')}
+  ${faceA(0)}
+  ${wing(-20,52,15,'w2')}${wing(20,52,15,'w2')}
+  </g>`;
+}
+function cherub(){
+  const eyes=(pts)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#fff"/><circle class="eye" cx="${x}" cy="${y}" r="1.8"/>`).join('');
+  return `<g class="bob">${glowA}
+  ${wing(-55,66,24,'w')}${wing(55,66,24,'w')}
+  ${wing(-120,52,20,'w2')}${wing(120,52,20,'w2')}
+  ${eyes([[-30,-22],[-46,-34],[-40,-12],[30,-22],[46,-34],[40,-12],[-34,22],[34,22]])}
+  <path class="w2" d="M-14 10 Q0 6 14 10 L18 40 Q0 46 -18 40 Z"/>
+  ${faceA(0)}
+  </g>`;
+}
+const ANG=[[75,262,'s'],[140,140,'c'],[262,74,'s'],[378,74,'c'],[500,140,'s'],[565,262,'c']].map(([x,y,t])=>({x,y,t}));
+const hv=$('#hv');
+hv.innerHTML=`
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1638"/><stop offset="1" stop-color="#4a3270"/></linearGradient>
+  <radialGradient id="ag"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe08a" stop-opacity=".35"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="640" height="470" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".55"><circle cx="40" cy="40" r="2"/><circle cx="170" cy="30" r="1.6"/><circle cx="600" cy="50" r="2"/><circle cx="470" cy="24" r="1.5"/><circle cx="320" cy="16" r="1.8"/><circle cx="30" cy="300" r="1.4"/><circle cx="610" cy="320" r="1.6"/></g>
+  <ellipse class="glory" cx="320" cy="250" rx="190" ry="150" fill="url(#gl)"/>
+  <rect x="236" y="262" width="168" height="98" rx="8" fill="#5a2a1a"/>
+  <rect x="242" y="268" width="156" height="86" rx="6" fill="#fbf7ee" stroke="#d9a84e" stroke-width="3"/>
+  <path d="M320 282 V340 M298 304 H342" stroke="#d9a84e" stroke-width="7" stroke-linecap="round"/>
+  <path d="M296 230 H344 Q344 262 320 268 Q296 262 296 230 Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="3" transform="translate(-60 0)"/>
+  <ellipse cx="260" cy="230" rx="24" ry="5" fill="#7a1020" stroke="#a87a2a" stroke-width="2"/>
+  <ellipse cx="380" cy="262" rx="44" ry="10" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+  <ellipse cx="380" cy="256" rx="26" ry="6" fill="#e9b765" stroke="#a86b2a" stroke-width="2"/>
+  ${ANG.map((g,i)=>`<g class="ang" data-a="${i}" role="button" tabindex="0" aria-label="${g.t==='s'?'سيرافيم':'شاروبيم'}">
+     <circle cx="${g.x}" cy="${g.y}" r="62" fill="transparent"/>
+     <g transform="translate(${g.x} ${g.y}) scale(.85)">${g.t==='s'?seraph():cherub()}
+     <g class="sing"><rect x="-38" y="52" width="76" height="30" rx="15" fill="#fff6c8"/><text y="73" text-anchor="middle" font-size="18" font-weight="800" fill="#7a1020" font-family="Tahoma,sans-serif">قدوس</text></g></g></g>`).join('')}
+  <rect y="384" width="640" height="86" fill="#2a1d45"/>
+  <g class="ppl">${[70,150,230,410,490,570].map((x,i)=>`<g class="pp">${person(x,420,{s:.42,robe:['#3d8a8f','#c46a3a','#6b5aa8','#d9a84e','#4f8a3c','#c0392b'][i],edge:'#00000033',girl:i%2===1,hair:i%2?'#5a3a1a':'#2c1a0b',arms:'up'})}</g>`).join('')}
+    <g class="ps"><rect x="262" y="398" width="116" height="34" rx="17" fill="#fff6c8"/><text x="320" y="422" text-anchor="middle" font-size="18" font-weight="800" fill="#7a1020" font-family="Tahoma,sans-serif">قدوس!</text></g></g>`;
+const lit=new Set();
+const AINFO={s:'ده من <b>السيرافيم</b> 🔥 ليه <b>6 أجنحة</b>: باتنين بيغطي وشه، وباتنين رجليه، وباتنين بيطير. وبيقول: <b>«قدوس»</b>!',
+             c:'ده من <b>الشاروبيم</b> 👀 أجنحته <b>مليانة عيون</b>، شايف مجد ربنا على طول. وبيقول: <b>«قدوس»</b>!'};
+function hvDraw(){
+  hv.setAttribute('class','scene n'+lit.size+(sung?' sung':''));
+  $$('#holy3 i').forEach((x,n)=>x.classList.toggle('on',n<Math.floor(lit.size/2)||sung));
+}
+let sung=false;
+$$('#hv [data-a]').forEach(g=>press(g,()=>{
+  const i=+g.dataset.a; lit.add(i); g.classList.add('lit');
+  const left=ANG.length-lit.size;
+  $('#say2').innerHTML=`<span class="pop">${AINFO[ANG[i].t]}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left&&!sung){$('#singRow').hidden=false;$('#say2').innerHTML='<span class="pop">كل الملايكة بيسبّحوا حوالين المذبح ✨ <b>ودورك إنت كمان!</b> اضغط الزرار تحت.</span>';}
+  hvDraw();
+}));
+$('#sing').onclick=()=>{sung=true;$('#singRow').hidden=true;hvDraw();
+  $('#say2').innerHTML='<span class="pop">الشعب كله بيسبّح <b>مع</b> الشاروبيم والسيرافيم: <b>«قدوس قدوس قدوس»</b> 🙌 السما والأرض بقوا كنيسة واحدة!</span>';
+  $('#end2').hidden=false;finish(2);};
+hvDraw();
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['أبونا بيقول «ارفعوا قلوبكم»، الشعب بيرد بإيه؟',['«مستحق وعادل»','«هي عند الرب»','«صباح الخير»'],1],
+  ['أبونا بيقول «فلنشكر الرب»، الشعب بيرد بإيه؟',['«مستحق وعادل»','«هي عند الرب»','«شكرًا يا أبونا»'],0],
+  ['«قلوبنا عند الرب» يعني إيه؟',['بنفكّر في الماتش','قلبنا مع ربنا مش مشغول بحاجة تانية','بنستنى القداس يخلص'],1],
+  ['مين بيسبّح معانا في القداس؟',['الملايكة: الشاروبيم والسيرافيم','العصافير بس','محدّش'],0],
+  ['الملايكة بيقولوا إيه؟',['«هللويا» بس','«قدوس قدوس قدوس»','«سلام سلام»'],1]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! القداس الجاي هترد مع الشعب بصوت عالي، وقلبك عند الرب.</p><div class="verse">«قدوس قدوس قدوس رب الجنود»<span>إشعياء 6: 3</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

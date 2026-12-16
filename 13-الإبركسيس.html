@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الإبركسيس</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the sanctuary-purple ground of «قداس الكلمة»; the book of Acts, a Church tree that grows event by event, then the lectionary page. */
+:root{
+  color-scheme:dark;
+  --night:#1f1630; --night-2:#3b2556; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e; --wine:#a3202f;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;overflow-x:hidden;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes breathe{from{opacity:.15}to{opacity:.6}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.tile:focus-visible,.chip:focus-visible,.mbtn:focus-visible,nav button:focus-visible,.dots button:focus-visible,.hot:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+
+/* explore hotspots */
+.hot{cursor:pointer;outline:none}
+.hot .ring{fill:rgba(255,255,255,.01);stroke:#ff7a3d;stroke-width:5;stroke-dasharray:12 9;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.hot:not(.found) .ring{animation:breathe 1.4s infinite alternate}
+.hot.cur .ring{opacity:1;animation:none;stroke-dasharray:none}
+.hot .badge{opacity:0;transition:opacity .3s}
+.hot.found .badge{opacity:1}
+.chips{display:grid;gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.tile{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(16px,4vw,19px);line-height:1.3;padding:8px 6px;cursor:pointer;text-align:center;min-height:56px;touch-action:manipulation}
+.tile i{display:block;font-style:normal;font-family:var(--emoji);font-size:28px;line-height:1.3}
+.tile.bad{background:#fde3df;border-color:var(--no)}
+.tile.used{opacity:.35;border-color:var(--ok);background:#dff5e8;cursor:default}
+
+/* the lectionary book */
+.lect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#7a1f2b;border-radius:16px;padding:10px 8px 14px;margin:8px 0 12px;box-shadow:0 6px 0 #4f121b,inset 0 0 0 3px var(--gold)}
+.pg{background:#fffaf0;padding:12px 14px 14px;min-width:0;min-height:190px;font-weight:800;font-size:clamp(18px,4.4vw,21px);line-height:2}
+.pg:first-child{border-radius:6px 14px 14px 6px;background:linear-gradient(to right,rgba(90,40,10,.18),transparent 26px),#fffaf0}
+.pg:last-child{border-radius:14px 6px 6px 14px;background:linear-gradient(to left,rgba(90,40,10,.18),transparent 26px),#fffaf0}
+.pg h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.3;color:var(--wine);text-align:center}
+.pg h4::before,.pg h4::after{content:' ✠ ';color:var(--gold)}
+.pg .txt{margin:0}
+.pg .note{display:block;margin-top:8px;font-size:15px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+.slot{display:inline-block;min-width:2.6em;padding:0 6px;margin:0 1px;border-bottom:3px dashed var(--crust);border-radius:8px 8px 0 0;color:var(--ink-soft);text-align:center;line-height:1.6}
+.slot.next{background:#fff1e6;border-bottom-color:var(--ember);animation:pulse 1s infinite}
+.slot.on{border-bottom:3px solid var(--ok);background:#dff5e8;color:var(--ink)}
+.rub{color:var(--wine)}
+
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:560px){
+  .lect{grid-template-columns:1fr;padding:8px 8px 12px}
+  .pg{min-height:0}
+  .pg:first-child{border-radius:14px 14px 6px 6px;background:linear-gradient(to top,rgba(90,40,10,.16),transparent 20px),#fffaf0}
+  .pg:last-child{border-radius:6px 6px 14px 14px;background:linear-gradient(to bottom,rgba(90,40,10,.16),transparent 20px),#fffaf0}
+}
+@media (max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* tree */
+.tg{opacity:0;transform:scale(.3);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .6s,transform .9s cubic-bezier(.3,1.5,.5,1)}
+.tg.on{opacity:1;transform:none}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.2s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.12) skewX(3deg)}}
+#ev{grid-template-columns:repeat(3,minmax(0,1fr))}
+#vb{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:400px){#vb{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile .n{display:none}
+.tile.used .n{display:inline-block;background:var(--ok);color:#fff;border-radius:50%;width:26px;height:26px;line-height:28px;font-size:15px;margin-inline-end:4px}
+.tile.used{opacity:.55}
+/* lectionary */
+.w{color:var(--wine);border-bottom:3px dotted var(--wine);cursor:pointer;padding:0 2px;border-radius:4px}
+.w.seen{background:#f6e3b4}
+.plant{display:block;width:100%;max-width:220px;height:auto;margin:6px auto 0}
+.plant .p1{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.45);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.plant.v1 .p1{transform:none}
+.plant .p2,.plant .p3,.plant .p4{opacity:0;transition:opacity .7s}
+.plant.v2 .p2,.plant.v3 .p3,.plant.v4 .p4{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الإبركسيس 🔥<small>الدرس 13 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore -->
+    <section data-step>
+      <h2>كتاب أعمال الرسل</h2>
+      <p class="lead">بعد الكاثوليكون بنسمع «الإبركسيس». <span class="hint">اضغط على الصورة، فيه 5 أسرار.</span></p>
+      <svg class="scene" id="acts" viewBox="0 0 600 360" aria-label="كتاب مفتوح وفوقه ألسنة نار"></svg>
+      <div class="chips" id="chips0"></div>
+      <div class="say" id="say0">إيه هو «الإبركسيس»؟ اضغط واكتشف…</div>
+      <div class="verse" id="v0" hidden>«ستنالون قوة متى حلّ الروح القدس عليكم»<span>أعمال الرسل 1: 8</span></div>
+    </section>
+
+    <!-- 1: the tree grows -->
+    <section data-step hidden>
+      <h2>الكلمة بتنمو 🌱</h2>
+      <p class="lead">الكنيسة زي شجرة بتكبر! <span class="hint">اضغط على الأحداث بالترتيب، من الأول للآخر، وشوف الشجرة.</span></p>
+      <svg class="scene" id="tree" viewBox="0 0 600 380" aria-label="شجرة الكنيسة"></svg>
+      <div class="say" id="say1">إيه أول حاجة حصلت بعد ما يسوع صعد للسما؟</div>
+      <div class="tiles" id="ev"></div>
+    </section>
+
+    <!-- 2: lectionary page -->
+    <section data-step hidden>
+      <h2>صفحة الإبركسيس 📖</h2>
+      <p class="lead">اضغط على الكلمات الحمرا في المقدمة تعرف معناها، <span class="hint">وبعدين كمّل الخاتمة بالترتيب.</span></p>
+      <div class="lect">
+        <div class="pg"><h4>المقدمة</h4><p class="txt">«<span class="w" data-m="0" tabindex="0" role="button">الإبركسيس</span>، فصل من أعمال <span class="w" data-m="1" tabindex="0" role="button">آبائنا الرسل</span> <span class="w" data-m="2" tabindex="0" role="button">الأطهار</span>… <span class="w" data-m="3" tabindex="0" role="button">بركتهم</span> المقدسة تكون معنا. آمين»</p></div>
+        <div class="pg"><h4>الخاتمة</h4><p class="txt" id="tB"></p>
+          <svg class="plant" id="plant" viewBox="0 0 220 130" aria-hidden="true"></svg></div>
+      </div>
+      <div class="tiles" id="vb"></div>
+      <div class="say" id="say2">الكلمة بتعمل إيه؟ اضغط على أول كلمة 👇</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> كلمة ربنا لسه بتنمو لحد النهارده… <b>وبيا أنا كمان</b>! الأسبوع ده احفظ آية الدرس، وقولها لحد من صحابك أو إخواتك 🌱.</div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+function nope(el){el.classList.remove('shake');void el.getBoundingClientRect();el.classList.add('bad','shake');setTimeout(()=>el.classList.remove('bad','shake'),450);}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- explore helpers ---------- */
+function ring(x,y,w,h,r=16,bx=x+w-6,by=y+6){
+  return `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/><g class="badge" transform="translate(${bx} ${by})"><circle r="14" fill="#2f9e6a" stroke="#fff" stroke-width="3"/><path d="M-6 0 l4 5 l8 -9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function explore(o){
+  const svg=$(o.svg), ch=$(o.chips), found=new Set();
+  ch.style.gridTemplateColumns=`repeat(${o.keys.length},minmax(0,1fr))`;
+  ch.innerHTML=o.keys.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+  function reveal(k){
+    found.add(k);
+    svg.querySelectorAll('.hot').forEach(g=>{g.classList.toggle('found',found.has(g.dataset.k));g.classList.toggle('cur',g.dataset.k===k);});
+    ch.querySelectorAll('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?o.info[c.dataset.k].n:'؟';});
+    const left=o.keys.length-found.size;
+    $(o.say).innerHTML=`<span class="pop">${o.info[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+    if(!left){$(o.verse).hidden=false;finish(o.step);}
+  }
+  svg.querySelectorAll('.hot').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',o.info[g.dataset.k].n);press(g,()=>reveal(g.dataset.k));});
+  ch.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+}
+
+/* ---------- 0: explore ---------- */
+const FLAME='M0 0q-20-18-6-46q4 14 12 18q4-18-2-34q26 22 16 50q-6 12-20 12z';
+$('#acts').innerHTML=`
+  <rect width="600" height="360" fill="#f6ecd6"/>
+  <rect y="322" width="600" height="38" fill="#e6d2a6"/>
+  <g class="hot" data-k="fire">
+    <ellipse cx="300" cy="120" rx="96" ry="40" fill="#ffe08a" opacity=".45"/>
+    <g fill="#ff7a3d"><g transform="translate(252 140)"><path class="flame" d="${FLAME}"/></g><g transform="translate(296 124) scale(1.2)"><path class="flame" d="${FLAME}"/></g><g transform="translate(344 140)"><path class="flame" d="${FLAME}"/></g></g>
+    <g fill="#ffd24a"><path transform="translate(255 138) scale(.5)" d="${FLAME}"/><path transform="translate(299 122) scale(.6)" d="${FLAME}"/><path transform="translate(347 138) scale(.5)" d="${FLAME}"/></g>
+    ${ring(214,52,172,104)}
+  </g>
+  <g class="hot" data-k="book">
+    <path d="M168 184Q236 166 300 186Q364 166 432 184V326Q364 310 300 330Q236 310 168 326Z" fill="#7a1f2b"/>
+    <path d="M178 180Q240 162 298 182V318Q240 300 178 314Z" fill="#fffaf0" stroke="#d9c08a" stroke-width="2"/>
+    <path d="M302 182Q360 162 422 180V314Q360 300 302 318Z" fill="#fffaf0" stroke="#d9c08a" stroke-width="2"/>
+    <text x="362" y="214" text-anchor="middle" font-size="22" font-weight="800" fill="#a3202f" font-family="Tahoma,sans-serif">أعمال</text>
+    <text x="238" y="214" text-anchor="middle" font-size="22" font-weight="800" fill="#a3202f" font-family="Tahoma,sans-serif">الرسل</text>
+    <g stroke="#b9a27a" stroke-width="3" stroke-linecap="round"><path d="M322 236H406M318 254H408M318 272H404M318 290H392"/><path d="M196 236H280M192 254H282M196 272H282M206 290H280"/></g>
+    <path d="M300 186V330" stroke="#c9a46a" stroke-width="3"/>
+    ${ring(156,160,288,180)}
+  </g>
+  <g class="hot" data-k="writer">
+    <rect x="62" y="270" width="52" height="46" rx="10" fill="#2c1a0b"/><rect x="70" y="260" width="36" height="14" rx="4" fill="#5a3a20"/>
+    <path d="M90 266L122 176" stroke="#7a4a22" stroke-width="4" stroke-linecap="round"/>
+    <path d="M122 176q22-40 12-70q-24 26-24 60z" fill="#fff" stroke="#c9c2b0" stroke-width="2"/>
+    <text x="88" y="348" text-anchor="middle" font-size="18" font-weight="800" fill="#6d4c2a" font-family="Tahoma,sans-serif">✍️ مين كتبه؟</text>
+    ${ring(30,150,124,208)}
+  </g>
+  <g class="hot" data-k="world">
+    <g transform="translate(58 92)"><rect x="-22" y="-20" width="44" height="28" fill="#e9c77f"/><path d="M-26-20H26L0-40Z" fill="#c8963e"/><circle cy="-46" r="6" fill="#d9a84e"/></g>
+    <text x="58" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="#6d4c2a" font-family="Tahoma,sans-serif">أورشليم</text>
+    <path d="M86 80Q130 30 170 60" fill="none" stroke="#a3202f" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <circle cx="178" cy="78" r="30" fill="#5aa6d6"/><path d="M162 66q12-8 20 2t-6 18q-12-2-14-20zM184 88q10-4 14 6t-8 10z" fill="#8cc47a"/>
+    <text x="178" y="128" text-anchor="middle" font-size="15" font-weight="800" fill="#6d4c2a" font-family="Tahoma,sans-serif">أقصى الأرض</text>
+    ${ring(22,20,196,118)}
+  </g>
+  <g class="hot" data-k="incense">
+    <path d="M516 40V200M500 40V196M532 40V196" stroke="#b9975f" stroke-width="2.5"/>
+    <circle cx="516" cy="40" r="8" fill="#d9a84e"/>
+    <path d="M490 196H542L536 236Q516 252 496 236Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+    <path d="M492 196Q516 176 540 196Z" fill="#c99a40"/>
+    <g fill="none" stroke="#c9c2d8" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M508 250q-14 18 0 34t0 34"/><path d="M526 254q14 16 2 32t4 30"/></g>
+    ${ring(470,22,96,306)}
+  </g>`;
+explore({svg:'#acts',chips:'#chips0',say:'#say0',verse:'#v0',step:0,keys:['book','fire','writer','world','incense'],info:{
+  book:{n:'أعمال الرسل',t:'ده سفر <b>أعمال الرسل</b>: بيحكي اللي عمله الرسل بعد ما يسوع صعد للسما. و«<b>الإبركسيس</b>» كلمة يوناني معناها «<b>الأعمال</b>».'},
+  fire:{n:'الروح القدس',t:'البطل الحقيقي في السفر ده هو <b>الروح القدس</b> 🔥. حلّ على التلاميذ يوم الخمسين زي <b>ألسنة نار</b>، واداهم قوة يبشّروا.'},
+  writer:{n:'لوقا',t:'اللي كتب سفر أعمال الرسل هو <b>لوقا</b>، نفس اللي كتب <b>إنجيل لوقا</b> ✍️.'},
+  world:{n:'للعالم كله',t:'الكرازة بدأت من <b>أورشليم</b>، ووصلت لـ<b>أقصى الأرض</b>، زي ما يسوع قال لتلاميذه 🌍.'},
+  incense:{n:'البخور',t:'وإحنا بنسمع الإبركسيس، أبونا بيعمل <b>دورة بخور صغيرة</b> في أول الكنيسة 💨.'}
+}});
+
+/* ---------- 1: the tree grows ---------- */
+const EV=[
+  ['🔥','الروح القدس حلّ يوم الخمسين','يوم الخمسين <b>الروح القدس</b> حلّ على التلاميذ، و<b>الكنيسة اتولدت</b>! 🌱 وبعدين؟'],
+  ['🗣️','بطرس بيعظ و3000 بيآمنوا','بطرس وقف يعظ بشجاعة، وآمن واتعمد <b>حوالي 3000</b> في يوم واحد! الشجرة طلع لها جذع 🌿'],
+  ['🦵','شفاء الأعرج عند باب الهيكل','بطرس قال للأعرج: «<b>باسم يسوع المسيح الناصري قم وامشِ</b>»، فقام وبقى يمشي ويطفر! 🌳'],
+  ['🌟','استفانوس أول شهيد','<b>استفانوس</b> شاف السما مفتوحة، وسامح اللي رجموه. ومع الضيقة الكنيسة فضلت تكبر.'],
+  ['🛞','فيلبس والخصي الحبشي','<b>فيلبس</b> شرح للخصي الحبشي عن يسوع وعمّده، فرجع بلده <b>فرحان</b>. الكلمة وصلت أفريقيا! 🌍'],
+  ['⛵','بولس بيبشّر الأمم','شاول بقى <b>بولس</b>، ولف العالم يبشّر، لحد ما الكلمة وصلت <b>روما</b>! 🍎']
+];
+const SHUF=[3,0,5,2,4,1]; let en=0;
+const leaf='#5da35a', leaf2='#6dbb63';
+const FRUIT=[[250,120],[330,96],[372,170],[214,170],[300,150],[408,200],[190,214],[276,70],[350,220],[244,226]];
+$('#tree').innerHTML=`
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9f7"/><stop offset="1" stop-color="#fdf3dc"/></linearGradient></defs>
+  <rect width="600" height="380" fill="url(#sky)"/>
+  <circle cx="530" cy="60" r="30" fill="#ffe08a"/>
+  <ellipse cx="300" cy="404" rx="400" ry="74" fill="#8cc47a"/>
+  <g class="tg" data-s="1" data-to="1"><path d="M300 336V292" stroke="#6d4320" stroke-width="8" stroke-linecap="round"/><path d="M300 296q-26-4-30-22q22 0 30 22zM300 300q26-6 30-24q-22 2-30 24z" fill="${leaf}"/></g>
+  <g class="tg" data-s="2"><path d="M282 338C290 294 292 252 294 196H306C308 252 310 294 318 338Z" fill="#8a5a2c"/>
+    <path d="M298 252Q262 232 236 200M302 238Q340 216 364 186" stroke="#8a5a2c" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <circle cx="236" cy="196" r="20" fill="${leaf}"/><circle cx="364" cy="182" r="20" fill="${leaf}"/><circle cx="300" cy="186" r="22" fill="${leaf}"/></g>
+  <g class="tg" data-s="3"><path d="M297 214Q272 182 262 150M303 206Q330 172 344 140M296 262Q240 260 196 236M304 262Q360 258 404 228" stroke="#8a5a2c" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <g fill="${leaf}"><circle cx="262" cy="146" r="30"/><circle cx="344" cy="136" r="30"/><circle cx="196" cy="232" r="26"/><circle cx="404" cy="224" r="26"/><circle cx="300" cy="170" r="32"/></g></g>
+  <g class="tg" data-s="4"><g fill="${leaf2}"><circle cx="300" cy="120" r="58"/><circle cx="234" cy="168" r="48"/><circle cx="368" cy="160" r="48"/><circle cx="256" cy="104" r="40"/><circle cx="346" cy="100" r="40"/></g></g>
+  <g class="tg" data-s="5"><g fill="${leaf}"><circle cx="178" cy="210" r="40"/><circle cx="422" cy="200" r="40"/><circle cx="300" cy="64" r="44"/><circle cx="200" cy="140" r="38"/><circle cx="400" cy="132" r="38"/></g>
+    <g fill="#fff">${[[200,120],[300,40],[410,110],[170,200],[430,190],[260,90],[340,80]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6"/><circle cx="${p[0]}" cy="${p[1]}" r="2.5" fill="#ffd24a"/>`).join('')}</g></g>
+  <g class="tg" data-s="6"><g fill="#d9483b" stroke="#a3202f" stroke-width="2">${FRUIT.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9"/>`).join('')}</g>
+    <g fill="none" stroke="#3b2556" stroke-width="3.5" stroke-linecap="round"><path d="M96 70q10-10 20 0q10-10 20 0"/><path d="M460 110q8-8 16 0q8-8 16 0"/><path d="M140 120q7-7 14 0q7-7 14 0"/></g></g>
+  <text x="300" y="368" text-anchor="middle" font-size="20" font-weight="800" fill="#2c5a2a" font-family="Tahoma,sans-serif">بيعة الله المقدسة</text>`;
+function treeDraw(){$$('#tree .tg').forEach(g=>{const s=+g.dataset.s,to=g.dataset.to?+g.dataset.to:99;g.classList.toggle('on',en>=s&&en<=to);});}
+function evInit(){
+  en=0;treeDraw();
+  $('#ev').innerHTML=SHUF.map(i=>`<button class="tile" data-i="${i}"><i>${EV[i][0]}</i><span class="n"></span>${EV[i][1]}</button>`).join('');
+  $('#say1').innerHTML='إيه أول حاجة حصلت بعد ما يسوع صعد للسما؟';
+  $$('#ev .tile').forEach(t=>t.onclick=()=>{
+    if(t.disabled)return; const i=+t.dataset.i;
+    if(i!==en){nope(t);$('#say1').innerHTML='لأ… فكّر: إيه اللي حصل <b>قبلها</b>؟ 🙂';return;}
+    en++;t.disabled=true;t.classList.add('used');t.querySelector('.n').textContent=en;treeDraw();
+    $('#say1').innerHTML=`<span class="pop">${EV[i][2]}</span>`;
+    if(en===EV.length){
+      $('#say1').innerHTML=`<span class="pop">${EV[i][2]}<br>شوف الشجرة كبرت إزاي! 🌳 ده معنى خاتمة الإبركسيس: «<b>لم تزل كلمة الرب تنمو…</b>»</span> <button class="big" id="again1" style="font-size:20px;padding:6px 16px 2px">من الأول ↻</button>`;
+      $('#again1').onclick=evInit;finish(1);}
+  });
+}
+evInit();
+
+/* ---------- 2: lectionary ---------- */
+const MEAN=['«<b>الإبركسيس</b>» يعني «<b>الأعمال</b>»: أعمال الرسل.','الرسل هم <b>آباؤنا</b> في الإيمان: منهم الإيمان وصل لنا.','«<b>الأطهار</b>» يعني القديسين الأنقيا.','بنطلب إن <b>بركة الرسل</b> تكون معانا.'];
+$$('.w').forEach(w=>press(w,()=>{w.classList.add('seen');$('#say2').innerHTML=`<span class="pop">${MEAN[+w.dataset.m]}</span>`;}));
+const VB=[['🌱','تنمو','«<b>تنمو</b>» 🌱: بتكبر وتطول.'],['🍃','تكثر','«<b>تكثر</b>» 🍃: الناس اللي بتحب يسوع بتزيد.'],['💪','تعتز','«<b>تعتز</b>» 💪: بتبقى قوية وغالية.'],['⚓','تثبت','«<b>تثبت</b>» ⚓: جذورها عميقة، محدش يقدر يقلعها.']];
+const VSH=[2,0,3,1]; let vn=0;
+$('#plant').innerHTML=`
+  <rect x="0" y="86" width="220" height="44" fill="#e6d2a6"/>
+  <g class="p4" stroke="#8a5a2c" stroke-width="4" fill="none" stroke-linecap="round"><path d="M110 88q-6 16-26 26M110 88q4 20 22 30M110 92v32M110 96q-20 6-36 4M110 96q22 4 38 0"/></g>
+  <g class="p3"><circle cx="110" cy="44" r="44" fill="#ffe08a" opacity=".55"/></g>
+  <g class="p1"><path d="M110 88V18" stroke="#6d4320" stroke-width="7" stroke-linecap="round"/>
+    <path d="M110 40q-26-4-30-22q22 0 30 22zM110 34q26-6 30-24q-22 2-30 24z" fill="#5da35a"/>
+    <g class="p2" fill="#6dbb63"><path d="M110 62q-30-2-36-20q24-2 36 20zM110 56q30-4 36-22q-24 0-36 22zM110 76q-24 0-30-14q20-2 30 14zM110 72q24-2 30-16q-20 0-30 16z"/></g></g>`;
+function verbInit(){
+  vn=0;$('#me').hidden=true;$('#plant').setAttribute('class','plant');
+  $('#tB').innerHTML='«لم تزل كلمة الرب '+VB.map((v,i)=>`<span class="slot">${i?'و':''}؟</span>`).join(' ')+' في بيعة الله المقدسة. آمين»';
+  $('#tB').querySelector('.slot').classList.add('next');
+  $('#vb').innerHTML=VSH.map(i=>`<button class="tile" data-i="${i}"><i>${VB[i][0]}</i>${VB[i][1]}</button>`).join('');
+  $$('#vb .tile').forEach(t=>t.onclick=()=>{
+    if(t.disabled)return; const i=+t.dataset.i, sl=$('#tB').querySelectorAll('.slot');
+    if(i!==vn){nope(t);$('#say2').innerHTML='لأ… الكلمة بتعمل إيه الأول؟ 🙂';return;}
+    sl[vn].textContent=(vn?'و':'')+VB[i][1];sl[vn].className='slot on pop';t.disabled=true;t.classList.add('used');vn++;
+    $('#plant').setAttribute('class','plant '+Array.from({length:vn},(_,k)=>'v'+(k+1)).join(' '));
+    if(vn<VB.length){sl[vn].classList.add('next');$('#say2').innerHTML=`<span class="pop">${VB[i][2]}</span>`;return;}
+    $('#say2').innerHTML=`<span class="pop">${VB[i][2]} 🎉 و«<b>بيعة الله</b>» يعني <b>كنيسة</b> ربنا.</span> <button class="big" id="again2" style="font-size:20px;padding:6px 16px 2px">تاني ↻</button>`;
+    $('#again2').onclick=verbInit;$('#me').hidden=false;finish(2);
+  });
+}
+verbInit();
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['«الإبركسيس» يعني إيه؟',['الأعمال','الجامعة','الرسايل'],0],
+  ['مين اللي كتب سفر أعمال الرسل؟',['بولس','لوقا','بطرس'],1],
+  ['إيه اللي حصل يوم الخمسين؟',['الروح القدس حلّ على التلاميذ','بولس اتسجن','يسوع اتولد'],0],
+  ['في الإبركسيس، أبونا بيعمل دورة بخور…',['في الكنيسة كلها','صغيرة في أول الكنيسة','مافيش بخور خالص'],1],
+  ['خاتمة الإبركسيس: «لم تزل كلمة الرب…»',['تنمو وتكثر وتعتز وتثبت','تنام وتستريح','تمشي وتسافر'],0]
+];
+const QEND='شاطر! الكنيسة لسه بتكبر لحد النهارده، وإنت ورقة خضرا فيها 🌳';
+const QVERSE='<div class="verse">«ستنالون قوة متى حلّ الروح القدس عليكم»<span>أعمال الرسل 1: 8</span></div>';
+
+/* ---------- quiz ---------- */
+let qi=0; const qz=$('#quiz'), QSTEP=steps.length-1;
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML=`<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">${QEND}</p>${QVERSE}<div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>`;
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(QSTEP);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيت لحم بيت الخبز</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: one night-sky page (Bethlehem night) holding a single warm "lit room" card that changes per step; big tap targets for small kids. */
+:root{
+  color-scheme:dark;
+  --night:#131838; --night-2:#232c63; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --wheat:#f2c14e; --crust:#b97a2e; --bread:#e8b765; --ember:#ff7a3d;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 15% 8%,rgba(255,224,138,.9) 0 1.5px,transparent 2px),radial-gradient(circle at 78% 4%,rgba(255,255,255,.8) 0 1.2px,transparent 2px),radial-gradient(circle at 42% 12%,rgba(255,255,255,.6) 0 1px,transparent 2px),radial-gradient(circle at 92% 16%,rgba(255,224,138,.7) 0 1.4px,transparent 2px),radial-gradient(circle at 6% 22%,rgba(255,255,255,.5) 0 1px,transparent 2px),linear-gradient(var(--night),var(--night-2));
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px;direction:rtl}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.tap{cursor:pointer;outline:none}
+.tap:focus-visible{outline:4px solid var(--ember);outline-offset:3px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:10px}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(22px,5.4vw,30px);line-height:1.5;text-align:center}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes flick{50%{transform:scale(1.12,.9)}}
+@keyframes floatup{to{transform:translateY(-120px) rotate(18deg);opacity:0}}
+.shake{animation:shake .4s}
+/* buttons */
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.big:focus-visible,.opt:focus-visible,.note:focus-visible,.tile:focus-visible,nav button:focus-visible,.dots button:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+/* step 0 door */
+.door{transform-box:fill-box;transform-origin:0% 50%;transition:transform 1s cubic-bezier(.6,0,.3,1)}
+.opened .door{transform:scaleX(.07)}
+.glow{opacity:0;transition:opacity 1s .3s}
+.opened .glow{opacity:1}
+.bigstar{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s infinite}
+/* step 1 tiles */
+.tiles{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tile{font-family:var(--display);font-size:clamp(34px,9vw,52px);line-height:1.2;min-width:130px;padding:14px 18px 6px;border-radius:20px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;text-align:center}
+.tile small{display:block;font-family:var(--body);font-size:16px;font-weight:700;color:var(--ink-soft)}
+.tile.flip{background:var(--wheat)}
+.eq{font-family:var(--display);font-size:40px;color:var(--crust)}
+/* step 2 objects */
+.obj .ring{fill:none;stroke:var(--ember);stroke-width:4;stroke-dasharray:8 8;transform-box:fill-box;transform-origin:center;animation:pulse 1.4s infinite}
+.obj.found .ring{stroke:var(--ok);stroke-dasharray:none;animation:none;opacity:.7}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s infinite}
+.obj .mv,.obj .dgh{transform-box:fill-box;transform-origin:center}
+.flour{opacity:0;transform-box:fill-box}
+.obj.act[data-k=sieve] .mv{animation:sift 1.8s}
+.obj.act .flour{animation:fall .9s 2}
+.obj.act .flour:nth-child(2n){animation-delay:.2s}
+.obj.act .flour:nth-child(3n){animation-delay:.4s}
+.obj.act[data-k=oven] .flame{animation:roar 1.8s}
+.obj.act .dgh{animation:knead 1.8s}
+.obj.act[data-k=stamp] .mv{animation:press 1.8s}
+.obj.act[data-k=basket] .mv{animation:hop .9s 2}
+@keyframes sift{0%,100%{transform:translateX(0)}12%,37%,62%,87%{transform:translateX(10px) rotate(5deg)}25%,50%,75%{transform:translateX(-10px) rotate(-5deg)}}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(90px)}}
+@keyframes roar{0%,100%{transform:scale(1)}30%,70%{transform:scale(1.7,1.9)}50%{transform:scale(1.45,1.6)}}
+@keyframes knead{0%,100%{transform:scale(1)}20%,60%{transform:scale(1.2,.68)}40%,80%{transform:scale(.84,1.28)}}
+@keyframes press{0%,100%{transform:translateY(0)}35%,60%{transform:translateY(112px)}47%{transform:translateY(104px)}}
+@keyframes hop{50%{transform:translateY(-16px)}}
+.found5{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.found5 i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crust)}
+.found5 i.on{background:var(--ok);border-color:var(--ok)}
+/* step 3 notes */
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.note{min-height:128px;border-radius:20px;border:4px dashed var(--crust);background:#fff;color:var(--ink);font-family:var(--body);font-size:clamp(16px,4vw,19px);font-weight:700;line-height:1.55;padding:10px 12px;cursor:pointer;text-align:center}
+.note .n{display:block;font-size:46px;line-height:1.1;color:var(--ember)}
+.note.open{border-style:solid;background:var(--wheat)}
+.note.open .n{font-size:26px;color:var(--ink)}
+/* step 4 yes/no */
+.yn{background:#fff;border:4px solid var(--crust);border-radius:22px;padding:18px 14px;text-align:center;font-family:var(--display);font-size:clamp(28px,7vw,40px);line-height:1.3;min-height:110px;display:grid;place-items:center;margin:10px 0}
+.yn.good{border-color:var(--ok);background:#dff5e8}
+.yn.bad{border-color:var(--no);background:#fde3df}
+.by{background:var(--ok)!important;box-shadow:0 5px 0 #1f6e49!important}
+.bn{background:var(--no)!important;box-shadow:0 5px 0 #96281e!important}
+/* step 5 bake */
+.bakewrap{position:relative}
+#doughwrap{transform-box:fill-box;transform-origin:center;transition:transform 1.4s ease-in-out}
+#doughwrap.inoven{transform:translate(296px,-4px) scale(.5)}
+#de{transition:fill 1s,stroke 1s}
+#stamp{opacity:0}
+#stamp.hit{animation:stamphit 1.3s}
+@keyframes stamphit{0%{transform:translateY(-70px);opacity:0}35%,60%{transform:translateY(0);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+#marks{opacity:0;transition:opacity .2s .55s}
+#marks.on{opacity:1}
+.fl{position:absolute;font-size:30px;color:var(--ember);pointer-events:none;animation:floatup 1.5s ease-out forwards}
+.psalm{min-height:86px;justify-content:center;text-align:center;flex-direction:column;gap:0}
+.psalm q{quotes:"«" "»";font-family:var(--display);font-size:clamp(22px,5.6vw,30px);line-height:1.4}
+.psalm small{color:var(--ink-soft);font-size:15px}
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(20px,5vw,24px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">بيت لحم: بيت الخبز<small>الدرس 1 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0 -->
+    <section data-step>
+      <h2>أوضة صغيرة في الكنيسة</h2>
+      <p class="lead">في الكنيسة فيه أوضة صغيرة ليها اسم جميل. <span class="hint">اضغط على الباب وافتحه!</span></p>
+      <svg class="scene tap" id="doorScene" viewBox="0 0 600 340" role="button" tabindex="0" aria-label="افتح باب بيت لحم">
+        <rect width="600" height="340" fill="#131838"/>
+        <g fill="#fff"><circle cx="60" cy="40" r="2"/><circle cx="140" cy="80" r="1.5"/><circle cx="230" cy="30" r="2"/><circle cx="350" cy="55" r="1.5"/><circle cx="540" cy="110" r="2"/><circle cx="90" cy="130" r="1.5"/></g>
+        <polygon class="bigstar" fill="#ffe08a" points="490,22 499,50 528,50 505,67 514,95 490,78 466,95 475,67 452,50 481,50"/>
+        <rect x="130" y="110" width="340" height="230" fill="#d9b98a"/>
+        <path d="M110 118 L300 60 L490 118 Z" fill="#a8552e"/>
+        <path d="M300 30 v34 M286 42 h28" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/>
+        <rect x="205" y="126" width="190" height="42" rx="10" fill="#7a4a22"/>
+        <text x="300" y="158" text-anchor="middle" font-family="Lalezar,Tahoma" font-size="30" fill="#ffe08a">بيت لحم</text>
+        <path d="M240 340 V235 a60 60 0 0 1 120 0 V340 Z" fill="#3a1c08"/>
+        <g class="glow">
+          <path d="M240 340 V235 a60 60 0 0 1 120 0 V340 Z" fill="#ffcf70"/>
+          <g data-qb="34" transform="translate(300,275)"></g>
+        </g>
+        <g class="door">
+          <path d="M240 340 V235 a60 60 0 0 1 120 0 V340 Z" fill="#7a4a22" stroke="#4b2a10" stroke-width="4"/>
+          <path d="M300 180 V340 M250 250 H350" stroke="#4b2a10" stroke-width="4"/>
+          <circle cx="340" cy="275" r="6" fill="#ffe08a"/>
+        </g>
+      </svg>
+      <div class="say" id="say0">الأوضة دي اسمها… ؟</div>
+    </section>
+
+    <!-- 1 -->
+    <section data-step hidden>
+      <h2>ليه اسمها بيت لحم؟</h2>
+      <p class="lead">اضغط على كل كلمة وشوف معناها.</p>
+      <div class="tiles">
+        <button class="tile" id="t1" data-b="بيت<small>مكان نعيش فيه</small>">بيت<small>اضغط</small></button>
+        <span class="eq">+</span>
+        <button class="tile" id="t2" data-b="خبز<small>«لحم» يعني خبز</small>">لحم<small>اضغط</small></button>
+      </div>
+      <div class="say" id="say1">بيت + لحم = ؟</div>
+      <p class="lead" style="margin-top:12px">ومين اتولد في مدينة بيت لحم؟ <span class="hint">اضغط على النجمة.</span></p>
+      <svg class="scene tap" id="starScene" viewBox="0 0 600 220" role="button" tabindex="0" aria-label="اضغط على النجمة">
+        <rect width="600" height="220" fill="#131838"/>
+        <g fill="#fff"><circle cx="70" cy="40" r="2"/><circle cx="180" cy="70" r="1.5"/><circle cx="520" cy="50" r="2"/><circle cx="430" cy="90" r="1.5"/></g>
+        <polygon class="bigstar" fill="#ffe08a" points="300,12 311,46 347,46 318,67 329,101 300,80 271,101 282,67 253,46 289,46"/>
+        <g id="manger" opacity="0" style="transition:opacity .8s">
+          <path d="M300 100 L250 215 H350 Z" fill="#ffe08a" opacity=".35"/>
+          <path d="M235 185 h130 l-14 30 h-102 z" fill="#7a4a22"/>
+          <path d="M245 185 q55 -26 110 0" fill="#f2c14e"/>
+          <ellipse cx="300" cy="178" rx="34" ry="13" fill="#fff4d9"/>
+          <circle cx="328" cy="172" r="11" fill="#f1c9a0"/>
+          <circle cx="328" cy="172" r="17" fill="none" stroke="#ffe08a" stroke-width="3"/>
+        </g>
+      </svg>
+      <div class="verse" id="v1" hidden>«أنا هو خبز الحياة»<span>يسوع قال كده (يوحنا 6: 35). خبز الحياة اتولد في بيت الخبز!</span></div>
+    </section>
+
+    <!-- 2 -->
+    <section data-step hidden>
+      <h2>جوّه بيت لحم فيه إيه؟</h2>
+      <p class="lead">اضغط على كل حاجة في الأوضة واعرف اسمها.</p>
+      <svg class="scene" id="room" viewBox="0 0 640 380" aria-label="أوضة بيت لحم من جوه">
+        <rect width="640" height="380" fill="#f0d9a8"/>
+        <rect y="290" width="640" height="90" fill="#b98a55"/>
+        <path d="M300 30 v40 M284 44 h32" stroke="#a8552e" stroke-width="6" stroke-linecap="round"/>
+        <!-- oven -->
+        <g class="obj tap" data-k="oven" tabindex="0" role="button" aria-label="الفرن">
+          <rect x="440" y="90" width="180" height="205" rx="16" fill="#a8552e"/>
+          <path d="M440 140 h180 M440 190 h180 M440 240 h180 M500 90 v50 M560 140 v50 M500 190 v50" stroke="#8a4020" stroke-width="3"/>
+          <path d="M470 295 V205 a60 60 0 0 1 120 0 V295 Z" fill="#2a1208"/>
+          <path class="flame" d="M530 290 c-34 -8 -30 -40 -12 -58 c2 16 12 16 12 -6 c26 20 34 56 0 64z" fill="#ff7a3d"/>
+          <circle class="ring" cx="530" cy="190" r="100"/>
+        </g>
+        <!-- table + dough -->
+        <g class="obj tap" data-k="table" tabindex="0" role="button" aria-label="ترابيزة العجن">
+          <rect x="190" y="232" width="220" height="16" rx="4" fill="#7a4a22"/>
+          <rect x="204" y="248" width="14" height="60" fill="#5e3616"/><rect x="382" y="248" width="14" height="60" fill="#5e3616"/>
+          <ellipse class="dgh" cx="300" cy="216" rx="58" ry="20" fill="#f6ead0" stroke="#d9c08f" stroke-width="3"/>
+          <ellipse class="ring" cx="300" cy="254" rx="124" ry="66"/>
+        </g>
+        <!-- sieve -->
+        <g class="obj tap" data-k="sieve" tabindex="0" role="button" aria-label="المنخل">
+          <g fill="#fffaf0" stroke="#d9c08f" stroke-width="1"><circle class="flour" cx="66" cy="160" r="4"/><circle class="flour" cx="80" cy="166" r="3"/><circle class="flour" cx="92" cy="160" r="4"/><circle class="flour" cx="104" cy="168" r="3"/><circle class="flour" cx="116" cy="160" r="4"/><circle class="flour" cx="74" cy="172" r="3"/><circle class="flour" cx="98" cy="174" r="3"/></g>
+          <g class="mv"><circle cx="90" cy="110" r="44" fill="#e9d3a0" stroke="#7a4a22" stroke-width="9"/>
+          <path d="M58 90 h64 M52 110 h76 M58 130 h64 M70 76 v68 M90 70 v80 M110 76 v68" stroke="#b79a62" stroke-width="2"/></g>
+          <circle class="ring" cx="90" cy="110" r="60"/>
+        </g>
+        <!-- stamp -->
+        <g class="obj tap" data-k="stamp" tabindex="0" role="button" aria-label="الختم">
+          <rect x="246" y="88" width="108" height="10" rx="3" fill="#7a4a22"/>
+          <g class="mv"><circle cx="300" cy="62" r="26" fill="#a36a30" stroke="#6b3f1d" stroke-width="4"/>
+          <path d="M300 46 v32 M284 62 h32" stroke="#ffe7b0" stroke-width="5" stroke-linecap="round"/></g>
+          <circle class="ring" cx="300" cy="64" r="46"/>
+        </g>
+        <!-- basket -->
+        <g class="obj tap" data-k="basket" tabindex="0" role="button" aria-label="السبت">
+          <g class="mv"><g data-qb="20" transform="translate(70,292)"></g><g data-qb="20" transform="translate(110,288)"></g></g>
+          <path d="M34 300 h112 l-12 56 h-88 z" fill="#c9903f" stroke="#7a4a22" stroke-width="4"/>
+          <path d="M40 318 h100 M44 336 h92 M62 300 l6 56 M90 300 v56 M118 300 l-6 56" stroke="#7a4a22" stroke-width="2"/>
+          <circle class="ring" cx="90" cy="318" r="70"/>
+        </g>
+      </svg>
+      <div class="say" id="say2">دوّر على 5 حاجات.</div>
+      <div class="found5" id="found5"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <!-- 3 -->
+    <section data-step hidden>
+      <h2>ليه بنصلّي المزامير؟</h2>
+      <p class="lead">المزامير صلوات وترانيم داود النبي. الخدام بيصلّوها طول ما هم بيعجنوا وبيخبزوا.</p>
+      <p class="hint">اضغط على كل نغمة واعرف السبب.</p>
+      <div class="notes" id="notes">
+        <button class="note" data-t="القربانة مش عيش عادي. دي هتتحط على المذبح وتبقى جسد المسيح."><span class="n">♪</span>اضغط</button>
+        <button class="note" data-t="علشان قلبنا يفضل مع ربنا وإحنا بنشتغل."><span class="n">♫</span>اضغط</button>
+        <button class="note" data-t="علشان المكان يتملي صلاة بدل الكلام والهزار."><span class="n">♪</span>اضغط</button>
+        <button class="note" data-t="علشان نسبّح ربنا زي الملايكة في السما."><span class="n">♫</span>اضغط</button>
+      </div>
+      <div class="say" id="say3" hidden>برافو! الشغل في بيت لحم نفسه صلاة.</div>
+    </section>
+
+    <!-- 4 -->
+    <section data-step hidden>
+      <h2>ينفع ولا ما ينفعش؟</h2>
+      <p class="lead">إيه اللي ينفع نعمله جوّه بيت لحم؟</p>
+      <div class="yn" id="ynCard"></div>
+      <div class="row" id="ynBtns">
+        <button class="big by" id="ynYes">ينفع ✓</button>
+        <button class="big bn" id="ynNo">ما ينفعش ✗</button>
+      </div>
+      <div class="say" id="say4" style="margin-top:12px">اختار الإجابة الصح.</div>
+    </section>
+
+    <!-- 5 -->
+    <section data-step hidden>
+      <h2>صلِّ واخبز</h2>
+      <p class="lead">كل ما تصلّي آية من المزامير، العجينة تتعجن أكتر.</p>
+      <div class="bakewrap" id="bakewrap">
+        <svg class="scene" viewBox="0 0 600 300" aria-label="عجن وخبز القربانة">
+          <rect width="600" height="300" fill="#f0d9a8"/>
+          <rect y="232" width="600" height="68" fill="#b98a55"/>
+          <rect x="400" y="60" width="180" height="176" rx="16" fill="#a8552e"/>
+          <path d="M400 110 h180 M400 160 h180 M460 60 v50 M520 110 v50" stroke="#8a4020" stroke-width="3"/>
+          <path d="M430 236 V150 a60 60 0 0 1 120 0 V236 Z" fill="#2a1208"/>
+          <path class="flame" id="flame5" d="M490 232 c-34 -8 -30 -40 -12 -58 c2 16 12 16 12 -6 c26 20 34 56 0 64z" fill="#ff7a3d"/>
+          <rect x="40" y="196" width="310" height="16" rx="4" fill="#7a4a22"/>
+          <rect x="58" y="212" width="14" height="50" fill="#5e3616"/><rect x="318" y="212" width="14" height="50" fill="#5e3616"/>
+          <g id="doughwrap">
+            <ellipse id="de" cx="195" cy="176" rx="84" ry="20" fill="#f6ead0" stroke="#d9c08f" stroke-width="3"/>
+            <g id="marks" transform="translate(195,160) scale(1,.62)"><g data-qbm="56"></g></g>
+          </g>
+          <g transform="translate(195,0)"><g id="stamp">
+            <rect x="-10" y="58" width="20" height="78" rx="6" fill="#6b3f1d"/>
+            <ellipse cx="0" cy="152" rx="60" ry="30" fill="#a36a30" stroke="#6b3f1d" stroke-width="4"/>
+          </g></g>
+        </svg>
+      </div>
+      <div class="say psalm" id="psalm"><span>اضغط على الزرار وابدأ صلِّ.</span></div>
+      <div class="row" style="margin-top:12px">
+        <button class="big" id="bakeBtn">صلِّ واعجن</button>
+        <button class="big" id="bakeAgain" hidden style="background:#7a4a22;box-shadow:0 5px 0 #4b2a10">من جديد</button>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+
+/* qurbana drawing: marks only (cross + 12 small crosses), optionally with the bread disc */
+function marks(r){
+  let d=`M0 ${-r*.22} V${r*.22} M${-r*.22} 0 H${r*.22}`;
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*r*.58,y=Math.sin(a)*r*.58,s=r*.08;
+    d+=` M${(x-s).toFixed(1)} ${y.toFixed(1)} H${(x+s).toFixed(1)} M${x.toFixed(1)} ${(y-s).toFixed(1)} V${(y+s).toFixed(1)}`;}
+  return `<circle r="${r*.8}" fill="none" stroke="#b97a2e" stroke-width="${r*.05}"/><rect x="${-r*.3}" y="${-r*.3}" width="${r*.6}" height="${r*.6}" fill="none" stroke="#b97a2e" stroke-width="${r*.05}"/><path d="${d}" stroke="#8a5320" stroke-width="${r*.07}" stroke-linecap="round" fill="none"/>`;
+}
+$$('[data-qb]').forEach(g=>{const r=+g.dataset.qb;g.innerHTML=`<circle r="${r}" fill="#e8b765" stroke="#b97a2e" stroke-width="${r*.09}"/>`+marks(r);});
+$$('[data-qbm]').forEach(g=>{g.innerHTML=marks(+g.dataset.qbm);});
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+
+/* ---------- 0: door ---------- */
+press($('#doorScene'),()=>{
+  $('#doorScene').classList.add('opened');
+  $('#say0').innerHTML='الأوضة دي اسمها <b>بيت لحم</b>. هنا بنخبز <b>القربان</b> بتاع القداس.';
+  finish(0);
+});
+
+/* ---------- 1: name ---------- */
+let flipped=0, star=false;
+['#t1','#t2'].forEach(id=>{const t=$(id);t.onclick=()=>{
+  if(t.classList.contains('flip'))return;
+  t.classList.add('flip','pop');t.innerHTML=t.dataset.b;flipped++;
+  if(flipped===2){$('#say1').innerHTML='بيت لحم يعني <b>بيت الخبز</b>!';check1();}
+};});
+press($('#starScene'),()=>{$('#manger').setAttribute('opacity','1');$('#v1').hidden=false;star=true;check1();});
+function check1(){if(flipped===2&&star)finish(1);}
+
+/* ---------- 2: objects ---------- */
+const OBJ={
+  oven:'<b>الفرن:</b> هنا القربان بيستوي بالنار.',
+  table:'<b>ترابيزة العجن:</b> هنا بنعجن الدقيق والمية والخميرة.',
+  sieve:'<b>المنخل:</b> بينضّف الدقيق علشان يبقى نقي.',
+  stamp:'<b>الختم:</b> خشبة عليها صلبان، بنختم بيها كل قربانة.',
+  basket:'<b>السَبَت:</b> بنحط فيه القربان ونوديه للمذبح.'
+};
+let found=0;
+$$('#room .obj').forEach(g=>press(g,()=>{
+  $('#say2').innerHTML=OBJ[g.dataset.k];
+  g.classList.remove('act');void g.getBoundingClientRect();g.classList.add('act');
+  if(!g.classList.contains('found')){g.classList.add('found');$$('#found5 i')[found].classList.add('on');found++;
+    if(found===5){finish(2);setTimeout(()=>{$('#say2').innerHTML+=' &nbsp;برافو، لقيت الخمسة!';},50);}}
+}));
+
+/* ---------- 3: why psalms ---------- */
+let opened=0;
+$$('#notes .note').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('open'))return;
+  b.classList.add('open','pop');b.innerHTML='<span class="n">♪</span>'+b.dataset.t;opened++;
+  if(opened===4){$('#say3').hidden=false;finish(3);}
+});
+
+/* ---------- 4: yes / no ---------- */
+const YN=[['نصلّي المزامير',1],['نهزّر ونضحك بصوت عالي',0],['نغسل إيدينا كويس',1],['نتخانق مع بعض',0],['نشتغل بهدوء',1],['نشغّل أغاني',0]];
+let yi=0;
+function ynShow(){
+  const c=$('#ynCard');c.className='yn pop';
+  if(yi>=YN.length){c.textContent='برافو!';c.classList.add('good');$('#ynBtns').hidden=true;
+    $('#say4').innerHTML='بيت لحم مكان <b>صلاة وهدوء ونضافة</b>.';finish(4);return;}
+  c.textContent=YN[yi][0];
+}
+function ynPick(v){
+  if(yi>=YN.length)return;const c=$('#ynCard');
+  if(v===YN[yi][1]){c.classList.add(v?'good':'bad');$('#say4').textContent=v?'صح! ده ينفع في بيت لحم.':'صح! ده ما ينفعش في بيت لحم.';yi++;setTimeout(ynShow,750);}
+  else{c.classList.remove('shake','pop');void c.offsetWidth;c.classList.add('shake');$('#say4').textContent='فكّر تاني…';}
+}
+$('#ynYes').onclick=()=>ynPick(1);$('#ynNo').onclick=()=>ynPick(0);ynShow();
+
+/* ---------- 5: pray & bake ---------- */
+const PS=[['ارحمني يا الله حسب رحمتك','مزمور 51: 1'],['الرب راعيّ فلا يعوزني شيء','مزمور 23: 1'],['باركي يا نفسي الرب','مزمور 103: 1'],['ذوقوا وانظروا ما أطيب الرب','مزمور 34: 8']];
+const de=$('#de'), bb=$('#bakeBtn'); let k=0;
+function shape(){const rx=84-k*7, ry=20+k*4; de.setAttribute('rx',rx);de.setAttribute('ry',ry);de.setAttribute('cy',196-ry);}
+function floatNote(){const w=$('#bakewrap'),s=document.createElement('span');s.className='fl';s.textContent=Math.random()<.5?'♪':'♫';
+  s.style.left=(18+Math.random()*30)+'%';s.style.top='42%';w.appendChild(s);setTimeout(()=>s.remove(),1600);}
+function bakeReset(){k=0;shape();de.setAttribute('fill','#f6ead0');de.setAttribute('stroke','#d9c08f');$('#marks').classList.remove('on');
+  $('#doughwrap').classList.remove('inoven');bb.disabled=false;bb.textContent='صلِّ واعجن';$('#bakeAgain').hidden=true;
+  $('#psalm').innerHTML='<span>اضغط على الزرار وابدأ صلِّ.</span>';}
+bb.onclick=()=>{
+  if(k<4){const p=PS[k];k++;shape();floatNote();floatNote();
+    $('#psalm').innerHTML=`<q>${p[0]}</q><small>${p[1]} · آية ${k} من 4</small>`;
+    bb.textContent=k<4?'صلِّ واعجن':'اختم القربانة';}
+  else if(k===4){k=5;const st=$('#stamp');st.classList.remove('hit');void st.getBoundingClientRect();st.classList.add('hit');$('#marks').classList.add('on');
+    $('#psalm').innerHTML='<span>الختم طبع <b>الصلبان</b> على القربانة.</span>';bb.textContent='دخّلها الفرن';}
+  else if(k===5){k=6;bb.disabled=true;$('#doughwrap').classList.add('inoven');
+    $('#psalm').innerHTML='<span>القربانة في الفرن… ولسه بنصلّي المزامير ♪</span>';
+    setTimeout(()=>{de.setAttribute('fill','#e8b765');de.setAttribute('stroke','#b97a2e');},1500);
+    setTimeout(()=>{$('#doughwrap').classList.remove('inoven');bb.textContent='القربانة جاهزة!';
+      $('#psalm').innerHTML='<span>القربانة جاهزة تروح <b>المذبح</b>. اتعملت كلها بالصلاة!</span>';$('#bakeAgain').hidden=false;finish(5);},3000);}
+};
+$('#bakeAgain').onclick=bakeReset;
+
+/* ---------- 6: quiz ---------- */
+const QZ=[
+  ['بيت لحم يعني إيه؟',['بيت النور','بيت الخبز','بيت الملك'],1],
+  ['بنعمل إيه في بيت لحم؟',['بنخبز القربان','بنلعب','بنرسم'],0],
+  ['بنصلّي إيه وإحنا بنخبز القربان؟',['ولا حاجة','أغاني','المزامير'],2],
+  ['مين قال «أنا هو خبز الحياة»؟',['داود النبي','يسوع المسيح','موسى النبي'],1]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! جاوبت على كل الأسئلة.</p><div class="verse">«أنا هو خبز الحياة»<span>يوحنا 6: 35</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(6);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

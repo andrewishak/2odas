@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الكاثوليكون</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the sanctuary-purple ground of «قداس الكلمة»; a world-wide letter, then "who wrote it?", then the lectionary page. */
+:root{
+  color-scheme:dark;
+  --night:#1f1630; --night-2:#3b2556; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e; --wine:#a3202f;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;overflow-x:hidden;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes breathe{from{opacity:.15}to{opacity:.6}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.tile:focus-visible,.chip:focus-visible,.mbtn:focus-visible,nav button:focus-visible,.dots button:focus-visible,.hot:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+
+/* explore hotspots */
+.hot{cursor:pointer;outline:none}
+.hot .ring{fill:rgba(255,255,255,.01);stroke:#ff7a3d;stroke-width:5;stroke-dasharray:12 9;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.hot:not(.found) .ring{animation:breathe 1.4s infinite alternate}
+.hot.cur .ring{opacity:1;animation:none;stroke-dasharray:none}
+.hot .badge{opacity:0;transition:opacity .3s}
+.hot.found .badge{opacity:1}
+.chips{display:grid;gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.tile{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(16px,4vw,19px);line-height:1.3;padding:8px 6px;cursor:pointer;text-align:center;min-height:56px;touch-action:manipulation}
+.tile i{display:block;font-style:normal;font-family:var(--emoji);font-size:28px;line-height:1.3}
+.tile.bad{background:#fde3df;border-color:var(--no)}
+.tile.used{opacity:.35;border-color:var(--ok);background:#dff5e8;cursor:default}
+
+/* the lectionary book */
+.lect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#7a1f2b;border-radius:16px;padding:10px 8px 14px;margin:8px 0 12px;box-shadow:0 6px 0 #4f121b,inset 0 0 0 3px var(--gold)}
+.pg{background:#fffaf0;padding:12px 14px 14px;min-width:0;min-height:190px;font-weight:800;font-size:clamp(18px,4.4vw,21px);line-height:2}
+.pg:first-child{border-radius:6px 14px 14px 6px;background:linear-gradient(to right,rgba(90,40,10,.18),transparent 26px),#fffaf0}
+.pg:last-child{border-radius:14px 6px 6px 14px;background:linear-gradient(to left,rgba(90,40,10,.18),transparent 26px),#fffaf0}
+.pg h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.3;color:var(--wine);text-align:center}
+.pg h4::before,.pg h4::after{content:' ✠ ';color:var(--gold)}
+.pg .txt{margin:0}
+.pg .note{display:block;margin-top:8px;font-size:15px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+.slot{display:inline-block;min-width:2.6em;padding:0 6px;margin:0 1px;border-bottom:3px dashed var(--crust);border-radius:8px 8px 0 0;color:var(--ink-soft);text-align:center;line-height:1.6}
+.slot.next{background:#fff1e6;border-bottom-color:var(--ember);animation:pulse 1s infinite}
+.slot.on{border-bottom:3px solid var(--ok);background:#dff5e8;color:var(--ink)}
+.rub{color:var(--wine)}
+
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:560px){
+  .lect{grid-template-columns:1fr;padding:8px 8px 12px}
+  .pg{min-height:0}
+  .pg:first-child{border-radius:14px 14px 6px 6px;background:linear-gradient(to top,rgba(90,40,10,.16),transparent 20px),#fffaf0}
+  .pg:last-child{border-radius:6px 6px 14px 14px;background:linear-gradient(to bottom,rgba(90,40,10,.16),transparent 20px),#fffaf0}
+}
+@media (max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* who wrote it */
+.qcard{position:relative;background:#fbf1d6;border:3px solid #c9a46a;border-radius:10px 10px 26px 26px;padding:14px 18px 12px;margin:6px 0 12px;text-align:center;box-shadow:0 5px 0 #d9c08a}
+.qcard::before,.qcard::after{content:'';position:absolute;top:-12px;width:26px;height:26px;border-radius:50%;background:#f1dfb5;border:3px solid #c9a46a}
+.qcard::before{right:-10px}.qcard::after{left:-10px}
+.qcard .q{font-family:var(--display);font-size:clamp(24px,6vw,34px);line-height:1.45;color:var(--wine);margin:0 0 4px}
+.qcard .clue{font-weight:800;font-size:clamp(17px,4.3vw,20px);margin:0}
+.qcard .ref{display:inline-block;margin-top:6px;font-size:15px;font-weight:800;color:#fff;background:var(--ok);border-radius:999px;padding:0 12px}
+.qcard .tag{font-size:15px;color:var(--ink-soft);font-weight:700;margin:0}
+.writers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.wr{display:flex;flex-direction:column;align-items:center;gap:0;border:4px solid var(--crust);border-radius:20px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(18px,4.6vw,22px);padding:8px 4px 6px;cursor:pointer;min-height:118px;touch-action:manipulation}
+.wr .em{font-family:var(--emoji);font-size:30px;line-height:1.2;width:58px;height:58px;border-radius:50%;background:var(--room-2);display:grid;place-items:center}
+.wr .ev{font-family:var(--emoji);font-size:20px;min-height:22px;letter-spacing:2px}
+.wr.bad{background:#fde3df;border-color:var(--no)}
+.wr.ok{border-color:var(--ok);background:#dff5e8}
+.shelf{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:10px 0 0;background:#8a5a2c;border-radius:12px;padding:8px 6px 10px;box-shadow:0 5px 0 #6d4320}
+.shelf span{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;min-height:116px;border-radius:9px;color:#fff;font-weight:800;font-size:15px;line-height:1.1;padding:4px 0;box-shadow:inset 0 6px 0 rgba(255,255,255,.25),inset 0 -6px 0 rgba(0,0,0,.18)}
+.c-james{background:#2f7d6d}.c-peter{background:#2f5fa3}.c-john{background:#a3202f}.c-jude{background:#b97a2e}
+/* fill-in */
+.opts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+@media (max-width:560px){.writers{grid-template-columns:repeat(2,minmax(0,1fr))}.wr{min-height:100px;flex-direction:row;justify-content:center;gap:8px;flex-wrap:wrap}.shelf span{font-size:13px;min-height:100px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الكاثوليكون 🌍<small>الدرس 12 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore -->
+    <section data-step>
+      <h2>رسالة للعالم كله</h2>
+      <p class="lead">بعد البولس بنسمع قراية اسمها غريبة شوية: «الكاثوليكون». <span class="hint">اضغط على الصورة واعرف معناها، فيه 5 أسرار.</span></p>
+      <svg class="scene" id="world" viewBox="0 0 600 360" aria-label="كرة أرضية وجواباتين"></svg>
+      <div class="chips" id="chips0"></div>
+      <div class="say" id="say0">«كاثوليكون»… يعني إيه؟ اضغط واكتشف!</div>
+      <div class="verse" id="v0" hidden>«الله محبة»<span>1 يوحنا 4: 8</span></div>
+    </section>
+
+    <!-- 1: who wrote it -->
+    <section data-step hidden>
+      <h2>مين كاتب الرسالة؟ ✍️</h2>
+      <p class="lead">اقرا الآية والعلامة 🔎، واضغط على الرسول اللي كتبها.</p>
+      <div class="qcard" id="qcard"></div>
+      <div class="writers" id="writers"></div>
+      <div class="say" id="say1">مين فيهم؟</div>
+      <div class="shelf" id="shelf" hidden></div>
+    </section>
+
+    <!-- 2: lectionary page -->
+    <section data-step hidden>
+      <h2>صفحة الكاثوليكون 📖</h2>
+      <p class="lead">فيه كلمات ناقصة في الكتاب! <span class="hint">اختار الكلمة الصح لكل مكان فاضي.</span></p>
+      <div class="lect">
+        <div class="pg"><h4>المقدمة</h4><p class="txt" id="tA"></p><span class="note">مكان النقط «…» بنسمع اسم الرسول اللي كتب الرسالة.</span></div>
+        <div class="pg"><h4>الخاتمة</h4><p class="txt" id="tB"></p></div>
+      </div>
+      <div class="opts3" id="op2"></div>
+      <div class="say" id="say2">أول مكان فاضي: أول كلمة في المقدمة هي اسم القراية نفسها…</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> «الله محبة». الأسبوع ده اعمل <b>حاجة فيها محبة لحد مختلف عنك</b>: زميل جديد، أو حد مش بتلعب معاه عادةً 🤝. علشان الكنيسة «جامعة» وبتحب الكل.</div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+function nope(el){el.classList.remove('shake');void el.getBoundingClientRect();el.classList.add('bad','shake');setTimeout(()=>el.classList.remove('bad','shake'),450);}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- explore helpers ---------- */
+function ring(x,y,w,h,r=16,bx=x+w-6,by=y+6){
+  return `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/><g class="badge" transform="translate(${bx} ${by})"><circle r="14" fill="#2f9e6a" stroke="#fff" stroke-width="3"/><path d="M-6 0 l4 5 l8 -9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function explore(o){
+  const svg=$(o.svg), ch=$(o.chips), found=new Set();
+  ch.style.gridTemplateColumns=`repeat(${o.keys.length},minmax(0,1fr))`;
+  ch.innerHTML=o.keys.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+  function reveal(k){
+    found.add(k);
+    svg.querySelectorAll('.hot').forEach(g=>{g.classList.toggle('found',found.has(g.dataset.k));g.classList.toggle('cur',g.dataset.k===k);});
+    ch.querySelectorAll('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?o.info[c.dataset.k].n:'؟';});
+    const left=o.keys.length-found.size;
+    $(o.say).innerHTML=`<span class="pop">${o.info[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+    if(!left){$(o.verse).hidden=false;finish(o.step);}
+  }
+  svg.querySelectorAll('.hot').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',o.info[g.dataset.k].n);press(g,()=>reveal(g.dataset.k));});
+  ch.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+}
+
+/* ---------- 0: explore ---------- */
+const WCOL={james:'#2f7d6d',peter:'#2f5fa3',john:'#a3202f',jude:'#b97a2e'};
+const SEVEN=[['james','يعقوب'],['peter','1 بطرس'],['peter','2 بطرس'],['john','1 يوحنا'],['john','2 يوحنا'],['john','3 يوحنا'],['jude','يهوذا']];
+const PEOPLE=[['#8d5524','#c0392b'],['#f1c27d','#2f5fa3'],['#c68642','#2f9e6a'],['#e0ac69','#8e44ad'],['#5c3317','#e67e22'],['#ffdbac','#16a085']];
+function envelope(x,y,rot,l1,l2,col){
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-66" y="-44" width="132" height="100" rx="6" fill="#fff" stroke="${col}" stroke-width="3"/>
+    <path d="M-66-44L0 4L66-44" fill="none" stroke="${col}" stroke-width="3"/>
+    <rect x="34" y="-36" width="24" height="28" rx="2" fill="${col}" opacity=".85"/><path d="M38 -24h16M38-17h16" stroke="#fff" stroke-width="2"/>
+    <text y="26" text-anchor="middle" font-size="17" font-weight="800" fill="#2c1a0b" font-family="Tahoma,sans-serif">${l1}</text>
+    <text y="48" text-anchor="middle" font-size="17" font-weight="800" fill="${col}" font-family="Tahoma,sans-serif">${l2}</text></g>`;
+}
+$('#world').innerHTML=`
+  <defs><radialGradient id="sea" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8fcdf0"/><stop offset="1" stop-color="#3d86c0"/></radialGradient>
+  <clipPath id="gc"><circle cx="300" cy="182" r="88"/></clipPath></defs>
+  <rect width="600" height="360" fill="#f6ecd6"/>
+  <g fill="#ffe08a" opacity=".7"><circle cx="40" cy="40" r="3"/><circle cx="560" cy="300" r="3"/><circle cx="520" cy="34" r="2.5"/><circle cx="70" cy="330" r="2.5"/></g>
+  <g class="hot" data-k="word">
+    <path d="M120 30H170V70H120L134 50Z" fill="#7a1622"/><path d="M480 30H430V70H480L466 50Z" fill="#7a1622"/>
+    <rect x="150" y="18" width="300" height="46" rx="6" fill="#a3202f"/>
+    <text x="300" y="51" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Tahoma,sans-serif">كاثوليكون</text>
+    ${ring(110,8,380,72)}
+  </g>
+  <g class="hot" data-k="globe">
+    <circle cx="300" cy="182" r="96" fill="#ffe08a" opacity=".35"/>
+    <circle cx="300" cy="182" r="88" fill="url(#sea)"/>
+    <g clip-path="url(#gc)" fill="#8cc47a" stroke="#6aa05a" stroke-width="2">
+      <path d="M230 120q30-20 55 0t20 30q-10 25-35 20t-25 25q-20 0-30-25t15-50z"/>
+      <path d="M310 110q40-10 70 15t10 40q-20 10-35-5t-35 0q-15-20-10-50z"/>
+      <path d="M300 200q30-5 45 20t-10 50q-25 5-35-20t0-50z"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-width="1.5" opacity=".45"><ellipse cx="300" cy="182" rx="88" ry="30"/><ellipse cx="300" cy="182" rx="40" ry="88"/><path d="M212 182H388M300 94V270"/></g>
+    <path d="M300 64v26M287 76h26" stroke="#d9a84e" stroke-width="7" stroke-linecap="round"/>
+    ${PEOPLE.map((c,i)=>{const x=200+i*40;return `<g><path d="M${x-15} 344q0-34 15-34t15 34z" fill="${c[1]}"/><circle cx="${x}" cy="298" r="12" fill="${c[0]}"/></g>`;}).join('')}
+    <path d="M${[215,255,295,335,375].map(x=>`${x} 322h10`).join('M')}" stroke="#2c1a0b" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+    ${ring(176,84,248,268,16,372,98)}
+  </g>
+  <g class="hot" data-k="paul">
+    <text x="98" y="104" text-anchor="middle" font-size="16" font-weight="800" fill="#6d4c2a" font-family="Tahoma,sans-serif">رسالة بولس</text>
+    ${envelope(98,172,-6,'إلى أهل','كورنثوس','#6d4c2a')}
+    ${ring(18,84,162,162,16,24,90)}
+  </g>
+  <g class="hot" data-k="all">
+    <text x="502" y="104" text-anchor="middle" font-size="16" font-weight="800" fill="#a3202f" font-family="Tahoma,sans-serif">رسالة جامعة</text>
+    ${envelope(502,172,6,'إلى الكنيسة','في كل مكان','#a3202f')}
+    ${ring(420,84,162,162)}
+  </g>
+  <g class="hot" data-k="seven">
+    <rect x="440" y="336" width="146" height="10" rx="3" fill="#8a5a2c"/>
+    ${SEVEN.map((s,i)=>{const x=448+i*19.5;return `<rect x="${x}" y="266" width="15" height="70" rx="6" fill="${WCOL[s[0]]}"/><rect x="${x-2}" y="262" width="19" height="8" rx="4" fill="#d9a84e"/><rect x="${x-2}" y="332" width="19" height="8" rx="4" fill="#d9a84e"/>`;}).join('')}
+    <text x="513" y="256" text-anchor="middle" font-size="18" font-weight="800" fill="#2c1a0b" font-family="Tahoma,sans-serif">7 رسايل</text>
+    ${ring(430,236,164,118)}
+  </g>`;
+explore({svg:'#world',chips:'#chips0',say:'#say0',verse:'#v0',step:0,keys:['word','paul','all','globe','seven'],info:{
+  word:{n:'كاثوليكون',t:'«<b>كاثوليكون</b>» كلمة يوناني معناها «<b>الجامعة</b>»: يعني اللي بتجمع الكل.'},
+  paul:{n:'رسالة بولس',t:'رسايل بولس كان أغلبها لكنيسة في <b>مدينة واحدة</b>، زي: «إلى أهل <b>كورنثوس</b>» ✉️.'},
+  all:{n:'رسالة جامعة',t:'أما رسايل الكاثوليكون فاسمها «<b>الجامعة</b>» لأنها مكتوبة لـ<b>الكنيسة كلها</b> في كل مكان 🌍.'},
+  globe:{n:'العالم كله',t:'يعني الرسايل دي <b>ليك إنت كمان</b>! لكل ولاد ربنا في العالم كله، من كل لون ومن كل بلد 🤝.'},
+  seven:{n:'7 رسايل',t:'هما <b>7 رسايل</b>، كتبهم <b>4 رسل</b>: يعقوب، وبطرس، ويوحنا، ويهوذا 📜.'}
+}});
+
+/* ---------- 1: who wrote it ---------- */
+const W={
+  james:{n:'يعقوب',e:'🏛️',c:1},
+  peter:{n:'بطرس',e:'🐟',c:2},
+  john:{n:'يوحنا',e:'❤️',c:3},
+  jude:{n:'يهوذا',e:'🤝',c:1}
+};
+const ROUNDS=[
+  {w:'john',q:'«الله محبة»',ref:'1 يوحنا 4: 8',clue:'كاتبها هو التلميذ اللي <b>كان يسوع بيحبه</b>.',ok:'صح! <b>يوحنا الحبيب</b> كتب <b>3 رسايل</b>، مليانة كلام عن المحبة ❤️.'},
+  {w:'james',q:'«الإيمان بدون أعمال ميت»',ref:'يعقوب 2: 20',clue:'كاتبها كان من «<b>أعمدة</b>» كنيسة أورشليم.',ok:'صح! <b>يعقوب</b> كتب <b>رسالة واحدة</b>، بتقول إن إيماننا لازم يبان في <b>أعمالنا</b> 🏛️.'},
+  {w:'peter',q:'«ملقين كل همكم عليه لأنه هو يعتني بكم»',ref:'1 بطرس 5: 7',clue:'كاتبها كان <b>صياد سمك</b>، ويسوع قال له: «ارعَ غنمي».',ok:'صح! <b>بطرس</b> كتب <b>رسالتين</b> 🐟.'},
+  {w:'jude',q:'«احفظوا أنفسكم في محبة الله»',ref:'يهوذا 21',clue:'كاتبها قال عن نفسه إنه «<b>أخو يعقوب</b>».',ok:'صح! <b>يهوذا</b> ده رسول قديس (مش الإسخريوطي!)، وكتب <b>رسالة واحدة</b> قصيرة 🤝.'}
+];
+let rd=0, solved=false;
+$('#writers').innerHTML=Object.entries(W).map(([k,w])=>`<button class="wr" data-w="${k}"><span class="em">${w.e}</span><span>${w.n}</span><span class="ev"></span></button>`).join('');
+function roundDraw(){
+  const r=ROUNDS[rd]; solved=false;
+  $('#qcard').innerHTML=`<p class="tag">رسالة ${rd+1} من ${ROUNDS.length}</p><p class="q pop">${r.q}</p><p class="clue">🔎 ${r.clue}</p>`;
+  $('#say1').innerHTML='مين فيهم كتبها؟';
+}
+$$('.wr').forEach(b=>b.onclick=()=>{
+  if(solved||rd>=ROUNDS.length)return; const r=ROUNDS[rd];
+  if(b.dataset.w!==r.w){nope(b);$('#say1').innerHTML='لأ… اقرا العلامة 🔎 تاني.';return;}
+  solved=true; const w=W[r.w];
+  b.classList.add('ok','pop'); b.querySelector('.ev').textContent='✉️'.repeat(w.c);
+  $('#qcard').insertAdjacentHTML('beforeend',`<span class="ref pop">${r.ref}</span>`);
+  rd++;
+  if(rd<ROUNDS.length){$('#say1').innerHTML=`<span class="pop">${r.ok}</span> <button class="big" id="nx1" style="font-size:20px;padding:6px 16px 2px">اللي بعدها ⬅</button>`;$('#nx1').onclick=roundDraw;}
+  else{
+    $('#say1').innerHTML=`<span class="pop">${r.ok}<br>🎉 كده عرفنا الـ <b>7 رسايل الجامعة</b>، كتبهم <b>4 رسل</b>.</span>`;
+    $('#shelf').innerHTML=SEVEN.map(s=>`<span class="c-${s[0]}">${s[1]}</span>`).join('');$('#shelf').hidden=false;finish(1);
+  }
+});
+roundDraw();
+
+/* ---------- 2: lectionary fill-in ---------- */
+const TXT={
+  tA:['«',{a:'الكاثوليكون',o:['الإبركسيس','الكاثوليكون','البولس'],m:'صح! أول كلمة هي اسم القراية: «<b>الكاثوليكون</b>».'},'، فصل من رسالة … ',{a:'الجامعة',o:['الطويلة','الأولى','الجامعة'],m:'صح! «<b>الجامعة</b>» يعني للكنيسة كلها 🌍.'},'، ',{a:'بركته',o:['بركته','قوته','كلامه'],m:'صح! بنطلب <b>بركة</b> الرسول تكون معانا. دلوقتي <b>الخاتمة</b>…'},' تكون معنا. آمين»'],
+  tB:['«لا تحبوا ',{a:'العالم',o:['الحلويات','العالم','اللعب'],m:'صح! «لا تحبوا <b>العالم</b>» يعني ماتخليش أي حاجة في الدنيا <b>أهم من ربنا</b>.'},' ولا الأشياء التي في العالم… وأما من يصنع ',{a:'مشيئة',o:['أعمال','كلام','مشيئة'],m:'صح! «<b>مشيئة</b> الله» يعني اللي ربنا عايزه.'},' الله فإنه يبقى إلى ',{a:'الأبد',o:['الأبد','الصبح','بكرة'],m:'🎉 برافو! الدنيا بتعدّي، بس اللي بيعمل اللي ربنا عايزه <b>بيفضل مع ربنا للأبد</b>.'},'»']
+};
+const BL=[]; let bi=0;
+function fillInit(){
+  BL.length=0; bi=0; $('#me').hidden=true;
+  for(const id of ['tA','tB']){
+    $('#'+id).innerHTML=TXT[id].map(p=>typeof p==='string'?p:`<span class="slot">؟</span>`).join('');
+    const sl=[...$('#'+id).querySelectorAll('.slot')]; TXT[id].filter(p=>typeof p!=='string').forEach((p,i)=>BL.push({p,el:sl[i]}));
+  }
+  $('#say2').innerHTML='أول مكان فاضي: أول كلمة في المقدمة هي <b>اسم القراية</b> نفسها…';
+  optsDraw();
+}
+function optsDraw(){
+  BL.forEach((b,i)=>b.el.classList.toggle('next',i===bi));
+  if(bi>=BL.length){$('#op2').innerHTML='<div class="row" style="grid-column:1/-1"><button class="big" id="again2" style="font-size:20px;padding:6px 16px 2px">تاني ↻</button></div>';$('#again2').onclick=fillInit;return;}
+  const b=BL[bi];
+  $('#op2').innerHTML=b.p.o.map(o=>`<button class="tile">${o}</button>`).join('');
+  $$('#op2 .tile').forEach(t=>t.onclick=()=>{
+    if(t.textContent!==b.p.a){nope(t);$('#say2').innerHTML='لأ… جرّب كلمة تانية 🙂';return;}
+    b.el.textContent=b.p.a; b.el.className='slot on pop'; bi++;
+    $('#say2').innerHTML=`<span class="pop">${b.p.m}</span>`;
+    if(bi>=BL.length){$('#me').hidden=false;finish(2);}
+    optsDraw();
+  });
+}
+fillInit();
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['«كاثوليكون» يعني إيه؟',['الجامعة','الأعمال','الرسالة'],0],
+  ['رسايل الكاثوليكون كتبها كام رسول؟',['2','4','12'],1],
+  ['مين اللي كتب «الله محبة»؟',['بطرس','يوحنا','يهوذا'],1],
+  ['رسايل الكاثوليكون مكتوبة لمين؟',['لمدينة واحدة بس','للكنيسة كلها','لبولس الرسول'],1],
+  ['الخاتمة بتقول: اللي بيصنع مشيئة الله…',['يبقى إلى الأبد','يبقى غني','يبقى مشهور'],0]
+];
+const QEND='شاطر! الكنيسة «جامعة»: فيها مكان لكل الناس، وليك إنت كمان 🌍';
+const QVERSE='<div class="verse">«الله محبة»<span>1 يوحنا 4: 8</span></div>';
+
+/* ---------- quiz ---------- */
+let qi=0; const qz=$('#quiz'), QSTEP=steps.length-1;
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML=`<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">${QEND}</p>${QVERSE}<div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>`;
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(QSTEP);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

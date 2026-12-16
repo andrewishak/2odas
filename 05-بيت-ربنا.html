@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بيت ربنا</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the teal ground of part 2; the church plan seen from above is the interactive surface. */
+:root{
+  color-scheme:dark;
+  --night:#0f2a2c; --night-2:#1f4f52; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed;overflow-x:hidden}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:12px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px}
+.say .big{vertical-align:middle;margin-inline-start:6px}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.chip:focus-visible,.bin:focus-visible,nav button:focus-visible,.dots button:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* the church plan */
+.map{display:block;width:100%;max-width:400px;height:auto;margin:4px auto 8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.map [data-k]{cursor:pointer}
+.h,.lb,.qm,.z{transition:opacity .3s,fill .3s}
+.h{opacity:0}
+.lb{opacity:0}
+.qm{animation:pulse 1.3s infinite;transform-box:fill-box;transform-origin:center}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.5vw,17px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+.prog{display:flex;gap:6px;justify-content:center;margin:0 0 8px}
+.prog i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crust)}
+.prog i.on{background:var(--ok);border-color:var(--ok)}
+.ask{font-size:clamp(19px,4.8vw,24px)}
+
+/* sort */
+.sortbox{display:flex;flex-direction:column;align-items:center;gap:12px;margin:8px 0 10px}
+.bcard{width:min(100%,440px);min-height:150px;background:#fff;border:4px solid var(--crust);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 16px;font-weight:800;font-size:clamp(20px,5vw,26px);line-height:1.35;box-shadow:0 6px 0 rgba(185,122,46,.35)}
+.bcard i{font-style:normal;font-family:var(--emoji);font-size:52px;line-height:1.25}
+.bcard.good{border-color:var(--ok);background:#dff5e8}
+.bcard.bad{border-color:var(--no);background:#fde3df}
+.bcard.flyY{animation:flyY .5s forwards}
+.bcard.flyN{animation:flyN .5s forwards}
+@keyframes flyY{to{transform:translate(28%,110px) scale(.25);opacity:0}}
+@keyframes flyN{to{transform:translate(-28%,110px) scale(.25);opacity:0}}
+.bins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;width:100%;max-width:520px}
+.bin{font-family:var(--display);font-size:clamp(22px,5.4vw,30px);line-height:1.2;border:4px solid;border-radius:20px;padding:10px 6px 6px;cursor:pointer;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation}
+.bin.yes{background:#dff5e8;border-color:var(--ok);color:#1d6b45}
+.bin.no{background:#fde3df;border-color:var(--no);color:#9a2a20}
+.bin small{font-family:var(--body);font-size:16px;font-weight:800}
+.bin:disabled{opacity:.5;cursor:default}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">بيت ربنا<small>الدرس 5 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore the plan -->
+    <section data-step>
+      <h2>خريطة الكنيسة 🏛️</h2>
+      <p class="lead">دي الكنيسة من فوق، زي ما العصفورة شايفاها! <span class="hint">اضغط على كل علامة ؟ واعرف اسم المكان ومعناه.</span></p>
+      <svg class="map" id="mExplore" viewBox="0 0 400 660" aria-label="خريطة الكنيسة من فوق، اضغط على أجزائها"></svg>
+      <div class="chips" id="chips"></div>
+      <div class="say" id="say0">فيه 7 أماكن مستخبية… ابدأ من أي واحد.</div>
+      <div class="verse" id="v0" hidden>«بيتي بيت الصلاة يُدعى»<span>متى 21: 13</span></div>
+    </section>
+
+    <!-- 1: find on the plan -->
+    <section data-step hidden>
+      <h2>فين ده؟ 🔎</h2>
+      <p class="lead">الأسامي اتشالت من الخريطة! <span class="hint">اقرا السؤال، واضغط على المكان الصح.</span></p>
+      <svg class="map" id="mFind" viewBox="0 0 400 660" aria-label="خريطة الكنيسة من غير أسامي"></svg>
+      <div class="prog" id="prog"></div>
+      <div class="say ask" id="say1"></div>
+    </section>
+
+    <!-- 2: sort behaviours -->
+    <section data-step hidden>
+      <h2>إزاي نتصرف في بيت ربنا؟</h2>
+      <p class="lead">اقرا الكارت، وحطه في الصندوق الصح.</p>
+      <div class="sortbox">
+        <div class="bcard" id="bcard"></div>
+        <div class="bins">
+          <button class="bin yes" id="binY">👍 أعملها<small id="cY">0</small></button>
+          <button class="bin no" id="binN">🚫 مااعملهاش<small id="cN">0</small></button>
+        </div>
+      </div>
+      <div class="say" id="say2">فيه 10 كروت. يلا بينا!</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> المرة الجاية أول ما أدخل الكنيسة: <b>أرشم الصليب</b>، وأبص ناحية الهيكل، وأقول بقلبي:
+        <div class="verse">«أما أنا فبكثرة رحمتك أدخل بيتك. أسجد في هيكل قدسك بخوفك»<span>مزمور 5: 7</span></div>
+      </div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- the church plan (east at top) ---------- */
+const KEYS=['east','haikal','altar','icon','khoorus','nave','door'];
+const INFO={
+  east:{n:'الشرق',t:'الكنيسة دايمًا <b>وشّها للشرق</b> ☀️ ناحية ما الشمس بتطلع. المسيح هو <b>«شمس البر»</b>، وإحنا بنصلي وإحنا مستنيينه.'},
+  haikal:{n:'الهيكل',t:'ده <b>الهيكل</b>، أقدس مكان في الكنيسة، زي «قدس الأقداس» زمان. بيدخله الكاهن والشمامسة وهما <b>قالعين الجزمة</b>.'},
+  altar:{n:'المذبح',t:'في نص الهيكل <b>المذبح</b>. عليه بيتعمل القداس، والخبز بيبقى <b>جسد المسيح</b>. ده أهم مكان في الكنيسة كلها.'},
+  icon:{n:'حامل الأيقونات',t:'<b>حامل الأيقونات</b>: حيطة خشب بين الهيكل والشعب، عليها أيقونات <b>المسيح والعذراء والقديسين</b>. كأن السما معانا! وفي نصها باب بستارة.'},
+  khoorus:{n:'الخورس',t:'ده <b>الخورس</b>، قدّام حامل الأيقونات. هنا <b>الشمامسة</b> بيقفوا يرتّلوا الألحان ويردّوا في القداس.'},
+  nave:{n:'صحن الكنيسة',t:'<b>صحن الكنيسة</b>: هنا الشعب كله، الكبار والصغيرين. كلنا <b>عيلة واحدة</b> بنصلي مع بعض، ووشّنا ناحية الهيكل.'},
+  door:{n:'الباب',t:'<b>الباب</b> في ناحية <b>الغرب</b>. بندخل منه ونمشي ناحية الشرق، <b>من الضلمة للنور</b>. وأول ما ندخل <b>نرشم الصليب</b>.'}
+};
+const SH={
+  east:'M0 0H400V48H0Z',
+  haikal:'M40 230V130H122A78 78 0 0 1 278 130H360V230Z',
+  altar:'M160 114H240V194H160Z',
+  icon:'M40 228H360V256H40Z',
+  khoorus:'M40 256H360V330H40Z',
+  nave:'M40 330H360V596H40Z',
+  door:'M140 592H260V660H140Z'
+};
+const LB={east:[290,26],haikal:[200,80],altar:[300,160],icon:[268,242],khoorus:[200,296],nave:[200,470],door:[200,634]};
+const FONT="'Baloo Bhaijaan 2',Tahoma,sans-serif";
+/* per-key state classes */
+document.head.insertAdjacentHTML('beforeend','<style>'+KEYS.map(k=>`.f-${k} .h-${k}{opacity:.35}.hl-${k} .h-${k}{opacity:1}.f-${k} .lb-${k}{opacity:1}.f-${k} .q-${k}{opacity:0;animation:none}.ok-${k} .z-${k}{fill:rgba(47,158,106,.45)}.no-${k} .z-${k}{fill:rgba(217,72,59,.45)}`).join('')+'</style>');
+
+function pill(k,name){
+  const [x,y]=LB[k], w=name.length*12+30;
+  return `<g class="lb lb-${k}" pointer-events="none"><rect x="${x-w/2}" y="${y-17}" width="${w}" height="34" rx="17" fill="#2c1a0b" stroke="#ffe08a" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#ffe08a" font-family="${FONT}">${name}</text></g>`;
+}
+function plan(o){
+  o=Object.assign({q:true},o);
+  let s=`<defs><pattern id="tl${o.id}" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#ecdfc6"/><path d="M26 0H0V26" fill="none" stroke="#dccaa8" stroke-width="2"/></pattern></defs>`;
+  /* sky band: east */
+  s+=`<rect width="400" height="660" fill="#cfe6dc"/><rect width="400" height="48" fill="#ffe7a8"/>
+    <g transform="translate(200 26)"><g stroke="#f2a93b" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 -18V-25" transform="rotate(${a})"/>`).join('')}</g><circle r="13" fill="#ffc83d" stroke="#f2a93b" stroke-width="3"/></g>`;
+  /* floors */
+  s+=`<path d="${SH.nave}" fill="url(#tl${o.id})"/>
+    <path d="${SH.khoorus}" fill="#e6d3ad"/>
+    <path d="${SH.haikal}" fill="#f3dca0"/>
+    <path d="M200 63V112" stroke="#e2c27a" stroke-width="2" stroke-dasharray="4 5"/>`;
+  /* altar */
+  s+=`<rect x="164" y="118" width="72" height="72" rx="6" fill="#5a2a1a"/><rect x="169" y="123" width="62" height="62" rx="4" fill="#fbf7ee" stroke="#d9a84e" stroke-width="3"/>
+    <path d="M200 134V174M182 152H218" stroke="#d9a84e" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#fff3c4" stroke="#c9a46a" stroke-width="2"><circle cx="177" cy="131" r="4.5"/><circle cx="223" cy="131" r="4.5"/></g>`;
+  /* iconostasis */
+  s+=`<rect x="40" y="228" width="320" height="28" fill="#7a4a22"/>`;
+  for(let x=50;x<350;x+=30){ if(x>=170&&x<=210)continue; s+=`<rect x="${x}" y="233" width="20" height="18" rx="3" fill="#e9c46a" stroke="#5a3010" stroke-width="1.5"/><circle cx="${x+10}" cy="240" r="4" fill="#fff3c4" opacity=".9"/>`;}
+  s+=`<rect x="178" y="230" width="44" height="24" fill="#b0182a"/><path d="M200 230V254" stroke="#7a1020" stroke-width="2"/><path d="M189 236V248M183 242H195M211 236V248M205 242H217" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round"/>`;
+  /* khoorus: deacons */
+  s+=[[92,290],[308,290],[136,300],[264,300]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-12 14 Q-12 0 0 0 Q12 0 12 14Z" fill="#fff" stroke="#b9a27a" stroke-width="2"/><path d="M-7 3L6 13M7 3L-6 13" stroke="#c0392b" stroke-width="2.5"/><circle cy="-7" r="7" fill="#e0b48a"/><path d="M-7 -8 Q-7 -15 0 -15 Q7 -15 7 -8 Q0 -11 -7 -8Z" fill="#3a2414"/></g>`).join('');
+  /* nave: aisle + benches + people */
+  s+=`<path d="M200 588V262" stroke="#b9975f" stroke-width="3" stroke-dasharray="10 9"/><path d="M190 272L200 258L210 272" fill="none" stroke="#b9975f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ppl=['#4a7fc1','#e07a5f','#81b29a','#f2cc8f','#9b72cf','#e07a5f'];
+  for(let r=0;r<7;r++){const y=352+r*33;
+    s+=`<rect x="60" y="${y}" width="118" height="12" rx="4" fill="#a0682f"/><rect x="222" y="${y}" width="118" height="12" rx="4" fill="#a0682f"/>`;
+    if(r%2===0)s+=[78,122,160,240,284,322].map((x,i)=>(i+r)%3===1?'':`<circle cx="${x}" cy="${y-6}" r="7" fill="${ppl[(i+r)%6]}"/><circle cx="${x}" cy="${y-6}" r="3.5" fill="#e0b48a"/>`).join('');
+  }
+  /* walls + door */
+  s+=`<path d="M168 600H40V130H122A78 78 0 0 1 278 130H360V600H232" fill="none" stroke="#6d4320" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M168 600L180 622M232 600L220 622" stroke="#8a5a2c" stroke-width="7" stroke-linecap="round"/>
+    <text x="360" y="645" text-anchor="middle" font-size="15" font-weight="700" fill="#5d7f74" font-family="${FONT}">الغرب</text>`;
+  /* hit-result tints */
+  s+=KEYS.map(k=>`<path class="z z-${k}" d="${SH[k]}" fill="transparent" pointer-events="none"/>`).join('');
+  /* highlights */
+  s+=`<g fill="rgba(255,122,61,.12)" stroke="#ff7a3d" stroke-width="5" pointer-events="none">${KEYS.map(k=>`<path class="h h-${k}" d="${SH[k]}"/>`).join('')}</g>`;
+  /* question marks */
+  if(o.q)s+=KEYS.map(k=>{const [x,y]=LB[k];return `<g class="qm q-${k}" pointer-events="none"><circle cx="${x}" cy="${y}" r="16" fill="#ff7a3d" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="${FONT}">؟</text></g>`;}).join('');
+  /* labels */
+  s+=KEYS.map(k=>pill(k,INFO[k].n)).join('');
+  /* hit areas: big areas first, small on top */
+  s+=['east','nave','haikal','khoorus','icon','door','altar'].map(k=>`<path data-k="${k}" d="${SH[k]}" fill="transparent"/>`).join('');
+  return s;
+}
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+
+/* ---------- 0: explore ---------- */
+const ex=$('#mExplore'); ex.innerHTML=plan({id:'a'});
+const found=new Set();
+const chips=$('#chips');
+chips.innerHTML=KEYS.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+function reveal(k){
+  found.add(k);
+  ex.setAttribute('class','map '+[...found].map(x=>'f-'+x).join(' ')+' hl-'+k);
+  $$('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?INFO[c.dataset.k].n:'؟';});
+  const left=KEYS.length-found.size;
+  $('#say0').innerHTML=`<span class="pop">${INFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+ex.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(t.dataset.k);});
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+
+/* ---------- 1: find ---------- */
+const FIND=[
+  ['altar','المكان اللي عليه الخبز بيبقى <b>جسد المسيح</b>'],
+  ['door','من هنا <b>بندخل</b> الكنيسة'],
+  ['icon','الحيطة اللي عليها <b>أيقونات</b> المسيح والعذراء'],
+  ['nave','المكان اللي <b>أنا وبابا وماما</b> بنقف فيه'],
+  ['east','الناحية اللي الكنيسة كلها <b>بتبص لها</b>'],
+  ['khoorus','المكان اللي <b>الشمامسة</b> بيرتّلوا فيه'],
+  ['haikal','أقدس مكان، بندخله <b>من غير جزمة</b>']
+];
+const fd=$('#mFind'), prog=$('#prog'); let fi=0, fOk=[], busy=false;
+fd.innerHTML=plan({id:'b',q:false});
+prog.innerHTML='<i></i>'.repeat(FIND.length);
+function fDraw(extra){
+  fd.setAttribute('class','map '+fOk.map(k=>'f-'+k).join(' ')+(extra?' '+extra:''));
+  [...prog.children].forEach((x,i)=>x.className=i<fi?'on':'');
+  if(fi>=FIND.length){
+    $('#say1').innerHTML='<span class="pop">برافو! 🎉 إنت عارف بيت ربنا كويس.</span> <button class="big" id="fAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button>';
+    $('#fAgain').onclick=()=>{fi=0;fOk=[];fDraw();};finish(1);return;}
+  $('#say1').innerHTML=`<span class="pop">🔎 فين ${FIND[fi][1]}؟</span>`;
+}
+fd.addEventListener('click',e=>{
+  const t=e.target.closest('[data-k]'); if(!t||busy||fi>=FIND.length)return;
+  const k=t.dataset.k, want=FIND[fi][0];
+  if(k===want){
+    busy=true; fOk.push(k); fd.setAttribute('class','map '+fOk.map(x=>'f-'+x).join(' ')+' ok-'+k);
+    $('#say1').innerHTML=`<span class="pop">صح! ده <b>${INFO[k].n}</b> ✅</span>`;
+    setTimeout(()=>{busy=false;fi++;fDraw();},1100);
+  }else{
+    let msg=`لأ، ده <b>${INFO[k].n}</b> 🙂`;
+    if(want==='haikal'&&k==='altar')msg='ده <b>المذبح</b>، وهو جوّه الهيكل! اضغط على المكان اللي حواليه.';
+    fd.setAttribute('class','map '+fOk.map(x=>'f-'+x).join(' ')+' no-'+k);
+    $('#say1').innerHTML=`${msg} <span class="hint">فين ${FIND[fi][1]}؟</span>`;
+    $('#say1').classList.remove('shake');void $('#say1').offsetWidth;$('#say1').classList.add('shake');
+    setTimeout(()=>{if(!busy)fd.setAttribute('class','map '+fOk.map(x=>'f-'+x).join(' '));},700);
+  }
+});
+fDraw();
+
+/* ---------- 2: sort ---------- */
+const CARDS=[
+  ['✝️','أرشم الصليب أول ما أدخل الكنيسة',1,'برافو! كده بسلّم على <b>ربنا صاحب البيت</b>.'],
+  ['🏃','أجري وألعب بين الكراسي',0,'الكنيسة مش ملعب. بنمشي <b>بهدوء</b> علشان ربنا حاضر.'],
+  ['🤫','أقف بهدوء وأنا بسمع الإنجيل',1,'صح! <b>كلام ربنا</b> بنسمعه واقفين وبانتباه.'],
+  ['📱','ألعب في الموبايل وقت القداس',0,'وقت القداس أنا <b>بكلّم ربنا</b>. الموبايل يستنى.'],
+  ['🙏','أرد مع الشمامسة «آمين» و«كيرياليسون»',1,'كده أنا <b>بصلي مع الكنيسة</b> كلها، مش بتفرّج بس.'],
+  ['🍫','آكل شيكولاتة جوّه الكنيسة',0,'بنيجي القداس <b>صايمين</b> علشان نتناول، والكنيسة مش مكان أكل.'],
+  ['💋','أبوس الأيقونة باحترام',1,'حلو! بنحب <b>القديسين</b> ونحترم صورهم.'],
+  ['👟','أدخل الهيكل بالجزمة',0,'الهيكل <b>أرض مقدسة</b>. اللي بيخدموا فيه بيقلعوا الجزمة، زي موسى قدّام العليقة.'],
+  ['🗣️','أرغي وأضحك مع صاحبي وأبونا بيصلي',0,'نتكلم بعد القداس. دلوقتي <b>بنسمع ونصلي</b>.'],
+  ['⏰','أجي بدري قبل ما القداس يبدأ',1,'جميل! ربنا يستاهل إننا <b>نيجي بدري</b> ونستعد.']
+];
+let ci=0, cY=0, cN=0, sBusy=false;
+const bc=$('#bcard');
+function sDraw(){
+  bc.className='bcard pop';
+  if(ci>=CARDS.length){
+    bc.innerHTML='<i>⛪</i>خلصت الكروت كلها!';
+    $('#binY').disabled=$('#binN').disabled=true;
+    $('#say2').innerHTML='<span class="pop">برافو! 🎉 إنت عارف إزاي تتصرف في <b>بيت ربنا</b>.</span> <button class="big" id="sAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button>';
+    $('#sAgain').onclick=()=>{ci=cY=cN=0;$('#cY').textContent=$('#cN').textContent='0';$('#binY').disabled=$('#binN').disabled=false;$('#say2').innerHTML='يلا تاني!';sDraw();};
+    $('#me').hidden=false;finish(2);return;}
+  const c=CARDS[ci]; bc.innerHTML=`<i>${c[0]}</i>${c[1]}<span class="hint" style="font-size:15px">كارت ${ci+1} من ${CARDS.length}</span>`;
+}
+function sPick(v){
+  if(sBusy||ci>=CARDS.length)return; const c=CARDS[ci];
+  if(v===c[2]){
+    sBusy=true; bc.className='bcard '+(v?'good flyY':'bad flyN');
+    if(v)$('#cY').textContent=++cY; else $('#cN').textContent=++cN;
+    $('#say2').innerHTML=`<span class="pop">${v?'✅':'🚫'} ${c[3]}</span>`;
+    setTimeout(()=>{sBusy=false;ci++;sDraw();},700);
+  }else{
+    bc.classList.remove('shake');void bc.offsetWidth;bc.classList.add('shake');
+    $('#say2').innerHTML=`فكّر تاني 🙂 ${c[2]?'دي حاجة <b>حلوة</b>!':'هل ده يليق في <b>بيت ربنا</b>؟'}`;
+  }
+}
+$('#binY').onclick=()=>sPick(1); $('#binN').onclick=()=>sPick(0);
+sDraw();
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['الكنيسة وشّها لأنهي ناحية؟',['الغرب','الشرق','الشمال'],1],
+  ['أقدس مكان في الكنيسة اسمه إيه؟',['الهيكل','الخورس','صحن الكنيسة'],0],
+  ['الحيطة اللي عليها الأيقونات بين الهيكل والشعب اسمها إيه؟',['المذبح','الباب','حامل الأيقونات'],2],
+  ['أول ما أدخل الكنيسة بعمل إيه؟',['أجري على مكاني','أرشم الصليب','أكلّم صحابي'],1],
+  ['يسوع قال: «بيتي بيت … يُدعى»',['الصلاة','اللعب','الأكل'],0]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! إنت دلوقتي عارف كل ركن في بيت ربنا.</p><div class="verse">«بيتي بيت الصلاة يُدعى»<span>متى 21: 13</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>
