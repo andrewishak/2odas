@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الثلاث تقديسات والمزمور</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the purple ground of «قداس الكلمة»; the song bubbles and the qurbana seal are the interactive surfaces. */
+:root{
+  color-scheme:dark;
+  --night:#1f1630; --night-2:#3b2556; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation;min-height:48px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.tile:focus-visible,.chip:focus-visible,nav button:focus-visible,.dots button:focus-visible,[data-k]:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.counter{font-weight:800;color:var(--ink-soft);text-align:center;margin:-4px 0 8px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* 0: song bubbles */
+#song [data-k]{cursor:pointer}
+#song .bub{transition:fill .3s}
+#song .done .bub{fill:#fff6d6;stroke:var(--ok)}
+#song .cur .bub{stroke:var(--ember)}
+#song .q{font-family:var(--display);font-size:34px;fill:#9c3d12}
+#song .ph{font-family:var(--display);fill:#2c1a0b}
+.note{animation:float 2.6s ease-in-out infinite}
+.note:nth-of-type(2){animation-delay:.8s}.note:nth-of-type(3){animation-delay:1.6s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* 1: fill */
+.hymn{background:#fffaf0;border:4px double var(--gold);border-radius:20px;padding:12px;display:grid;gap:8px;margin:8px 0 10px}
+.line{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:var(--display);font-size:clamp(22px,5.6vw,32px);line-height:1.3}
+.line .fix{color:#7a1020}
+.slot{min-width:110px;min-height:48px;border:3px dashed var(--crust);border-radius:14px;display:inline-grid;place-items:center;padding:4px 12px 0;color:#c9b48a;background:#fff}
+.slot.on{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.slot.next{border-color:var(--ember);animation:pulse 1.2s infinite}
+.line.sing{background:#ffe9a8;border-radius:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.tile{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--display);font-size:clamp(20px,5vw,26px);line-height:1.3;padding:10px 6px 6px;cursor:pointer;text-align:center;min-height:64px}
+.tile.ok{visibility:hidden}
+.tile.bad{background:#fde3df;border-color:var(--no)}
+
+/* 2: seal */
+.sealbig{display:block;width:100%;max-width:430px;height:auto;margin:4px auto 8px;touch-action:manipulation}
+.arc{cursor:pointer}
+.hl{opacity:0;transition:opacity .3s}
+.hl.on{opacity:.45}
+.hl.flash{opacity:.85}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.3;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 4px;min-height:58px;display:grid;place-items:center;text-align:center}
+.chip small{display:block;font-family:'Times New Roman',Georgia,serif;font-size:13px;direction:ltr}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+
+/* 3: road */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative;margin:14px 0 10px}
+.road::before{content:"";position:absolute;top:34px;right:12%;left:12%;height:6px;background:repeating-linear-gradient(90deg,var(--crust) 0 12px,transparent 12px 20px);border-radius:3px}
+.stn{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.25;color:var(--ink-soft)}
+.stn i{font-style:normal;font-family:var(--emoji);width:68px;height:68px;border-radius:50%;background:#fff;border:4px solid var(--crust);display:grid;place-items:center;font-size:32px;transition:transform .3s}
+.stn.on{color:var(--ink)}
+.stn.on i{background:#dff5e8;border-color:var(--ok)}
+.stn.here i{border-color:var(--ember);background:#fff1e6;transform:scale(1.15);box-shadow:0 0 0 6px rgba(255,122,61,.25)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.stn i{width:54px;height:54px;font-size:26px}.road::before{top:27px}.slot{min-width:84px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الثلاث تقديسات والمزمور<small>الدرس 15 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore the hymn -->
+    <section data-step>
+      <h2>تسبحة الملايكة والناس 🎶</h2>
+      <p class="lead">بعد السنكسار، الكنيسة كلها بتقف وتسبّح. <span class="hint">اضغط على كل نغمة علشان تعرف بنقول إيه.</span></p>
+      <svg class="scene" id="song" viewBox="0 0 600 390" aria-label="أطفال بيرتّلوا وفوقهم 4 نغمات، اضغط عليها"></svg>
+      <p class="counter" id="cnt0">لقيت 0 من 4</p>
+      <div class="say" id="say0">كل نغمة فيها جزء من التسبحة… اضغط عليها.</div>
+      <div class="verse" id="v0" hidden>«سبّحوا الرب لأن التسبيح صالح»<span>مزمور 147: 1</span></div>
+    </section>
+
+    <!-- 1: fill in order -->
+    <section data-step hidden>
+      <h2>كمّل التسبحة</h2>
+      <p class="lead">اضغط على الكلمات بالترتيب علشان تكمّل التسبحة.</p>
+      <div class="hymn" id="hymn"></div>
+      <div class="tiles" id="tiles1"></div>
+      <div class="say" id="say1">إيه أول كلمة بعد «قدوس»؟</div>
+      <div class="row" id="singRow" hidden style="margin-top:12px"><button class="big" id="sing">🎶 يلا نرتّلها سوا</button></div>
+    </section>
+
+    <!-- 2: find on the seal -->
+    <section data-step hidden>
+      <h2>لاقيها على القربانة! 🍞</h2>
+      <p class="lead">فاكر الكتابة اللي حوالين ختم القربانة؟ <b>هي هي</b> نفس التسبحة، بس مكتوبة باليوناني. <span class="hint">اضغط على الجزء المطلوب في الدايرة.</span></p>
+      <svg class="sealbig" id="seal" viewBox="-172 -172 350 350" aria-label="ختم القربانة والكتابة اللي حواليه"></svg>
+      <div class="chips" id="chips"></div>
+      <div class="say" id="say2"></div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> الأسبوع ده لما أمسك قربانة بعد القداس، هابص على الكتابة اللي حواليها وأقول بصوت واطي: <b>«قدوس الله، قدوس القوي، قدوس الحي الذي لا يموت… ارحمنا»</b>. وأقولها كمان قبل ما أنام.</div>
+    </section>
+
+    <!-- 3: road to the Gospel -->
+    <section data-step hidden>
+      <h2>وبعد التسبحة؟</h2>
+      <p class="lead">إحنا ماشيين في طريق للإنجيل. <span class="hint">اضغط «خطوة لقدّام» 👣</span></p>
+      <div class="road" id="road"></div>
+      <div class="say" id="say3"></div>
+      <div class="row" style="margin-top:12px"><button class="big" id="walk">👣 خطوة لقدّام</button></div>
+    </section>
+
+    <!-- 4: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+
+/* ---------- 0: explore the hymn ---------- */
+const PH=[
+  {t:'قدوس الله',x:445,y:72,s:'<b>«قدوس الله»</b>: ربنا <b>قدوس</b>، يعني طاهر خالص، مفيهوش ولا غلطة.'},
+  {t:'قدوس القوي',x:155,y:72,s:'<b>«قدوس القوي»</b>: ربنا <b>قوي</b> وبيقدر على كل حاجة. مفيش حاجة أقوى منه، فمش لازم أخاف.'},
+  {t:'قدوس الحي الذي لا يموت',x:420,y:168,s:'<b>«قدوس الحي الذي لا يموت»</b>: ربنا <b>حي</b> على طول. ويسوع مات علشاننا وقام، والموت ماقدرش عليه.'},
+  {t:'ارحمنا',x:150,y:168,s:'<b>«ارحمنا»</b>: بعد ما نسبّح ربنا، بنطلب منه يرحمنا. واسمها <b>«الثلاث تقديسات»</b> علشان فيها كلمة <b>«قدوس» 3 مرات</b>.'}
+];
+function kid(x,skin,hair){
+  return `<g transform="translate(${x} 0)">
+    <path d="M-38 390 L-30 300 Q0 282 30 300 L38 390 Z" fill="#fff" stroke="#d8ccb4" stroke-width="2"/>
+    <path d="M-26 300 L28 372" stroke="#c0392b" stroke-width="9" stroke-linecap="round"/>
+    <path d="M0 300 V320 M-10 310 H10" stroke="#d9a84e" stroke-width="4" stroke-linecap="round"/>
+    <circle cy="266" r="30" fill="${skin}"/>
+    <path d="M-30 262 Q-28 230 0 232 Q28 230 30 262 Q16 248 0 250 Q-16 248 -30 262 Z" fill="${hair}"/>
+    <circle cx="-10" cy="266" r="3.2" fill="#2c1a0b"/><circle cx="10" cy="266" r="3.2" fill="#2c1a0b"/>
+    <ellipse cy="282" rx="7" ry="8" fill="#7a2a1a"/>
+    <circle cx="-18" cy="276" r="5" fill="#f0a08a" opacity=".6"/><circle cx="18" cy="276" r="5" fill="#f0a08a" opacity=".6"/>
+  </g>`;
+}
+function songDraw(){
+  let s=`<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3270"/><stop offset="1" stop-color="#2a1d45"/></linearGradient></defs>
+  <rect width="600" height="390" fill="url(#wall)"/>
+  <path d="M220 390 V250 Q300 170 380 250 V390 Z" fill="#3a2858" stroke="#d9a84e" stroke-width="4"/>
+  <path d="M300 214 V250 M286 228 H314" stroke="#d9a84e" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".5"><circle cx="40" cy="30" r="2"/><circle cx="560" cy="36" r="2"/><circle cx="300" cy="22" r="1.6"/><circle cx="40" cy="240" r="1.5"/><circle cx="566" cy="250" r="1.5"/></g>
+  <g fill="#ffe08a" opacity=".85" font-family="Segoe UI Symbol,sans-serif" font-size="30"><text class="note" x="120" y="262">♪</text><text class="note" x="470" y="250">♫</text><text class="note" x="300" y="128">♪</text></g>`;
+  s+=kid(150,'#e0b48a','#3a2414')+kid(300,'#c98e62','#1e120a')+kid(450,'#eac39a','#5a3a1e');
+  PH.forEach((p,i)=>{
+    const w=p.t.length>12?300:200, f=p.t.length>12?25:30, st=(found.has(i)?' done':'')+(curK===i?' cur':'');
+    s+=`<g data-k="${i}" class="b${st}" role="button" tabindex="0" aria-label="نغمة ${i+1}">
+      <path d="M${p.x-10} ${p.y+30} L${p.x} ${p.y+48} L${p.x+12} ${p.y+30} Z" fill="${found.has(i)?'#fff6d6':'#fff'}"/>
+      <rect class="bub" x="${p.x-w/2}" y="${p.y-34}" width="${w}" height="68" rx="34" fill="#fff" stroke="#d9a84e" stroke-width="5"/>
+      ${found.has(i)?`<text class="ph" x="${p.x}" y="${p.y+11}" text-anchor="middle" font-size="${f}">${p.t}</text>`:`<text class="q" x="${p.x}" y="${p.y+13}" text-anchor="middle">🎵 ؟</text>`}
+    </g>`;
+  });
+  $('#song').innerHTML=s;
+}
+const found=new Set(); let curK=-1;
+function reveal(i){
+  curK=i; found.add(i); songDraw();
+  const left=PH.length-found.size;
+  $('#cnt0').textContent=`لقيت ${found.size} من 4`;
+  $('#say0').innerHTML=`<span class="pop">${PH[i].s}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+songDraw();
+const song=$('#song');
+song.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(+t.dataset.k);});
+song.addEventListener('keydown',e=>{const t=e.target.closest('[data-k]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();reveal(+t.dataset.k);}});
+
+/* ---------- 1: fill in order ---------- */
+const WORDS=['الله','القوي','الحي الذي لا يموت','ارحمنا'];
+const SHUF1=[2,3,0,1];
+let fi=0, singing=null;
+function fillInit(){
+  fi=0;
+  $('#hymn').innerHTML=
+    `<div class="line" data-l="0"><span class="fix">قدوس</span><span class="slot">؟</span></div>`+
+    `<div class="line" data-l="1"><span class="fix">قدوس</span><span class="slot">؟</span></div>`+
+    `<div class="line" data-l="2"><span class="fix">قدوس</span><span class="slot">؟</span></div>`+
+    `<div class="line" data-l="3"><span class="fix" style="font-family:var(--emoji);font-size:.8em">🙏</span><span class="slot">؟</span></div>`;
+  $('#tiles1').hidden=false;
+  $('#tiles1').innerHTML=SHUF1.map(i=>`<button class="tile" data-i="${i}">${WORDS[i]}</button>`).join('');
+  markNext();
+  $('#say1').innerHTML='إيه أول كلمة بعد «قدوس»؟';
+  $('#singRow').hidden=true;
+  $$('#tiles1 .tile').forEach(t=>t.onclick=()=>{
+    const i=+t.dataset.i;
+    if(i===fi){
+      const sl=$$('#hymn .slot')[fi]; sl.textContent=WORDS[i]; sl.classList.add('on','pop'); t.classList.add('ok'); fi++; markNext();
+      if(fi===WORDS.length){
+        $('#say1').innerHTML='<span class="pop">برافو! 🎉 دي <b>الثلاث تقديسات</b> كاملة. <button class="big" id="fAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button></span>';
+        $('#fAgain').onclick=fillInit; $('#singRow').hidden=false; $('#tiles1').hidden=true; finish(1);
+      }else $('#say1').innerHTML=['','صح! و«قدوس» التانية؟','صح! و«قدوس» التالتة؟','صح! وفي الآخر بنطلب إيه؟'][fi];
+    }else{t.classList.add('bad','shake');setTimeout(()=>t.classList.remove('bad','shake'),450);$('#say1').innerHTML='لأ… فكّر تاني 🙂';}
+  });
+}
+function markNext(){$$('#hymn .slot').forEach((s,i)=>s.classList.toggle('next',i===fi));}
+$('#sing').onclick=()=>{
+  if(singing)return; let k=0; const L=$$('#hymn .line');
+  $('#sing').disabled=true;
+  const tick=()=>{L.forEach((l,i)=>l.classList.toggle('sing',i===k));
+    if(k<L.length)$('#say1').innerHTML=`<span class="pop">🎶 ${['قدوس الله','قدوس القوي','قدوس الحي الذي لا يموت','… ارحمنا'][k]}</span>`;
+    if(k>=L.length){clearInterval(singing);singing=null;$('#sing').disabled=false;$('#say1').innerHTML='آمين 🙏 قولناها بصوت واحد زي الكنيسة.';}
+    k++;};
+  tick(); singing=setInterval(tick,RM?2400:1800);
+};
+fillInit();
+
+/* ---------- 2: find on the seal ---------- */
+const CR=[[0,-32],[0,-64],[0,32],[0,64],[-32,0],[-64,0],[32,0],[64,0],[32,32],[32,-32],[-32,32],[-32,-32]];
+const HOLES=[[58,-42],[84,0],[58,42],[-58,-30],[-58,30]];
+const crossP=(x,y,s)=>`M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}`;
+const GR=['ΑΓΙΟС Ο ΘΕΟС ·','ΑΓΙΟС ΙСΧΥΡΟС ·','ΑΓΙΟС ΑΘΑΝΑΤΟС ·'];
+const AR=['قدوس الله','قدوس القوي','قدوس الحي الذي لا يموت'];
+const MEANS=['<b>ΑΓΙΟС</b> يعني <b>قدوس</b>، و<b>Ο ΘΕΟС</b> يعني <b>الله</b>.','<b>ΙСΧΥΡΟС</b> يعني <b>القوي</b>.','<b>ΑΘΑΝΑΤΟС</b> يعني <b>الحي الذي لا يموت</b>.'];
+const pt=a=>{const r=a*Math.PI/180;return [(110*Math.cos(r)).toFixed(1),(110*Math.sin(r)).toFixed(1)];};
+function arcD(i){const a0=-90+120*i+2,a1=a0+116;const [x0,y0]=pt(a0),[x1,y1]=pt(a1);return `M${x0} ${y0} A110 110 0 0 1 ${x1} ${y1}`;}
+const ink='#8a5320';
+$('#seal').innerHTML=`<defs><radialGradient id="dough" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#f7d99c"/><stop offset="1" stop-color="#d38f3e"/></radialGradient><path id="ring" d="M0 -110 A110 110 0 0 1 0 110 A110 110 0 0 1 0 -110"/></defs>
+  <ellipse cx="6" cy="14" rx="150" ry="146" fill="rgba(60,30,10,.22)"/><circle r="150" fill="url(#dough)" stroke="#a86b2a" stroke-width="4"/>
+  <g stroke="#ff7a3d" fill="none" stroke-width="32" stroke-linecap="round">${[0,1,2].map(i=>`<path class="hl" id="hl${i}" d="${arcD(i)}"/>`).join('')}</g>
+  <circle r="125" fill="none" stroke="${ink}" stroke-width="2.5"/><circle r="95" fill="none" stroke="${ink}" stroke-width="2.5"/>
+  ${GR.map((g,i)=>`<text direction="ltr" style="direction:ltr;unicode-bidi:normal" dy="5" font-size="15" font-weight="700" fill="${ink}" font-family="'Times New Roman',Georgia,serif"><textPath href="#ring" startOffset="${(i*230.4+8).toFixed(1)}" textLength="214" lengthAdjust="spacing">${g}</textPath></text>`).join('')}
+  <path d="${CR.map(([x,y])=>crossP(x,y,8)).join('')}" stroke="${ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <g fill="${ink}">${CR.map(([x,y])=>`<circle cx="${x-9}" cy="${y}" r="2"/><circle cx="${x+9}" cy="${y}" r="2"/><circle cx="${x}" cy="${y-9}" r="2"/><circle cx="${x}" cy="${y+9}" r="2"/>`).join('')}</g>
+  <rect x="-20" y="-20" width="40" height="40" rx="3" fill="rgba(138,83,32,.14)" stroke="${ink}" stroke-width="3.5"/><path d="${crossP(0,0,13)}" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>
+  ${HOLES.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#5a3010"/>`).join('')}
+  <g fill="none" stroke="transparent" stroke-width="40" pointer-events="stroke">${[0,1,2].map(i=>`<path class="arc" data-a="${i}" d="${arcD(i)}"/>`).join('')}</g>`;
+let si=0;
+function sealInit(){
+  si=0; $$('.hl').forEach(h=>h.setAttribute('class','hl')); $('#me').hidden=true;
+  chipsDraw(); $('#say2').innerHTML=`دوّر على <b>«${AR[0]}»</b> في الدايرة اللي حوالين الختم. <span class="hint">(بتبدأ من فوق)</span>`;
+}
+function chipsDraw(){
+  $('#chips').innerHTML=AR.map((a,i)=>`<div class="chip${i<si?' found':''}${i===si?' cur':''}">${i<si?`<span>${a}<small>${GR[i].replace(' ·','')}</small></span>`:(i===si?'🔎 '+a:'؟')}</div>`).join('');
+}
+$('#seal').addEventListener('click',e=>{
+  const t=e.target.closest('.arc'); if(!t||si>=3)return; const a=+t.dataset.a;
+  if(a===si){
+    $('#hl'+a).setAttribute('class','hl on'); si++; chipsDraw();
+    if(si===3){
+      $('#say2').innerHTML=`<span class="pop">${MEANS[2]} 🎉 لقيت التسبحة كلها! يعني كل ما نشوف القربانة، هي بتسبّح ربنا معانا. و«ارحمنا» بنقولها إحنا. <button class="big" id="sAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button></span>`;
+      $('#sAgain').onclick=sealInit; $('#me').hidden=false; finish(2);
+    }else $('#say2').innerHTML=`<span class="pop">صح! ${MEANS[a]} دلوقتي دوّر على <b>«${AR[si]}»</b>.</span>`;
+  }else{
+    const h=$('#hl'+a); h.setAttribute('class','hl flash'); setTimeout(()=>h.setAttribute('class','hl'+(a<si?' on':'')),450);
+    $('#seal').classList.add('shake'); setTimeout(()=>$('#seal').classList.remove('shake'),450);
+    $('#say2').innerHTML=a<si?`دي لقيتها قبل كده 🙂 دوّر على <b>«${AR[si]}»</b>.`:`لأ… دي «${AR[a]}». دوّر على <b>«${AR[si]}»</b> الأول 🙂`;
+  }
+});
+sealInit();
+
+/* ---------- 3: road to the Gospel ---------- */
+const ROAD=[
+  ['🎶','الثلاث تقديسات','الشعب كله بيسبّح: <b>«قدوس الله، قدوس القوي، قدوس الحي الذي لا يموت… ارحمنا»</b>.'],
+  ['🙏','أوشية الإنجيل','أبونا بيصلّي <b>أوشية الإنجيل</b>. «أوشية» يعني <b>صلاة</b>. بيطلب من ربنا إننا نسمع كلامه ونعمل بيه.'],
+  ['🎵','المزمور','بعدها بنسمع <b>مزمور</b> من مزامير <b>داود النبي</b>، بيترتّل بلحن حلو، وبيجهّزنا للإنجيل.'],
+  ['📖','الإنجيل','ووصلنا لأهم قراية: <b>الإنجيل</b>، كلام يسوع نفسه! ده درسنا الجاي 😊']
+];
+let ri=0;
+$('#road').innerHTML=ROAD.map(r=>`<div class="stn"><i>${r[0]}</i><span>${r[1]}</span></div>`).join('');
+function roadDraw(){
+  $$('.stn').forEach((s,i)=>{s.classList.toggle('on',i<=ri);s.classList.toggle('here',i===ri);});
+  $('#say3').innerHTML=`<span class="pop">${ROAD[ri][2]}</span>`;
+  $('#walk').textContent=ri>=ROAD.length-1?'↻ من الأول':'👣 خطوة لقدّام';
+}
+$('#walk').onclick=()=>{ri=ri>=ROAD.length-1?0:ri+1; roadDraw(); if(ri===ROAD.length-1)finish(3);};
+roadDraw();
+
+/* ---------- 4: quiz ---------- */
+const QZ=[
+  ['في «الثلاث تقديسات» بنقول كلمة «قدوس» كام مرة؟',['مرتين','3 مرات','7 مرات'],1],
+  ['«قدوس الحي الذي لا يموت» معناها إن ربنا…',['حي على طول','بينام كتير','بعيد عننا'],0],
+  ['نفس كلام التسبحة دي مكتوب فين كمان؟',['على الشمعة','حوالين ختم القربانة','على باب الكنيسة'],1],
+  ['في آخر التسبحة بنطلب من ربنا إيه؟',['«ارحمنا»','«مع السلامة»','«صباح الخير»'],0],
+  ['إيه اللي بيتقري على طول قبل الإنجيل؟',['السنكسار','المزمور','البولس'],1]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! المرة الجاية في القداس هتسبّح مع الكنيسة وإنت فاهم كل كلمة.</p><div class="verse">«سبّحوا الرب لأن التسبيح صالح»<span>مزمور 147: 1</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(4);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

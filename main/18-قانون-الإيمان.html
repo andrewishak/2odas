@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قانون الإيمان</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the wine ground of «قداس المؤمنين»; the faith picture, the voices and the shield are the interactive surfaces. */
+:root{
+  color-scheme:dark;
+  --night:#2a1216; --night-2:#4d1f24; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation;min-height:48px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.big.alt{background:#fff;color:var(--ink);border:4px solid var(--crust);box-shadow:0 5px 0 var(--crust)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.w:focus-visible,nav button:focus-visible,.dots button:focus-visible,[data-k]:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.counter{font-weight:800;color:var(--ink-soft);text-align:center;margin:-4px 0 8px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* 0: faith picture */
+#faith [data-k]{cursor:pointer}
+#faith .ring{opacity:0;transition:opacity .3s}
+#faith .found .ring{opacity:1}
+#faith .one{opacity:0;transition:opacity .8s}
+#faith.trin .one{opacity:1}
+#faith.trin .bond{stroke:#ffe08a;stroke-width:8}
+#faith .rays{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 1: memorise */
+.creed{background:#fffaf0;border:4px double var(--gold);border-radius:20px;padding:16px 10px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0 10px}
+.w{font-family:var(--display);font-size:clamp(28px,7.4vw,44px);line-height:1.3;border:0;background:transparent;color:var(--ink);padding:4px 8px 0;border-radius:12px;min-width:80px;min-height:56px;cursor:default}
+.w.hid{background:repeating-linear-gradient(45deg,#e6cf9b 0 8px,#f3e4c0 8px 16px);color:transparent;cursor:pointer}
+.w.peek{color:#9c3d12;background:#fff1e6}
+.w.gold{color:#9c3d12}
+.voices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 10px}
+.voice{display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:800;font-size:clamp(12px,3.2vw,15px);line-height:1.2;color:var(--ink-soft);opacity:.35;transition:opacity .4s}
+.voice i{font-style:normal;font-family:var(--emoji);font-size:clamp(28px,7vw,40px);line-height:1.3;width:clamp(52px,13vw,70px);height:clamp(52px,13vw,70px);border-radius:50%;background:#fff;border:3px solid var(--crust);display:grid;place-items:center}
+.voice.on{opacity:1;color:var(--ink)}
+.voice.on i{border-color:var(--ok);background:#dff5e8;box-shadow:0 0 0 5px rgba(47,158,106,.2)}
+
+/* 2: shield */
+.shwrap{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0 10px}
+#shield{width:100%;height:auto;display:block}
+#shield .gem{opacity:0;transition:opacity .4s}
+#shield .gem.on{opacity:1}
+.stmt{background:#fff;border:4px solid var(--gold);border-radius:20px;padding:12px;text-align:center;font-weight:800;font-size:clamp(19px,4.8vw,24px);line-height:1.35;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.stmt i{display:block;font-style:normal;font-family:var(--emoji);font-size:34px}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.shwrap{grid-template-columns:1fr}#shield{max-width:150px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">قانون الإيمان<small>الدرس 18 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore -->
+    <section data-step>
+      <h2>إحنا بنؤمن بإيه؟ ✝️</h2>
+      <p class="lead">في القداس، الكنيسة كلها بتقول إيمانها بصوت واحد. <span class="hint">اضغط على كل رسمة، فيه 5 حاجات بنؤمن بيها.</span></p>
+      <svg class="scene" id="faith" viewBox="0 0 600 400" aria-label="رسمة فيها الآب والابن والروح القدس والكنيسة والقبر الفاضي"></svg>
+      <p class="counter" id="cnt0">لقيت 0 من 5</p>
+      <div class="say" id="say0">ابدأ بأي رسمة…</div>
+      <div class="verse" id="v0" hidden>«آمن بالرب يسوع المسيح فتخلص»<span>أعمال الرسل 16: 31</span></div>
+    </section>
+
+    <!-- 1: memorise -->
+    <section data-step hidden>
+      <h2>نحفظ أول جزء سوا</h2>
+      <p class="lead">قولها بصوت عالي، وبعدين اضغط <b>«قلناها!»</b>. <span class="hint">كل مرة هنخبّي كلمة.</span></p>
+      <div class="creed" id="creed"></div>
+      <div class="voices" id="voices"></div>
+      <div class="row"><button class="big" id="said">🗣️ قلناها!</button></div>
+      <div class="say" id="say1" style="margin-top:12px"></div>
+    </section>
+
+    <!-- 2: shield -->
+    <section data-step hidden>
+      <h2>ترس الإيمان 🛡️</h2>
+      <p class="lead">اقرا الجملة: <b>بنؤمن بيها</b> ولا <b>لأ</b>؟ <span class="hint">كل إجابة صح بتنوّر حتة في الترس.</span></p>
+      <div class="shwrap">
+        <svg id="shield" viewBox="0 0 200 240" aria-label="ترس الإيمان"></svg>
+        <div class="stmt" id="stmt"></div>
+      </div>
+      <div class="row" id="yn"><button class="big" id="yes">✔ بنؤمن</button><button class="big alt" id="no">✘ لأ</button></div>
+      <div class="say" id="say2" style="margin-top:12px">بنؤمن بالجملة دي؟</div>
+      <div id="endS" hidden>
+        <div class="verse">«حاملين فوق الكل ترس الإيمان»<span>أفسس 6: 16</span></div>
+        <div class="me">❤️ <b>وأنا؟</b> الأسبوع ده هاحفظ <b>«بالحقيقة نؤمن بإله واحد…»</b>، ولما الكنيسة تقول قانون الإيمان في القداس، هاقوله معاهم بصوت عالي ومش هاسكت.</div>
+      </div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+
+/* ---------- symbols ---------- */
+const SUN=`<g class="rays" fill="#ffd25e">${[...Array(12)].map((_,i)=>`<path d="M-5 -46 L0 -60 L5 -46 Z" transform="rotate(${i*30})"/>`).join('')}</g><circle r="38" fill="#ffe08a" stroke="#e0a83a" stroke-width="4"/><circle r="26" fill="#fff6c8"/>`;
+const CROSS=`<path d="M0 -44 V44 M-30 -14 H30" stroke="#d9a84e" stroke-width="16" stroke-linecap="round"/><path d="M0 -44 V44 M-30 -14 H30" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/>`;
+const DOVE=`<g transform="scale(.62)"><path d="M-4 -4 Q-30 -62 -70 -52 Q-42 -24 -12 2 Z" fill="#fff" stroke="#c9c2d8" stroke-width="3"/><path d="M4 -4 Q30 -62 70 -52 Q42 -24 12 2 Z" fill="#fff" stroke="#c9c2d8" stroke-width="3"/><ellipse rx="16" ry="30" fill="#fff" stroke="#c9c2d8" stroke-width="3"/><path d="M-12 24 L0 46 L12 24 Z" fill="#fff" stroke="#c9c2d8" stroke-width="3"/><circle cy="-30" r="12" fill="#fff" stroke="#c9c2d8" stroke-width="3"/><path d="M-4 -40 L0 -50 L4 -40 Z" fill="#e8a33d"/></g>`;
+
+/* ---------- 0: explore ---------- */
+const F=$('#faith');
+F.innerHTML=`
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a33"/><stop offset="1" stop-color="#3a161c"/></linearGradient>
+  <radialGradient id="dawn" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ffd25e" stop-opacity=".9"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="400" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".5"><circle cx="40" cy="30" r="2"/><circle cx="560" cy="26" r="2"/><circle cx="120" cy="150" r="1.6"/><circle cx="480" cy="150" r="1.5"/></g>
+  <rect y="330" width="600" height="70" fill="#c9a774"/><path d="M0 330 H600" stroke="#a8875a" stroke-width="3"/>
+  <circle class="bond" cx="300" cy="130" r="112" fill="rgba(255,224,138,.08)" stroke="#d9a84e" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <path class="bond" d="M300 92 L248 170 L352 170 Z" fill="none" stroke="#d9a84e" stroke-width="3" opacity=".7"/>
+  <g class="one"><rect x="242" y="226" width="116" height="34" rx="17" fill="#ffe08a"/><text x="300" y="251" text-anchor="middle" font-size="22" fill="#2c1a0b" style="font-family:var(--display)">إله واحد</text></g>
+  <g data-k="father" transform="translate(300 76)">${SUN}<circle class="ring" r="62" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/><circle r="60" fill="transparent"/></g>
+  <g data-k="son" transform="translate(358 176)">${CROSS}<circle class="ring" r="54" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/><circle r="52" fill="transparent"/></g>
+  <g data-k="spirit" transform="translate(242 180)">${DOVE}<circle class="ring" r="54" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/><circle r="52" fill="transparent"/></g>
+  <g data-k="church" transform="translate(104 0)">
+    <rect x="-58" y="236" width="116" height="110" fill="#f4e6c8" stroke="#a8875a" stroke-width="3"/>
+    <path d="M-58 236 Q0 170 58 236 Z" fill="#e9d3a6" stroke="#a8875a" stroke-width="3"/>
+    <path d="M0 150 V190 M-14 166 H14" stroke="#d9a84e" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-18 346 V296 Q0 274 18 296 V346 Z" fill="#7a1020"/>
+    <g fill="#5b7fa8"><path d="M-44 272 v-12 a8 8 0 0 1 16 0 v12 Z"/><path d="M28 272 v-12 a8 8 0 0 1 16 0 v12 Z"/></g>
+    <circle class="ring" cx="0" cy="262" r="96" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/>
+  </g>
+  <g data-k="res" transform="translate(496 0)">
+    <ellipse cx="0" cy="330" rx="100" ry="70" fill="url(#dawn)"/>
+    <path d="M-80 346 Q-80 236 0 230 Q80 236 80 346 Z" fill="#8f7a64" stroke="#6b5a48" stroke-width="3"/>
+    <path d="M-26 346 V296 Q0 268 26 296 V346 Z" fill="#2a1a12"/>
+    <circle cx="58" cy="318" r="30" fill="#a8927a" stroke="#6b5a48" stroke-width="3"/>
+    <path d="M44 310 Q58 300 70 312" stroke="#6b5a48" stroke-width="2" fill="none"/>
+    <ellipse cx="0" cy="330" rx="16" ry="22" fill="#ffe08a" opacity=".35"/>
+    <circle class="ring" cx="0" cy="290" r="94" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/>
+  </g>`;
+const INFO={
+  father:'☀️ <b>الله الآب</b> خلق السما والأرض وكل حاجة، وبيحبنا زي أب حنين.',
+  son:'✝️ <b>الابن</b> هو <b>يسوع المسيح</b>. بقى إنسان زينا، واتصلب علشاننا، وقام.',
+  spirit:'🕊️ <b>الروح القدس</b> هو الله. بيسكن فينا، وبيساعدنا نعمل الصح.',
+  church:'⛪ <b>الكنيسة</b> هي عيلة ربنا. كنيسة واحدة في العالم كله، من أيام الرسل لحد النهارده.',
+  res:'🌅 يسوع <b>قام</b> من الأموات، والقبر فضي! وإحنا كمان هنقوم في الآخر، ونعيش مع ربنا على طول.'
+};
+const KEYS=['father','son','spirit','church','res'], TRI=['father','son','spirit'];
+const found=new Set();
+function reveal(k){
+  const wasTri=TRI.every(x=>found.has(x));
+  found.add(k);
+  $$('#faith [data-k]').forEach(g=>g.classList.toggle('found',found.has(g.dataset.k)));
+  const tri=TRI.every(x=>found.has(x));
+  F.classList.toggle('trin',tri);
+  const left=KEYS.length-found.size;
+  $('#cnt0').textContent=`لقيت ${found.size} من 5`;
+  let t=INFO[k];
+  if(tri&&!wasTri)t+=' ✨ والتلاتة: <b>الآب والابن والروح القدس، إله واحد</b>، مش 3 آلهة. زي الشمس: قرص ونور وحرارة، وهي شمس واحدة.';
+  $('#say0').innerHTML=`<span class="pop">${t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+F.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(t.dataset.k);});
+
+/* ---------- 1: memorise ---------- */
+const WORDS=['بالحقيقة','نؤمن','بإله','واحد<span style="font-family:var(--body)">…</span>'];
+const VOICES=[['🧔','أبونا'],['🙋‍♂️','الشمامسة'],['👨‍👩‍👧','الكبار'],['🧒','الأطفال'],['⭐','وأنا!']];
+const RSAY=[
+  '«قانون» يعني <b>قاعدة ثابتة</b>. و«قانون الإيمان» هو الكلام اللي بيقول إحنا <b>مؤمنين بإيه</b>. قولها مع <b>أبونا</b> بصوت عالي 🗣️',
+  '<b>الشمامسة</b> انضموا! 🙌 خبّينا كلمة… قولها تاني من غير ما تبص.',
+  '<b>الكبار</b> كمان! كلمتين مستخبيين. <span class="hint">لو نسيت، اضغط على الكلمة المستخبية تبص عليها.</span>',
+  '<b>الأطفال</b> انضموا! 3 كلمات مستخبية.',
+  'ودلوقتي <b>إنت</b>! الجملة كلها مستخبية. قولها لوحدك 💪'
+];
+let r=0;
+$('#voices').innerHTML=VOICES.map(v=>`<div class="voice"><i>${v[0]}</i>${v[1]}</div>`).join('');
+function memDraw(){
+  const hidden=Math.min(r,4);
+  $('#creed').innerHTML=WORDS.map((w,i)=>{const h=r<5&&i>=WORDS.length-hidden;return `<button class="w${h?' hid':''}${r>=5?' gold pop':''}" data-i="${i}" ${h?'aria-label="كلمة مستخبية، اضغط تشوفها"':''}>${w}</button>`;}).join('');
+  $$('.voice').forEach((v,i)=>v.classList.toggle('on',i<=r));
+  $('#said').textContent=r>=5?'↻ من الأول':'🗣️ قلناها!';
+  $('#say1').innerHTML=r>=5?'<span class="pop">🎉 الكنيسة كلها بتقولها <b>بصوت واحد</b>! آباء الكنيسة كتبوا قانون الإيمان زمان في مجمع اسمه <b>نيقية</b>، وكان معاهم القديس <b>أثناسيوس</b> من الإسكندرية بتاعتنا.</span>':`<span class="pop">${RSAY[r]}</span>`;
+  $$('.w.hid').forEach(b=>b.onclick=()=>{b.classList.add('peek');setTimeout(()=>b.classList.remove('peek'),1200);});
+}
+$('#said').onclick=()=>{if(r>=5){r=0;}else{r++;if(r===5)finish(1);}memDraw();};
+memDraw();
+
+/* ---------- 2: shield ---------- */
+const ST=[
+  ['☀️','ربنا الآب خلق كل حاجة',1,'صح! ☀️ الآب خلق السما والأرض.'],
+  ['❓','الآب والابن والروح القدس 3 آلهة',0,'صح إنك قلت لأ! هما <b>إله واحد</b> 💛'],
+  ['✝️','يسوع ابن الله، اتصلب علشاننا وقام',1,'صح! ✝️ يسوع عمل كده علشان يخلّصنا.'],
+  ['🕊️','الروح القدس هو الله، وبيسكن فينا',1,'صح! 🕊️ الروح القدس جوّانا من يوم المعمودية.'],
+  ['❓','الموت هو آخر حاجة خالص',0,'صح إنك قلت لأ! إحنا <b>هنقوم</b> ونعيش مع ربنا 🌅'],
+  ['⛪','الكنيسة عيلة ربنا في العالم كله',1,'صح! ⛪ وإحنا كلنا عيلة واحدة فيها.'],
+  ['🌅','هنقوم من الأموات ونعيش مع ربنا على طول',1,'صح! 🌅 زي ما يسوع قام.']
+];
+const GEMS=[[100,60,'☀️'],[64,106,'✝️'],[136,106,'🕊️'],[78,154,'⛪'],[122,154,'🌅']];
+let si=0, gems=0, lock=false;
+function shieldDraw(){
+  $('#shield').innerHTML=`<path d="M100 8 L184 36 Q186 150 100 232 Q14 150 16 36 Z" fill="#7a1020" stroke="#d9a84e" stroke-width="8"/>
+    <path d="M100 24 L170 46 Q170 140 100 212 Q30 140 30 46 Z" fill="none" stroke="#ffe08a" stroke-width="2" opacity=".6"/>
+    ${GEMS.map((g,i)=>`<circle cx="${g[0]}" cy="${g[1]}" r="20" fill="rgba(255,255,255,.12)" stroke="#d9a84e" stroke-width="3"/><g class="gem${i<gems?' on':''}"><circle cx="${g[0]}" cy="${g[1]}" r="20" fill="#fff6c8"/><text x="${g[0]}" y="${g[1]+8}" text-anchor="middle" font-size="22" style="font-family:var(--emoji)">${g[2]}</text></g>`).join('')}`;
+}
+function stmtDraw(){
+  if(si>=ST.length){$('#stmt').innerHTML='<span class="pop"><i>🛡️</i>الترس منوّر! ده إيماننا.</span>';$('#yn').hidden=true;$('#endS').hidden=false;
+    $('#say2').innerHTML='<span class="pop">برافو! 🎉 الإيمان زي <b>ترس</b> بيحمينا. <button class="big" id="shAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button></span>';
+    $('#shAgain').onclick=()=>{si=0;gems=0;$('#yn').hidden=false;$('#endS').hidden=true;shieldDraw();stmtDraw();$('#say2').innerHTML='بنؤمن بالجملة دي؟';};finish(2);return;}
+  $('#stmt').innerHTML=`<span class="pop"><i>${ST[si][0]}</i>${ST[si][1]}</span>`;
+}
+function answer(yes){
+  if(lock||si>=ST.length)return; const s=ST[si];
+  if(!!s[2]===yes){
+    lock=true; if(s[2])gems++; shieldDraw(); $('#say2').innerHTML=`<span class="pop">${s[3]}</span>`;
+    setTimeout(()=>{si++;lock=false;stmtDraw();},1100);
+  }else{
+    const b=yes?$('#yes'):$('#no'); b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'),450);
+    $('#say2').innerHTML=s[2]?'فكّر تاني 🙂 دي حاجة إحنا <b>بنؤمن</b> بيها.':'فكّر تاني 🙂 الجملة دي فيها غلطة.';
+  }
+}
+$('#yes').onclick=()=>answer(true); $('#no').onclick=()=>answer(false);
+shieldDraw(); stmtDraw();
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['قانون الإيمان بيبدأ بإيه؟',['«بالحقيقة نؤمن بإله واحد…»','«قدوس الله، قدوس القوي…»','«المجد لك يا رب»'],0],
+  ['كلمة «قانون» هنا يعني إيه؟',['قاعدة ثابتة','أغنية جديدة','لعبة'],0],
+  ['الآب والابن والروح القدس هما…',['3 آلهة','إله واحد','3 ملايكة'],1],
+  ['مين بيقول قانون الإيمان في القداس؟',['أبونا لوحده','الكنيسة كلها بصوت واحد','محدش'],1],
+  ['إحنا بنؤمن إن يسوع بعد ما مات…',['قام من الأموات','فضل في القبر','نسيناه'],0]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! المرة الجاية قول قانون الإيمان مع الكنيسة بصوت عالي.</p><div class="verse">«آمن بالرب يسوع المسيح فتخلص»<span>أعمال الرسل 16: 31</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

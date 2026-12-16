@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>رفع بخور عشية وباكر</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the teal ground of part 2; the censer is the interactive surface. */
+:root{
+  color-scheme:dark;
+  --night:#0f2a2c; --night-2:#1f4f52; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.chip:focus-visible,.pray:focus-visible,.seg button:focus-visible,.pick:focus-visible,nav button:focus-visible,.dots button:focus-visible,.tap:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+
+/* explore */
+#ex [data-k]{cursor:pointer}
+.h{opacity:0;transition:opacity .3s}
+.f-censer .h-censer,.f-coal .h-coal,.f-grains .h-grains,.f-smoke .h-smoke,.f-icon .h-icon,.f-us .h-us{opacity:.35}
+.hl-censer .h-censer,.hl-coal .h-coal,.hl-grains .h-grains,.hl-smoke .h-smoke,.hl-icon .h-icon,.hl-us .h-us{opacity:1;animation:glow .8s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 5px #ff7a3d)}}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(13px,3.4vw,16px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+
+/* smoke and coals */
+.puff{opacity:0;transform-box:fill-box;transform-origin:center}
+.lit .puff{animation:puff 4.2s linear infinite}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.8}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,-300px)) scale(2.6)}}
+.coal{animation:coal 1.4s ease-in-out infinite alternate}
+@keyframes coal{to{opacity:.55}}
+.lit .coal{animation-duration:.6s}
+
+/* sky */
+.eveL,.mornL{transition:opacity .9s}
+.mornL{opacity:0}
+.morn .mornL{opacity:1}
+.morn .eveL{opacity:0}
+.seg{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
+.seg button{font-family:var(--display);font-size:clamp(20px,5vw,24px);min-height:48px;border-radius:14px;border:3px solid var(--crust);background:#fff;color:var(--ink);padding:4px 18px 0;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--star);border-color:var(--ink)}
+
+/* prayers */
+.prays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.pray{font-family:var(--body);font-weight:800;font-size:clamp(15px,3.9vw,18px);line-height:1.3;min-height:56px;border:3px solid var(--crust);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;padding:6px 4px}
+.pray:disabled{opacity:.45;cursor:default}
+.pray.sent{border-color:var(--ok);background:#dff5e8}
+.spoon{display:none}
+.spoon.on{display:inline;animation:spoon 1.3s forwards}
+@keyframes spoon{0%{opacity:0;transform:translateX(30px)}20%,75%{opacity:1;transform:none}100%{opacity:0}}
+.grain{transform-box:fill-box}
+.spoon.on .grain{animation:fall .6s .35s ease-in forwards}
+@keyframes fall{to{transform:translateY(38px);opacity:0}}
+.cloud{transform-box:fill-box;transform-origin:center;animation:rise 5s ease-in forwards}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.6)}10%{opacity:1;transform:translate(0,-20px) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0px),-290px) scale(.8)}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* sort */
+.stmt{background:#fff;border:4px solid var(--crust);border-radius:18px;padding:10px 14px;text-align:center;font-weight:800;font-size:clamp(19px,4.8vw,24px);min-height:70px;display:flex;align-items:center;justify-content:center}
+.pick{font-family:var(--display);font-size:clamp(22px,5.6vw,28px);min-height:64px;flex:1 1 0;border-radius:18px;border:4px solid var(--ink);cursor:pointer;padding:6px 10px 2px}
+.pick.eve{background:#1d2c55;color:#fff3c4}
+.pick.morn{background:#ffe7a1;color:var(--ink)}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bin{border:3px dashed var(--crust);border-radius:16px;padding:6px 10px;min-height:80px;background:#fff}
+.bin h3{margin:0;font-family:var(--display);font-weight:400;font-size:22px;text-align:center}
+.bin ul{margin:0;padding:0 18px 0 0;font-weight:700;font-size:clamp(15px,3.8vw,18px);line-height:1.4}
+.bin li{margin:3px 0}
+
+/* tree */
+.prog{display:flex;gap:6px;justify-content:center;margin:0 0 8px}
+.prog i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crust)}
+.prog i.on{background:var(--ok);border-color:var(--ok)}
+.tap{cursor:pointer}
+.ooze{transform-box:fill-box;transform-origin:top center;animation:ooze 1.2s ease-out}
+@keyframes ooze{from{transform:scaleY(.1)}}
+.fresh{animation:fadein .6s both}
+@keyframes fadein{from{opacity:0}}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:560px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.prays{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lit .puff{opacity:.35}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">رفع بخور عشية وباكر<small>الدرس 8 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore -->
+    <section data-step>
+      <h2>البخور في الكنيسة 💨</h2>
+      <p class="lead">أبونا ماسك <b>الشورية</b> والدخان طالع. <span class="hint">اضغط على الصورة، فيه 6 حاجات تكتشفها.</span></p>
+      <svg class="scene" id="ex" viewBox="0 0 600 420" aria-label="الشورية والبخور قدّام الأيقونة، اضغط على أجزاء الصورة"></svg>
+      <div class="chips" id="chips"></div>
+      <div class="say" id="say0">دوّر على الـ 6 حاجات…</div>
+      <div class="verse" id="v0" hidden>«لتستقم صلاتي كالبخور قدامك. ليكن رفع يديّ كذبيحة مسائية»<span>مزمور 141: 2</span></div>
+    </section>
+
+    <!-- 1: prayers rise -->
+    <section data-step hidden>
+      <h2>حط البخور وشوف الصلوات طالعة</h2>
+      <p class="lead">اضغط «حط البخور»، وبعدين اختار صلاة. <span class="hint">شوفها طالعة مع الدخان لربنا!</span></p>
+      <div class="seg" id="seg1"><button data-t="eve" class="on">🌙 عشية</button><button data-t="morn">☀️ باكر</button></div>
+      <svg class="scene" id="up" viewBox="0 0 600 520" aria-label="شورية على حامل، والدخان طالع للسما"></svg>
+      <div class="row"><button class="big" id="put">🥄 حط البخور</button></div>
+      <div class="prays" id="prays" style="margin-top:12px"></div>
+      <div class="say" id="say1">الجمر مولّع في الشورية… مستني البخور.</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> المرة الجاية لما أبونا يعدّي بالشورية قدّامي، هقف بهدوء وأرشم الصليب، وأقول في قلبي صلاة صغيرة تطلع مع البخور.</div>
+    </section>
+
+    <!-- 2: evening or morning -->
+    <section data-step hidden>
+      <h2>عشية ولا باكر؟</h2>
+      <p class="lead">بنرفع بخور مرتين: <b>بالليل</b> و<b>الصبح</b>. <span class="hint">كل جملة تبع مين؟</span></p>
+      <svg class="scene" id="sky3" viewBox="0 0 600 220" aria-label="الكنيسة تحت السما"></svg>
+      <div class="stmt" id="stmt"></div>
+      <div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="pick eve" data-t="eve">🌙 عشية</button><button class="pick morn" data-t="morn">☀️ باكر</button></div>
+      <div class="bins"><div class="bin"><h3>🌙 عشية</h3><ul id="binE"></ul></div><div class="bin"><h3>☀️ باكر</h3><ul id="binM"></ul></div></div>
+      <div class="say" id="say2" style="margin-top:10px">اختار: 🌙 ولا ☀️؟</div>
+    </section>
+
+    <!-- 3: frankincense tree -->
+    <section data-step hidden>
+      <h2>البخور جاي منين؟ 🌳</h2>
+      <p class="lead">البخور مش بودرة من المحل وبس! <span class="hint">اضغط على الشجرة خطوة خطوة.</span></p>
+      <svg class="scene tap" id="tree" viewBox="0 0 600 400" role="button" tabindex="0" aria-label="شجرة اللبان، اضغط عليها"></svg>
+      <div class="prog" id="prog"></div>
+      <div class="say" id="say3"></div>
+      <div class="verse" id="v3" hidden>«ثم فتحوا كنوزهم وقدموا له هدايا: ذهبًا ولبانًا ومرًّا»<span>متى 2: 11</span></div>
+    </section>
+
+    <!-- 4: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- drawings ---------- */
+// censer: bowl rim at (0,0), ring at (0,-170), lid lifted on the chains
+function censer(){
+  return `<g fill="none" stroke="#a87a2a" stroke-width="2.5" stroke-dasharray="5 3"><path d="M0 -170 L0 0"/><path d="M0 -170 L-54 0"/><path d="M0 -170 L54 0"/></g>
+  <circle cy="-174" r="7" fill="none" stroke="#d9a84e" stroke-width="4"/>
+  <path d="M-36 -80 Q-34 -112 0 -116 Q34 -112 36 -80 Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+  <g fill="#8a5a1c"><circle cx="-14" cy="-96" r="3"/><circle cx="0" cy="-100" r="3"/><circle cx="14" cy="-96" r="3"/></g>
+  <path d="M0 -116 V-134 M-7 -126 H7" stroke="#a87a2a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-58 0 Q-54 52 0 64 Q54 52 58 0 Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+  <path d="M-40 26 Q0 40 40 26" fill="none" stroke="#f3d48a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-22 62 L-30 82 H30 L22 62 Z" fill="#c99a40" stroke="#a87a2a" stroke-width="3"/>
+  <ellipse rx="58" ry="11" fill="#e9c46a" stroke="#a87a2a" stroke-width="3"/>
+  <ellipse rx="50" ry="8" fill="#3a1a06"/>
+  <g class="coal"><circle cx="-26" cy="-1" r="7" fill="#e0401a"/><circle cx="-8" cy="1" r="8" fill="#ff7a3d"/><circle cx="12" cy="-1" r="7" fill="#e0401a"/><circle cx="28" cy="1" r="6" fill="#ffb347"/></g>`;
+}
+function puffs(x,y,list){return list.map(([dx,dy,d,r])=>`<circle class="puff" cx="${x}" cy="${y}" r="${r||14}" fill="#fff" stroke="#d9cfbd" stroke-width="2" style="--dx:${dx}px;--dy:${dy}px;animation-delay:${d}s"/>`).join('');}
+function sky(w,h,id){
+  const st=[[40,30],[120,70],[200,24],[260,90],[340,40],[420,80],[500,28],[80,120],[560,110],[160,150],[380,140]].filter(([x,y])=>y<h-60);
+  return `<defs><linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1b3a"/><stop offset="1" stop-color="#2f4777"/></linearGradient>
+    <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ccbef"/><stop offset="1" stop-color="#fde9b5"/></linearGradient></defs>
+  <g class="eveL"><rect width="${w}" height="${h}" fill="url(#${id}e)"/>
+    <g fill="#fff">${st.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.4}" opacity=".8"/>`).join('')}</g>
+    <circle cx="${w-80}" cy="58" r="30" fill="#fff3c4"/><circle cx="${w-66}" cy="50" r="27" fill="#132449"/></g>
+  <g class="mornL"><rect width="${w}" height="${h}" fill="url(#${id}m)"/>
+    <g stroke="#ffcf3d" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<path d="M${84+44*Math.cos(r)} ${64+44*Math.sin(r)} L${84+58*Math.cos(r)} ${64+58*Math.sin(r)}"/>`;}).join('')}</g>
+    <circle cx="84" cy="64" r="34" fill="#ffd34d"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="${w-120}" cy="60" rx="46" ry="16"/><ellipse cx="${w-150}" cy="50" rx="26" ry="18"/><ellipse cx="${w/2+30}" cy="110" rx="36" ry="12"/></g></g>`;
+}
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+
+/* ---------- 0: explore ---------- */
+const KEYS=['censer','coal','grains','smoke','icon','us'];
+const INFO={
+  censer:{n:'الشورية',t:'دي <b>الشورية</b> (المجمرة) 🏺. ليها <b>سلاسل</b> علشان أبونا يمسكها ويحرّكها وهو بيبخّر.'},
+  coal:{n:'الجمر',t:'جوّه الشورية فيه <b>فحم مولّع (جمر)</b> 🔥. لما نحط البخور عليه، يطلع دخان ريحته حلوة.'},
+  grains:{n:'حبات البخور',t:'دي <b>حبات البخور</b>. البخور نفسه <b>صمغ شجر اللبان</b>، زي <b>هدية المجوس</b> ليسوع 🎁.'},
+  smoke:{n:'الدخان',t:'الدخان <b>بيطلع لفوق</b>… زي <b>صلواتنا</b> اللي بتطلع لربنا 🙏'},
+  icon:{n:'الأيقونة',t:'أبونا بيبخّر <b>قدّام الأيقونات</b>: بنكرّم القديسين، وهم بيصلّوا معانا ولينا.'},
+  us:{n:'إحنا',t:'وأبونا بيبخّر <b>قدّامنا</b> كمان! كل واحد فينا <b>صورة ربنا</b>، وصلواتنا بتطلع مع البخور لربنا.'}
+};
+// hit areas [x,y,w,h], drawn in this order (later = on top)
+const HOT={smoke:[318,40,150,150],censer:[238,138,124,182],coal:[246,216,108,28],grains:[36,186,164,120],icon:[414,24,162,214],us:[350,318,246,100]};
+const HOTORDER=['smoke','censer','coal','grains','icon','us'];
+const ex=$('#ex');
+ex.innerHTML=`<defs><pattern id="tl" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e2cfa5"/><path d="M40 0H0V40" fill="none" stroke="#cdb688" stroke-width="2"/></pattern></defs>
+  <rect width="600" height="320" fill="#f3e6c8"/><rect y="300" width="600" height="20" fill="#e6d3ab"/><rect y="320" width="600" height="100" fill="url(#tl)"/>
+  <g><rect x="420" y="30" width="150" height="202" rx="8" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+    <rect x="432" y="42" width="126" height="178" rx="4" fill="#e8c35a"/>
+    <circle cx="495" cy="98" r="32" fill="#f7dc80" stroke="#b98a2e" stroke-width="3"/>
+    <path d="M478 96 Q478 74 495 72 Q512 74 512 96 Q512 118 495 120 Q478 118 478 96Z" fill="#5a3a1a"/>
+    <circle cx="495" cy="100" r="15" fill="#e0b48a"/>
+    <path d="M450 220 Q454 140 495 128 Q536 140 540 220 Z" fill="#a3262a"/>
+    <path d="M450 220 Q452 156 480 134 L506 220 Z" fill="#1f4f8a"/>
+    <path d="M520 150 v22 M512 158 h16" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/></g>
+  <g><rect x="40" y="244" width="156" height="12" rx="3" fill="#8a5a2c"/><rect x="52" y="256" width="10" height="54" fill="#7a4c22"/><rect x="174" y="256" width="10" height="54" fill="#7a4c22"/>
+    <path d="M70 210 L84 190 H170 L156 210 Z" fill="#b07a3a" stroke="#7a4c22" stroke-width="2"/>
+    <rect x="70" y="208" width="88" height="36" rx="4" fill="#c99a40" stroke="#7a4c22" stroke-width="2.5"/>
+    <g fill="#f6e4a6" stroke="#c9a46a" stroke-width="1">${[[84,206],[96,203],[108,206],[120,202],[132,206],[144,204],[102,198],[126,198],[114,196]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="5"/>`).join('')}</g>
+    <path d="M160 238 L196 226" stroke="#a87a2a" stroke-width="4" stroke-linecap="round"/><ellipse cx="156" cy="239" rx="8" ry="5" fill="#d9a84e"/></g>
+  <g class="lit">${puffs(300,212,[[90,-150,0,12],[60,-170,-.7,14],[110,-140,-1.4,12],[40,-180,-2.1,13],[100,-160,-2.8,15],[70,-150,-3.5,12]])}</g>
+  <path d="M272 0 H328 V40 Q300 52 272 40 Z" fill="#fff" stroke="#d6c8a8" stroke-width="2"/><path d="M300 12 v18 M291 21 h18" stroke="#d9a84e" stroke-width="3"/>
+  <ellipse cx="300" cy="50" rx="12" ry="9" fill="#e0b48a"/>
+  <g transform="translate(300 232)">${censer()}</g>
+  <g>${[[400,'#2f9e6a','#3a2410'],[478,'#ff7a3d','#1e120a'],[556,'#3b6fb6','#5a3a1a']].map(([x,c,h])=>`<path d="M${x-40} 420 Q${x-38} 372 ${x} 368 Q${x+38} 372 ${x+40} 420 Z" fill="${c}"/><circle cx="${x}" cy="346" r="24" fill="${h}"/>`).join('')}</g>
+  <g fill="none" stroke="#ff7a3d" stroke-width="5">${HOTORDER.map(k=>{const [x,y,w,h]=HOT[k];return `<rect class="h h-${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="16"/>`;}).join('')}</g>
+  <g>${HOTORDER.map(k=>{const [x,y,w,h]=HOT[k];return `<rect data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`;}).join('')}</g>`;
+const found=new Set();
+const chips=$('#chips');
+chips.innerHTML=KEYS.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+function reveal(k){
+  found.add(k);
+  ex.setAttribute('class','scene '+[...found].map(x=>'f-'+x).join(' ')+' hl-'+k);
+  $$('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?INFO[c.dataset.k].n:'؟';});
+  const left=KEYS.length-found.size;
+  $('#say0').innerHTML=`<span class="pop">${INFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+ex.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(t.dataset.k);});
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+
+/* ---------- 1: prayers rise ---------- */
+const up=$('#up');
+up.innerHTML=sky(600,490,'s1')+`
+  <defs><radialGradient id="glo"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="300" cy="52" r="74" fill="url(#glo)"/>
+  <path d="M300 26 V80 M282 44 H318" stroke="#d9a84e" stroke-width="8" stroke-linecap="round"/>
+  <g id="stars1"></g>
+  <rect y="490" width="600" height="30" fill="#c9a46a"/>
+  <rect x="434" y="210" width="10" height="280" fill="#7a4c22"/><rect x="404" y="482" width="70" height="10" rx="4" fill="#5a3a1a"/>
+  <path d="M439 212 H300 V224" fill="none" stroke="#7a4c22" stroke-width="8" stroke-linecap="round"/>
+  <g id="smoke1">${puffs(300,378,[[-30,-300,0,14],[20,-310,-.7,15],[-10,-290,-1.4,13],[35,-300,-2.1,16],[-25,-320,-2.8,14],[10,-300,-3.5,15]])}</g>
+  <g transform="translate(300 396)">${censer()}</g>
+  <g id="spoon" class="spoon"><path d="M430 326 L338 350" stroke="#a87a2a" stroke-width="6" stroke-linecap="round"/><ellipse cx="328" cy="352" rx="14" ry="8" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/>
+    <g fill="#f6e4a6" stroke="#c9a46a">${[[322,348],[330,346],[326,354],[334,352]].map(([x,y])=>`<ellipse class="grain" cx="${x}" cy="${y}" rx="5" ry="4"/>`).join('')}</g></g>
+  <g id="clouds"></g>`;
+const PR=['يا رب ارحمنا 🙏','شكرًا يا رب ❤️','احفظ بابا وماما','سامحني يا رب','اشفي كل عيان','خلّيني أحبك أكتر'];
+$('#prays').innerHTML=PR.map((p,i)=>`<button class="pray" data-i="${i}" disabled>${p}</button>`).join('');
+let lit=false, sent=0, tod='eve';
+function setSky(svg,t){svg.classList.toggle('morn',t==='morn');}
+$$('#seg1 button').forEach(b=>b.onclick=()=>{tod=b.dataset.t;$$('#seg1 button').forEach(x=>x.classList.toggle('on',x===b));setSky(up,tod);
+  $('#say1').innerHTML='<span class="pop">'+(tod==='eve'?'🌙 <b>بخور عشية</b>: بالليل، زي <b>ذبيحة المسا</b> في العهد القديم.':'☀️ <b>بخور باكر</b>: الصبح قبل القداس، زي <b>ذبيحة الصبح</b>.')+'</span>';});
+$('#put').onclick=()=>{
+  if(lit)return; const sp=$('#spoon'); sp.classList.remove('on'); void sp.getBoundingClientRect(); sp.classList.add('on');
+  $('#put').disabled=true;
+  setTimeout(()=>{lit=true;$('#smoke1').classList.add('lit');up.classList.add('lit');
+    $$('.pray').forEach(b=>b.disabled=false);$('#put').textContent='💨 البخور طالع';
+    $('#say1').innerHTML='<span class="pop">الدخان طالع لفوق 💨 دلوقتي <b>اختار صلاة</b> وابعتها مع البخور!</span>';},RM?0:1000);
+};
+const STARPOS=[[250,110],[352,104],[214,64],[388,62],[276,140],[330,146],[180,108],[420,110]];
+function addStar(n){
+  const [x,y]=STARPOS[(n-1)%STARPOS.length];
+  $('#stars1').insertAdjacentHTML('beforeend',`<path class="twinkle" d="M${x} ${y-12} L${x+4} ${y-4} L${x+12} ${y} L${x+4} ${y+4} L${x} ${y+12} L${x-4} ${y+4} L${x-12} ${y} L${x-4} ${y-4} Z" fill="#ffe08a" stroke="#c99a40" stroke-width="1.5"/>`);
+}
+$('#prays').addEventListener('click',e=>{
+  const b=e.target.closest('.pray'); if(!b||b.disabled||!lit)return;
+  const t=PR[+b.dataset.i]; b.classList.add('sent');
+  sent++;
+  const w=Math.max(150,t.length*13+40), dx=[-60,50,-30,70,-70,30][sent%6];
+  if(!RM){
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.setAttribute('class','cloud'); g.style.setProperty('--dx',dx+'px');
+    g.innerHTML=`<rect x="${300-w/2}" y="330" width="${w}" height="44" rx="22" fill="#fff" stroke="#e5d9bf" stroke-width="2"/><text x="300" y="360" text-anchor="middle" font-size="21" font-weight="800" fill="#2c1a0b" font-family="'Baloo Bhaijaan 2',Tahoma,sans-serif">${t}</text>`;
+    $('#clouds').appendChild(g);
+    const n=sent;setTimeout(()=>{g.remove();addStar(n);},5000);
+  }else addStar(sent);
+  $('#say1').innerHTML=`<span class="pop">«${t}» طالعة لربنا مع البخور 💨 ${sent<3?`<span class="hint">(ابعت ${3-sent} كمان)</span>`:'ربنا سامع كل صلاة ✨'}</span>`;
+  if(sent>=3){$('#me').hidden=false;finish(1);}
+});
+
+/* ---------- 2: evening or morning ---------- */
+const sky3=$('#sky3');
+sky3.innerHTML=sky(600,220,'s3')+`<g fill="#1e3f42"><rect x="210" y="130" width="180" height="90"/><path d="M230 130 Q300 50 370 130 Z"/><rect x="296" y="40" width="8" height="40"/><rect x="286" y="50" width="28" height="7"/>
+  <rect x="150" y="160" width="60" height="60"/><path d="M150 160 Q180 120 210 160 Z"/><rect x="390" y="160" width="60" height="60"/><path d="M390 160 Q420 120 450 160 Z"/>
+  <rect x="0" y="212" width="600" height="8"/></g><path d="M290 220 V182 Q300 168 310 182 V220 Z" fill="#ffd77a"/>
+  <g fill="#ffd77a"><rect x="240" y="158" width="16" height="22" rx="8"/><rect x="344" y="158" width="16" height="22" rx="8"/></g>`;
+const SORT=[['بالليل 🌙','eve'],['الصبح قبل القداس ☀️','morn'],['زي ذبيحة المسا في العهد القديم','eve'],['زي ذبيحة الصبح','morn'],['«ليكن رفع يديّ كذبيحة مسائية»','eve']];
+let si=0;
+function sortShow(){
+  if(si>=SORT.length){$('#stmt').innerHTML='🎉 خلّصت!';$$('.pick').forEach(b=>b.disabled=true);
+    $('#say2').innerHTML='<span class="pop">برافو! الكنيسة بترفع بخور <b>بالليل</b> و<b>الصبح</b>: نختم يومنا مع ربنا ونبدأ يومنا مع ربنا 🙏 <button class="big" id="sAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button></span>';
+    $('#sAgain').onclick=()=>{si=0;$('#binE').innerHTML='';$('#binM').innerHTML='';$$('.pick').forEach(b=>b.disabled=false);sortShow();};finish(2);return;}
+  $('#stmt').innerHTML=`<span class="pop">${SORT[si][0]}</span>`;
+  $('#say2').innerHTML=si?'صح! واللي بعدها؟':'اختار: 🌙 ولا ☀️؟';
+}
+$$('.pick').forEach(b=>b.onclick=()=>{
+  if(si>=SORT.length)return;
+  const [t,k]=SORT[si];
+  if(b.dataset.t===k){setSky(sky3,k);$(k==='eve'?'#binE':'#binM').insertAdjacentHTML('beforeend',`<li class="pop">${t}</li>`);si++;sortShow();}
+  else{b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);
+    $('#say2').innerHTML='لأ… فكّر تاني 🙂 <span class="hint">عشية = بالليل، باكر = الصبح</span>';}
+});
+sortShow();
+
+/* ---------- 3: frankincense tree ---------- */
+const tree=$('#tree'), prog=$('#prog');
+prog.innerHTML='<i></i>'.repeat(4);
+const TS=[
+  'دي <b>شجرة اللبان</b> 🌳 <span class="hint">اضغط على الشجرة</span>',
+  'بيعملوا <b>جرح صغير</b> في جذع الشجرة… فيطلع منها <b>صمغ أبيض</b> زي النقط 💧 <span class="hint">اضغط تاني</span>',
+  'الصمغ <b>بينشف</b> ويبقى <b>حبات صفرا</b>. دي حبات <b>البخور</b> (اللبان)! <span class="hint">اضغط تاني</span>',
+  'زمان، <b>المجوس</b> جم من المشرق ورا النجم ⭐ وقدّموا ليسوع <b>ذهب ولبان ومر</b> 🎁 <span class="hint">اضغط تاني</span>',
+  'وإحنا كمان بنقدّم لربنا <b>نفس الهدية</b> في الكنيسة، ومعاها أحلى هدية: <b>صلواتنا</b> 💨 <span class="hint">اضغط علشان تعيد</span>'
+];
+let ts=0;
+function drawTree(){
+  const drops=[[150,236],[166,262],[140,286]];
+  let s=`<rect width="600" height="400" fill="#fbefd2"/><rect y="340" width="600" height="60" fill="#e8cf96"/>
+    <path d="M142 340 Q150 260 138 200 L170 200 Q160 260 178 340 Z" fill="#8a5a2c"/>
+    <path d="M150 210 Q110 170 80 160 M160 205 Q200 160 236 150" stroke="#8a5a2c" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <g fill="#5f9e4f"><ellipse cx="80" cy="140" rx="62" ry="36"/><ellipse cx="236" cy="128" rx="66" ry="38"/><ellipse cx="156" cy="110" rx="78" ry="46"/></g>
+    <g fill="#79b863"><ellipse cx="140" cy="96" rx="34" ry="18"/><ellipse cx="226" cy="114" rx="26" ry="14"/><ellipse cx="70" cy="130" rx="22" ry="12"/></g>`;
+  if(ts>=1)s+=`<path d="M146 228 L168 222 M144 254 L166 252 M138 278 L158 280" stroke="#4a2c12" stroke-width="4" stroke-linecap="round"/>`+
+    drops.map(([x,y])=>ts>=2?`<ellipse cx="${x}" cy="${y+12}" rx="9" ry="12" fill="#f3d27a" stroke="#c99a40" stroke-width="1.5"/>`:`<path class="ooze" d="M${x-8} ${y} Q${x-10} ${y+20} ${x} ${y+28} Q${x+10} ${y+20} ${x+8} ${y} Z" fill="#fffdf4" stroke="#d8d0b8" stroke-width="1.5"/>`).join('');
+  if(ts===2)s+=`<g class="fresh"><path d="M360 330 Q440 370 520 330 Z" fill="#c99a40" stroke="#8a5a2c" stroke-width="3"/>
+    <g fill="#f3d27a" stroke="#c99a40">${[[410,326],[426,320],[442,324],[458,320],[474,326],[434,312],[452,312],[442,302]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="7"/>`).join('')}</g>
+    <text x="440" y="380" text-anchor="middle" font-size="22" font-weight="800" fill="#6d4c2a" font-family="'Baloo Bhaijaan 2',Tahoma,sans-serif">حبات اللبان</text></g>`;
+  if(ts===3)s+=`<g class="fresh"><path d="M440 40 L448 62 L472 62 L452 76 L460 100 L440 86 L420 100 L428 76 L408 62 L432 62 Z" fill="#ffd34d" stroke="#c99a40" stroke-width="2"/>
+    <path d="M440 108 V180" stroke="#ffd34d" stroke-width="3" stroke-dasharray="6 6"/>
+    <rect x="380" y="230" width="120" height="80" rx="8" fill="#a3262a" stroke="#6d1418" stroke-width="3"/>
+    <path d="M374 230 L390 196 H490 L506 230 Z" fill="#c23a3e" stroke="#6d1418" stroke-width="3"/>
+    <rect x="432" y="230" width="16" height="80" fill="#d9a84e"/>
+    <g fill="#f3d27a" stroke="#c99a40">${[[412,192],[426,186],[444,190],[460,186],[472,194],[436,180]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="6"/>`).join('')}</g>
+    <text x="440" y="346" text-anchor="middle" font-size="22" font-weight="800" fill="#6d4c2a" font-family="'Baloo Bhaijaan 2',Tahoma,sans-serif">هدية المجوس 🎁</text></g>`;
+  if(ts===4)s+=`<g class="fresh"><g class="lit">${puffs(440,236,[[-20,-190,0,12],[20,-200,-.8,13],[0,-180,-1.6,12],[-30,-200,-2.4,14],[25,-190,-3.2,12]])}</g>
+    <g transform="translate(440 252) scale(.75)">${censer()}</g>
+    <text x="440" y="380" text-anchor="middle" font-size="22" font-weight="800" fill="#6d4c2a" font-family="'Baloo Bhaijaan 2',Tahoma,sans-serif">في الكنيسة النهارده</text></g>`;
+  tree.innerHTML=s;
+  [...prog.children].forEach((i,n)=>i.className=n<ts?'on':'');
+  $('#say3').innerHTML=`<span class="pop">${TS[ts]}</span>`;
+  $('#v3').hidden=ts<3;
+}
+press(tree,()=>{ts=ts>=4?0:ts+1;if(ts===4)finish(3);drawTree();});
+drawTree();
+
+/* ---------- 4: quiz ---------- */
+const QZ=[
+  ['البخور اللي طالع لفوق بيفكّرنا بإيه؟',['المطر','صلواتنا اللي طالعة لربنا','السحاب'],1],
+  ['بخور عشية بيكون إمتى؟',['الصبح بدري','الضهر','بالليل'],2],
+  ['بخور باكر بيكون إمتى؟',['الصبح قبل القداس','بالليل','بعد القداس'],0],
+  ['البخور نفسه جاي منين؟',['ورق شجر ناشف','صمغ شجر اللبان','سكر ملوّن'],1],
+  ['المجوس قدّموا ليسوع إيه؟',['لبن وعسل','قمح وعنب','ذهب ولبان ومر'],2]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! المرة الجاية لما تشم ريحة البخور، افتكر إن صلاتك طالعة لربنا.</p><div class="verse">«لتستقم صلاتي كالبخور قدامك»<span>مزمور 141: 2</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(4);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

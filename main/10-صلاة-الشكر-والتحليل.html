@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>صلاة الشكر والتحليل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the teal ground of part 2; a thanksgiving jar and a heart are the play surfaces. */
+:root{
+  color-scheme:dark;
+  --night:#0f2a2c; --night-2:#1f4f52; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse .el,.open .el{font-family:var(--body);display:inline;font-size:inherit;color:inherit;opacity:1}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.big.soft{background:#fff;color:var(--ink);box-shadow:0 5px 0 #c9b48a;border:3px solid var(--crust)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.gift:focus-visible,#own:focus-visible,nav button:focus-visible,.dots button:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+
+/* the opening words */
+.open{background:#fffaf0;border:3px solid var(--gold);border-radius:18px;padding:8px 14px;text-align:center;margin:4px 0 6px;box-shadow:inset 0 0 0 5px #f6e3b4}
+.open small{display:block;font-weight:700;color:var(--ink-soft);font-size:15px}
+.open b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(26px,7vw,38px);color:#7a1020;line-height:1.35}
+
+/* explore */
+#days [data-k]{cursor:pointer}
+.badge{opacity:0;transition:opacity .3s}
+.f-happy .b-happy,.f-normal .b-normal,.f-sick .b-sick,.f-hard .b-hard{opacity:1}
+.ring{opacity:0}
+.hl-happy .r-happy,.hl-normal .r-normal,.hl-sick .r-sick,.hl-hard .r-hard{opacity:1;animation:glow .8s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 5px #ff7a3d)}}
+
+/* jar */
+.jarwrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:start}
+#jar{max-width:330px;margin:0 auto}
+.drop{transform-box:fill-box;transform-origin:center;animation:drop .7s cubic-bezier(.3,1.3,.5,1)}
+@keyframes drop{from{transform:translateY(-160px) rotate(-14deg);opacity:0}}
+.glowjar{animation:glow .8s 3 alternate}
+.hearts{display:flex;gap:8px;justify-content:center;font-size:30px;line-height:1;margin:0 0 6px;font-family:var(--emoji)}
+.hearts i{font-style:normal;opacity:.25;filter:grayscale(1)}
+.hearts i.on{opacity:1;filter:none}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gift{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.7vw,17px);line-height:1.25;min-height:58px;border:3px solid var(--crust);border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;padding:4px 3px}
+.gift i{display:block;font-style:normal;font-family:var(--emoji);font-size:22px;line-height:1.2}
+.gift.used{border-color:var(--ok);background:#dff5e8;cursor:default}
+.own{display:flex;gap:8px;margin-top:10px}
+#own{flex:1;min-width:0;font-family:var(--body);font-weight:700;font-size:19px;border:3px solid var(--crust);border-radius:14px;padding:6px 12px;background:#fff;color:var(--ink);min-height:50px}
+#addOwn{font-size:20px;padding:6px 16px 2px;white-space:nowrap}
+
+/* absolution */
+.spot{cursor:pointer;transition:opacity .9s,transform .9s;transform-box:fill-box;transform-origin:center}
+.spot.gone{opacity:0;transform:scale(.3);pointer-events:none}
+.clean .shine{opacity:1}
+.shine{opacity:0;transition:opacity 1.2s}
+.bookg{opacity:0;transition:opacity 1s .6s}
+.clean .bookg{opacity:1}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:600px){.jarwrap{grid-template-columns:1fr}.gifts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">صلاة الشكر والتحليل<small>الدرس 10 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: thank him in every day -->
+    <section data-step>
+      <h2>نشكر على كل حال 🙌</h2>
+      <p class="lead">بعد <b>تقديم الحمل</b>، أبونا بيبدأ صلاة الشكر:</p>
+      <div class="open"><small>صلاة الشكر</small><b>«فلنشكر صانع الخيرات<span class="el">…</span>»</b></div>
+      <p class="lead">يعني بنشكر ربنا <b>على كل حال</b>. <span class="hint">اضغط على كل يوم من الأيام الأربعة.</span></p>
+      <svg class="scene" id="days" viewBox="0 0 600 420" aria-label="أربع أيام مختلفة، اضغط على كل يوم"></svg>
+      <div class="say" id="say0">في كل يوم فيه سبب نقول «شكرًا يا رب»… دوّر عليه!</div>
+      <div class="verse" id="v0" hidden>«اشكروا في كل شيء»<span>1 تسالونيكي 5: 18</span></div>
+    </section>
+
+    <!-- 1: the jar -->
+    <section data-step hidden>
+      <h2>برطمان الشكر 🫙</h2>
+      <p class="lead">اكتب <b>3 حاجات</b> تشكر ربنا عليها. <span class="hint">اختار من تحت، أو اكتب بإيدك.</span></p>
+      <div class="jarwrap">
+        <div>
+          <div class="hearts" id="hearts"><i>❤️</i><i>❤️</i><i>❤️</i></div>
+          <svg class="scene" id="jar" viewBox="0 0 400 480" aria-label="برطمان الشكر"></svg>
+        </div>
+        <div>
+          <div class="gifts" id="gifts"></div>
+          <div class="own"><input id="own" type="text" maxlength="28" placeholder="أو اكتب حاجة تانية…" aria-label="اكتب حاجة تشكر ربنا عليها"><button class="big" id="addOwn">حط ➕</button></div>
+        </div>
+      </div>
+      <div class="say" id="say1" style="margin-top:12px">البرطمان فاضي… يلا نملاه «شكرًا»!</div>
+    </section>
+
+    <!-- 2: absolution -->
+    <section data-step hidden>
+      <h2>التحليل: ربنا بيسامحنا 🤍</h2>
+      <p class="lead">قبل ما نسمع <b>كلام ربنا</b> في القرايات، أبونا بيصلّي <b>التحليل</b>. <span class="hint">اضغط على كل بقعة وقول «سامحني يا رب».</span></p>
+      <svg class="scene" id="heart" viewBox="0 0 600 380" aria-label="قلب عليه بقع، اضغط على كل بقعة"></svg>
+      <div class="say" id="say2">القلب عليه بقع من غلطاتنا الصغيرة…</div>
+      <div class="verse" id="v2" hidden>«إن اعترفنا بخطايانا فهو أمين وعادل حتى يغفر لنا خطايانا ويطهرنا من كل إثم»<span>1 يوحنا 1: 9</span></div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> النهارده بالليل قبل ما أنام: أقول لربنا <b>3 حاجات «شكرًا»</b>، و<b>حاجة واحدة «سامحني»</b>.</div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const FONT=`font-family="'Baloo Bhaijaan 2',Tahoma,sans-serif" font-weight="800"`;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+
+/* ---------- 0: four days ---------- */
+const DAYS={
+  happy:{x:310,y:10,bg:'#ffe7a1',n:'يوم فرح',t:'في <b>يوم الفرح</b> 🎂 بنقول: <b>شكرًا يا رب</b> على الحاجات الحلوة اللي إديتهالي.'},
+  normal:{x:10,y:10,bg:'#e3f1d6',n:'يوم عادي',t:'وفي <b>اليوم العادي</b> 🍞 فيه هدايا كتير مستخبية: أكل وبيت ونَفَس… كلها من <b>صانع الخيرات</b>.'},
+  sick:{x:310,y:215,bg:'#dbe8f5',n:'يوم عيان',t:'حتى لو <b>عيان</b> 🤒، بشكر ربنا إنه <b>معايا</b> وبيحبني وبيهتم بيّا.'},
+  hard:{x:10,y:215,bg:'#d5dde3',n:'يوم صعب',t:'وفي <b>اليوم الصعب</b> 🌧️ ربنا ماسك إيدي، فبقول برضه: <b>شكرًا يا رب</b>.'}
+};
+const DKEYS=['happy','normal','sick','hard'];
+const ART={
+  happy:`<g fill="#ff7a3d"><rect x="40" y="40" width="10" height="6" transform="rotate(20 45 43)"/><rect x="220" y="50" width="10" height="6" fill="#3b6fb6"/><rect x="200" y="20" width="8" height="8" fill="#2f9e6a"/><rect x="60" y="110" width="8" height="8" fill="#b0182a"/><rect x="230" y="110" width="10" height="6" fill="#7b4fc9"/></g>
+    <rect x="90" y="96" width="100" height="58" rx="6" fill="#f7a8b8" stroke="#c76b80" stroke-width="3"/><rect x="90" y="84" width="100" height="16" rx="6" fill="#fff" stroke="#e5c7cf" stroke-width="2"/>
+    <g fill="#3b6fb6">${[112,140,168].map(x=>`<rect x="${x-3}" y="60" width="6" height="24" rx="2"/>`).join('')}</g><g fill="#ff9a3d">${[112,140,168].map(x=>`<ellipse cx="${x}" cy="52" rx="5" ry="9"/>`).join('')}</g>`,
+  normal:`<rect x="190" y="26" width="64" height="56" rx="4" fill="#bfe3f5" stroke="#8a5a2c" stroke-width="4"/><path d="M222 26 V82 M190 54 H254" stroke="#8a5a2c" stroke-width="3"/>
+    <rect x="40" y="118" width="190" height="12" rx="3" fill="#8a5a2c"/><rect x="56" y="130" width="10" height="34" fill="#7a4c22"/><rect x="204" y="130" width="10" height="34" fill="#7a4c22"/>
+    <ellipse cx="100" cy="114" rx="44" ry="7" fill="#fff" stroke="#c9b48a" stroke-width="2"/><ellipse cx="100" cy="100" rx="34" ry="16" fill="#d9a050" stroke="#a86b2a" stroke-width="2.5"/><path d="M82 94 l8 6 M98 90 l8 6 M114 94 l6 5" stroke="#a86b2a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M166 82 H194 L190 116 H170 Z" fill="#fff" stroke="#3b6fb6" stroke-width="3"/><rect x="172" y="88" width="16" height="22" fill="#9bd0f0"/>`,
+  sick:`<rect x="40" y="106" width="200" height="36" rx="8" fill="#fff" stroke="#9fb3c8" stroke-width="3"/><rect x="40" y="142" width="12" height="24" fill="#8a5a2c"/><rect x="228" y="142" width="12" height="24" fill="#8a5a2c"/>
+    <rect x="46" y="84" width="54" height="26" rx="12" fill="#fff" stroke="#9fb3c8" stroke-width="3"/>
+    <circle cx="80" cy="84" r="22" fill="#e0b48a"/><path d="M58 80 Q60 58 80 60 Q100 58 102 78" fill="#3a2410"/>
+    <path d="M72 84 h4 M86 84 h4" stroke="#2c1a0b" stroke-width="3" stroke-linecap="round"/><path d="M76 96 q4 -3 8 0" stroke="#2c1a0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M86 96 L112 104" stroke="#d9483b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M96 100 H236 V138 H96 Z" fill="#7aa7d6"/><path d="M96 100 H236" stroke="#5a86b8" stroke-width="4"/>
+    <g transform="translate(200 46)"><path d="M-14 0 a14 14 0 0 1 28 0 v18 a14 14 0 0 1 -28 0 Z" fill="#fff" stroke="#c9b48a" stroke-width="2"/><path d="M-6 6 h12 M0 0 v12" stroke="#d9483b" stroke-width="4"/></g>`,
+  hard:`<g fill="#8796a3"><ellipse cx="90" cy="40" rx="44" ry="22"/><ellipse cx="130" cy="30" rx="36" ry="24"/><ellipse cx="170" cy="44" rx="40" ry="20"/></g>
+    <g stroke="#5f86a8" stroke-width="3" stroke-linecap="round">${[[70,70],[100,80],[130,68],[160,82],[190,70],[60,104],[210,100],[88,118]].map(([x,y])=>`<path d="M${x} ${y} l-5 12"/>`).join('')}</g>
+    <path d="M100 104 Q140 66 180 104 Z" fill="#d9483b" stroke="#9c2a20" stroke-width="2.5"/><path d="M140 104 V150 q0 8 -8 8" stroke="#5a3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="140" cy="124" r="15" fill="#e0b48a"/><path d="M125 122 Q126 106 140 107 Q154 106 155 122" fill="#3a2410"/><path d="M134 132 q6 -4 12 0" stroke="#2c1a0b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M118 166 Q120 140 140 138 Q160 140 162 166 Z" fill="#2f9e6a"/>`
+};
+const heartP=(x,y,s)=>`M${x} ${y+s*.9} C${x-s*1.4} ${y} ${x-s*.9} ${y-s} ${x} ${y-s*.35} C${x+s*.9} ${y-s} ${x+s*1.4} ${y} ${x} ${y+s*.9} Z`;
+$('#days').innerHTML=DKEYS.map(k=>{const d=DAYS[k];return `<g transform="translate(${d.x} ${d.y})">
+  <rect width="280" height="195" rx="18" fill="${d.bg}"/>${ART[k]}
+  <text x="140" y="186" text-anchor="middle" font-size="22" ${FONT} fill="#2c1a0b">${d.n}</text>
+  <g class="badge b-${k}"><circle cx="34" cy="34" r="24" fill="#fff" stroke="#2f9e6a" stroke-width="3"/><path d="${heartP(34,34,13)}" fill="#e0405a"/></g>
+  <rect class="ring r-${k}" x="2" y="2" width="276" height="191" rx="17" fill="none" stroke="#ff7a3d" stroke-width="5"/>
+  <rect data-k="${k}" width="280" height="195" rx="18" fill="transparent"/></g>`;}).join('');
+const found=new Set();
+$('#days').addEventListener('click',e=>{
+  const t=e.target.closest('[data-k]'); if(!t)return; const k=t.dataset.k; found.add(k);
+  $('#days').setAttribute('class','scene '+[...found].map(x=>'f-'+x).join(' ')+' hl-'+k);
+  const left=DKEYS.length-found.size;
+  $('#say0').innerHTML=`<span class="pop">${DAYS[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+});
+
+/* ---------- 1: the jar ---------- */
+const GIFTS=[['👨‍👩‍👧','بابا وماما'],['🏠','بيتي'],['🍞','الأكل'],['⛪','كنيستي'],['🤝','أصحابي'],['💪','صحتي'],['📚','مدرستي'],['☀️','الشمس والمطر'],['✝️','يسوع اللي بيحبني']];
+const NOTEC=['#ffd6de','#d6ecff','#dff5e8','#fff1b8','#eadcff','#ffe1c7'];
+const SLOTS=[[130,410],[272,410],[200,360],[128,310],[272,310],[200,260],[128,210],[272,210],[200,165],[128,120]];
+$('#gifts').innerHTML=GIFTS.map((g,i)=>`<button class="gift" data-i="${i}"><i>${g[0]}</i>${g[1]}</button>`).join('');
+const jar=$('#jar');
+function jarDraw(){
+  jar.innerHTML=`<rect x="120" y="22" width="160" height="34" rx="8" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+    <path d="M110 70 Q110 56 128 56 H272 Q290 56 290 70 V84 Q340 100 340 150 V430 Q340 466 300 466 H100 Q60 466 60 430 V150 Q60 100 110 84 Z" fill="#eaf6f8" fill-opacity=".75" stroke="#9cc4cc" stroke-width="5"/>
+    <g id="notes"></g>
+    <path d="M86 140 Q80 260 86 420" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7" fill="none"/>
+    <rect x="124" y="2" width="152" height="0" fill="none"/>`;
+}
+jarDraw();
+let notes=[];
+function addNote(txt){
+  if(notes.length>=SLOTS.length){$('#say1').innerHTML='<span>البرطمان <b>اتملا</b>! خيرات ربنا كتير أوي 😊</span> <button class="big soft" id="empty" style="font-size:20px;padding:6px 16px 2px">فضّيه</button>';$('#empty').onclick=emptyJar;return false;}
+  const [x,y]=SLOTS[notes.length], c=NOTEC[notes.length%NOTEC.length], r=[-5,4,-3,6,-6,3,-4,5,-2,4][notes.length];
+  const short=txt.length>12?txt.slice(0,11)+"…":txt;
+  const g=document.createElementNS(NS,'g'); g.setAttribute('class','drop');
+  g.innerHTML=`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-72" y="-22" width="144" height="44" rx="10" fill="${c}" stroke="rgba(0,0,0,.18)" stroke-width="2"/><path d="${heartP(-56,0,8)}" fill="#e0405a"/><text x="10" y="7" text-anchor="middle" font-size="17" ${FONT} fill="#2c1a0b"${short.length>10?' textLength="104" lengthAdjust="spacingAndGlyphs"':''}></text></g>`;
+  g.querySelector('text').textContent=short;
+  $('#notes').appendChild(g); notes.push(txt);
+  $$('#hearts i').forEach((h,i)=>h.classList.toggle('on',i<notes.length));
+  const n=notes.length;
+  if(n<3)$('#say1').innerHTML=`<span class="pop">«شكرًا يا رب على <b></b>» ❤️ <span class="hint">(لسه ${3-n})</span></span>`;
+  else if(n===3){$('#say1').innerHTML='<span class="pop">🎉 برافو! تلات حاجات «شكرًا». ده زي ما بنقول في القداس: «<b>فلنشكر صانع الخيرات…</b>». <span class="hint">لو افتكرت حاجة كمان، حطها!</span></span>';
+    jar.classList.remove('glowjar');void jar.getBoundingClientRect();jar.classList.add('glowjar');finish(1);}
+  else $('#say1').innerHTML=`<span class="pop">وكمان «شكرًا يا رب على <b></b>» ❤️</span>`;
+  const b=$('#say1 b'); if(n!==3&&b)b.textContent=txt;
+  return true;
+}
+function emptyJar(){notes=[];$('#notes').innerHTML='';$$('.gift').forEach(b=>{b.classList.remove('used');b.disabled=false;});$$('#hearts i').forEach(h=>h.classList.remove('on'));$('#say1').innerHTML='البرطمان فاضي… يلا نملاه «شكرًا»!';}
+$('#gifts').addEventListener('click',e=>{const b=e.target.closest('.gift');if(!b||b.disabled)return;const g=GIFTS[+b.dataset.i];if(addNote(g[1])){b.classList.add('used');b.disabled=true;}});
+function addOwn(){const v=$('#own').value.trim();if(!v){$('#own').classList.remove('shake');void $('#own').offsetWidth;$('#own').classList.add('shake');$('#own').focus();return;}if(addNote(v))$('#own').value='';}
+$('#addOwn').onclick=addOwn;
+$('#own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addOwn();}});
+
+/* ---------- 2: absolution ---------- */
+const SPOTS=[[215,150,'زعّلت حد'],[365,150,'كدبت'],[230,240,'اتخانقت'],[350,240,'ماسمعتش|الكلام']];
+const heart=$('#heart');
+heart.innerHTML=`<defs><radialGradient id="hal"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="380" fill="#fbf3df"/>
+  <g class="shine"><circle cx="290" cy="180" r="190" fill="url(#hal)"/>
+    <g stroke="#ffd34d" stroke-width="6" stroke-linecap="round">${[0,30,150,180,210,240,300,330].map(a=>{const r=a*Math.PI/180;return `<path d="M${290+170*Math.cos(r)} ${180+170*Math.sin(r)} L${290+192*Math.cos(r)} ${180+192*Math.sin(r)}"/>`;}).join('')}</g></g>
+  <path d="${heartP(290,180,165)}" fill="#e0405a" stroke="#b02a44" stroke-width="5"/>
+  <path d="M186 112 Q200 86 232 82" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55" fill="none"/>
+  ${SPOTS.map(([x,y,t],i)=>`<g class="spot" data-i="${i}" role="button" tabindex="0" aria-label="${t.replace('|',' ')}"><path d="M${x-44} ${y} Q${x-46} ${y-30} ${x-10} ${y-32} Q${x+30} ${y-40} ${x+46} ${y-6} Q${x+50} ${y+26} ${x+10} ${y+30} Q${x-40} ${y+34} ${x-44} ${y} Z" fill="#4a3a32" opacity=".92"/><text x="${x}" y="${t.includes('|')?y-4:y+7}" text-anchor="middle" font-size="17" ${FONT} fill="#fff">${t.split('|').map((w,j)=>`<tspan x="${x}" dy="${j?20:0}">${w}</tspan>`).join('')}</text></g>`).join('')}
+  <g class="bookg" transform="translate(525 296)"><path d="M-70 -30 Q-35 -46 0 -30 V40 Q-35 24 -70 40 Z" fill="#fff" stroke="#a87a2a" stroke-width="3"/><path d="M70 -30 Q35 -46 0 -30 V40 Q35 24 70 40 Z" fill="#fff" stroke="#a87a2a" stroke-width="3"/>
+    <path d="M-58 -16 Q-35 -26 -12 -16 M-58 0 Q-35 -10 -12 0 M-58 16 Q-35 6 -12 16 M12 -16 Q35 -26 58 -16 M12 0 Q35 -10 58 0 M12 16 Q35 6 58 16" stroke="#c9b48a" stroke-width="2.5" fill="none"/>
+    <text y="72" text-anchor="middle" font-size="18" ${FONT} fill="#6d4c2a">القرايات</text></g>`;
+let cleaned=0;
+function forgive(sp){
+  if(sp.classList.contains('gone'))return;
+  sp.classList.add('gone'); cleaned++;
+  const t=SPOTS[+sp.dataset.i][2].replace('|',' ');
+  if(cleaned<SPOTS.length){$('#say2').innerHTML=`<span class="pop">«${t}»… 🙏 «سامحني يا رب». ✨ ربنا سامح! <span class="hint">(لسه ${SPOTS.length-cleaned})</span></span>`;return;}
+  heart.classList.add('clean');
+  $('#say2').innerHTML='<span class="pop">✨ القلب بقى <b>نضيف</b>! ده <b>التحليل</b>: ربنا <b>بيسامحنا قبل ما نسمع كلامه</b>، علشان نسمعه بقلب نضيف ❤️ وبعده تبدأ <b>القرايات</b> 📖</span>';
+  $('#v2').hidden=false;$('#me').hidden=false;finish(2);
+}
+$$('.spot').forEach(sp=>{sp.addEventListener('click',()=>forgive(sp));sp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();forgive(sp);}});});
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['أبونا بيبدأ صلاة الشكر بإيه؟',['«المسيح قام»','«بسم الآب والابن»','«فلنشكر صانع الخيرات…»'],2],
+  ['بنشكر ربنا إمتى؟',['لما اليوم يكون حلو بس','على كل حال','في العيد بس'],1],
+  ['مين «صانع الخيرات»؟',['ربنا اللي بيدّينا كل حاجة حلوة','الخبّاز','الشماس'],0],
+  ['في التحليل، ربنا بيعمل إيه؟',['بيزعل مننا','بيسامحنا','بيمشّينا'],1],
+  ['ليه التحليل قبل القرايات؟',['علشان نقعد نرتاح','علشان نسمع كلام ربنا بقلب نضيف','علشان نروّح بدري'],1]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! قول لربنا «شكرًا» كل يوم، على كل حال.</p><div class="verse">«اشكروا في كل شيء»<span>1 تسالونيكي 5: 18</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

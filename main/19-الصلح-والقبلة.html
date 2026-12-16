@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الصلح والقبلة المقدسة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the wine-dark ground of قداس المؤمنين. */
+:root{
+  color-scheme:dark;
+  --night:#2a1216; --night-2:#4d1f24; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.chip:focus-visible,.ch:focus-visible,nav button:focus-visible,.dots button:focus-visible,[data-k]:focus-visible,[data-p]:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* 0: explore */
+[data-k],[data-p]{cursor:pointer}
+.hl{opacity:0;transition:opacity .3s}
+.found-wash .hl-wash,.found-peace .hl-peace,.found-deacon .hl-deacon,.found-people .hl-people{opacity:.35}
+.cur-wash .hl-wash,.cur-peace .hl-peace,.cur-deacon .hl-deacon,.cur-people .hl-people{opacity:1}
+.live .hl{animation:glow .8s infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 0 5px #ff7a3d)}}
+.drops{opacity:0}
+.pour .drops{opacity:1}
+.pour .drop{animation:fall .7s linear infinite}
+.drop:nth-child(2){animation-delay:.23s!important}.drop:nth-child(3){animation-delay:.46s!important}
+@keyframes fall{from{transform:translateY(-14px);opacity:1}to{transform:translateY(34px);opacity:.2}}
+.jug{transition:transform .5s;transform-box:fill-box;transform-origin:20% 80%}
+.pour .jug{transform:rotate(-38deg)}
+.bubble{opacity:0;transition:opacity .4s}
+.talk .bubble{opacity:1}
+.pdove{transition:transform .6s;transform-box:fill-box;transform-origin:center}
+.calm .pdove{transform:scale(1.15)}
+.calm .peaceglow{opacity:1}
+.peaceglow{opacity:0;transition:opacity .8s}
+.greet .armL{opacity:1}
+.armL{opacity:0;transition:opacity .4s}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(13px,3.4vw,16px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+
+/* 1: situations */
+.bridge{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 6px}
+.kidA,.kidB{transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.sit{background:#fff;border:4px solid var(--crust);border-radius:20px;padding:10px 14px;margin:6px 0 8px}
+.sit .q{font-weight:800;font-size:clamp(19px,4.8vw,23px);line-height:1.45}
+.sit .q i{font-style:normal;font-family:var(--emoji)}
+.chs{display:grid;gap:8px;margin-top:8px}
+.ch{font-family:var(--body);font-weight:800;font-size:clamp(17px,4.4vw,20px);line-height:1.35;padding:10px 12px;border-radius:16px;border:3px solid #d8c29a;background:var(--room);color:var(--ink);cursor:pointer;text-align:right;min-height:52px}
+.ch.right{background:#dff5e8;border-color:var(--ok)}
+.ch.wrong{background:#fde3df;border-color:var(--no)}
+.sprog{display:flex;gap:6px;justify-content:center;margin:0 0 4px}
+.sprog i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crust)}
+.sprog i.on{background:var(--ok);border-color:var(--ok)}
+
+/* 2: the kiss of peace */
+.deac{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--star);border-radius:16px;padding:8px 14px;font-family:var(--display);font-size:clamp(20px,5vw,27px);line-height:1.4}
+.deac i{font-style:normal;font-family:var(--emoji);font-size:30px}
+.face .sm{opacity:0;transition:opacity .3s}.face .fr{transition:opacity .3s}
+.happy .face .sm{opacity:1}.happy .face .fr{opacity:0}
+.heart{opacity:0}
+.happy .heart{opacity:1;animation:heartup 1.2s ease-out both}
+@keyframes heartup{from{transform:translateY(16px) scale(.4);opacity:0}60%{opacity:1}to{transform:translateY(-6px) scale(1)}}
+.link{opacity:0;transition:opacity .6s}
+.ao{display:none}.happy .ao{display:inline}.happy .ad{display:none}
+.allhappy .link{opacity:1}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الصلح والقبلة المقدسة<small>الدرس 19 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore -->
+    <section data-step>
+      <h2>قبل ما نقف قدام ربنا</h2>
+      <p class="lead">قبل أهم جزء في القداس، بتحصل حاجات حلوة. <span class="hint">اضغط على الصورة، فيه 4 حاجات.</span></p>
+      <svg class="scene live" id="ex" viewBox="0 0 640 400" aria-label="الهيكل: الكاهن بيغسل إيديه، والشماس، والشعب"></svg>
+      <div class="chips" id="chips"></div>
+      <div class="say" id="say0">دوّر على الـ 4 حاجات…</div>
+      <div class="verse" id="v0" hidden>«اذهب أولًا اصطلح مع أخيك، وحينئذٍ تعال وقدّم قربانك»<span>متى 5: 24</span></div>
+    </section>
+
+    <!-- 1: situations -->
+    <section data-step hidden>
+      <h2>مواقف: أصالح ولا لأ؟</h2>
+      <p class="lead">اختار <b>التصرف اللي بيصالح</b>. <span class="hint">كل إجابة صح بتقرّب الاتنين من بعض.</span></p>
+      <svg class="bridge" id="bridge" viewBox="0 0 520 170" aria-hidden="true"></svg>
+      <div class="sprog" id="sprog"></div>
+      <div id="sit"></div>
+      <div class="say" id="say1">اقرا الموقف واختار.</div>
+    </section>
+
+    <!-- 2: kiss of peace -->
+    <section data-step hidden>
+      <h2>«قبّلوا بعضكم بعضًا»</h2>
+      <div class="deac"><i>📢</i><span>الشماس بيقول: «قبّلوا بعضكم بعضًا»</span></div>
+      <p class="lead" style="margin-top:8px">الناس دول واقفين في الكنيسة وشهم مكشّر. <span class="hint">اضغط على كل واحد علشان يسلّم على اللي جنبه.</span></p>
+      <svg class="scene" id="pew" viewBox="0 0 640 270" aria-label="صف ناس في الكنيسة"></svg>
+      <div class="say" id="say2">لسه 5 مكشّرين…</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> فيه حد أنا زعلان منه أو هو زعلان مني؟ <b>قبل القداس الجاي</b> هروح أصالحه وأقوله «حقك عليّا»، وبعدين أدخل الكنيسة وقلبي نضيف.
+        <div class="verse">«اذهب أولًا اصطلح مع أخيك»<span>متى 5: 24</span></div>
+      </div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- people ---------- */
+const SKIN='#e0b48a';
+function person(x,y,o){
+  o=Object.assign({s:1,robe:'#fbf7ee',edge:'#d9a84e',hair:'#3a2414',mood:'smile',arms:'down',priest:false,sash:false,girl:false,face:false},o);
+  const armC=o.robe==='#fbf7ee'?'#efe6d2':o.robe;
+  const A={down:[[18,8,28,62],[-18,8,-28,62]],up:[[18,8,44,-34],[-18,8,-44,-34]],fwd:[[18,8,52,34],[-16,10,40,42]],reach:[[18,8,28,62],[-18,8,-52,26]],reachR:[[18,8,52,26],[-18,8,-28,62]],pourL:[[18,8,28,62],[-18,8,-44,-8]],out:[[18,8,62,30],[-18,8,-62,30]]}[o.arms];
+  const armP=L=>L.map(a=>`<path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]}" stroke="${armC}" stroke-width="12" stroke-linecap="round"/><path d="M${a[0]} ${a[1]} L${a[2]} ${a[3]}" stroke="${o.edge}" stroke-width="1.5" stroke-opacity=".5" fill="none"/><circle cx="${a[2]}" cy="${a[3]}" r="6.5" fill="${SKIN}"/>`).join('');
+  let s=`<g transform="translate(${x} ${y}) scale(${o.s})">`;
+  if(o.girl)s+=`<path d="M-22 -26 Q-26 6 -14 10 L14 10 Q26 6 22 -26 Z" fill="${o.hair}"/>`;
+  s+=`<path d="M-20 0 Q0 -6 20 0 L32 100 Q0 108 -32 100 Z" fill="${o.robe}" stroke="${o.edge}" stroke-width="2.5"/>`;
+  if(o.priest)s+=`<path d="M0 10 V84 M-12 30 H12" stroke="#d9a84e" stroke-width="5" stroke-linecap="round"/>`;
+  if(o.sash)s+=`<path d="M-17 3 L22 60" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>`;
+  if(o.face)s+=`<g class="ad">${armP(A)}</g><g class="ao">${armP([[18,8,62,30],[-18,8,-62,30]])}</g>`;
+  else s+=armP(A);
+  s+=`<circle cy="-22" r="21" fill="${SKIN}"/>`;
+  if(o.priest)s+=`<path d="M-16 -16 Q-14 14 0 16 Q14 14 16 -16 Q8 -8 0 -9 Q-8 -8 -16 -16 Z" fill="#2a1d16"/><path d="M-22 -24 A22 22 0 0 1 22 -24 Z" fill="#1c1410"/><path d="M-4 -38 H4 M0 -42 V-34" stroke="#d9a84e" stroke-width="2"/>`;
+  else s+=`<path d="M-21 -24 Q-20 -46 0 -45 Q20 -46 21 -24 Q12 -34 0 -33 Q-12 -34 -21 -24 Z" fill="${o.hair}"/>`;
+  s+=`<g class="face"><circle cx="-7" cy="-24" r="2.6" fill="#2c1a0b"/><circle cx="7" cy="-24" r="2.6" fill="#2c1a0b"/>`;
+  const smile=`<path d="M-7 -14 Q0 -8 7 -14" fill="none" stroke="#7a2e14" stroke-width="2.5" stroke-linecap="round"/>`;
+  const frown=`<path d="M-7 -11 Q0 -17 7 -11" fill="none" stroke="#7a2e14" stroke-width="2.5" stroke-linecap="round"/><path d="M-11 -31 L-3 -29 M11 -31 L3 -29" stroke="#2c1a0b" stroke-width="2" stroke-linecap="round"/>`;
+  if(o.face)s+=`<g class="fr">${frown}</g><g class="sm">${smile}<circle cx="-12" cy="-16" r="3.5" fill="#f08a7a" opacity=".5"/><circle cx="12" cy="-16" r="3.5" fill="#f08a7a" opacity=".5"/></g>`;
+  else s+=o.mood==='smile'?smile:`<path d="M-6 -13 H6" stroke="#7a2e14" stroke-width="2.5" stroke-linecap="round"/>`;
+  s+=`</g></g>`;
+  return s;
+}
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+
+/* ---------- 0: explore ---------- */
+const ex=$('#ex');
+ex.innerHTML=`
+  <defs><linearGradient id="apse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc9a"/><stop offset="1" stop-color="#e9c77a"/></linearGradient>
+  <radialGradient id="pg"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+  <pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#ecdfc6"/><path d="M40 0H0V40" fill="none" stroke="#dccaa8" stroke-width="2"/></pattern></defs>
+  <rect width="640" height="400" fill="#f3e6c8"/>
+  <path d="M290 300 V120 A90 90 0 0 1 470 120 V300 Z" fill="url(#apse)" stroke="#c9a46a" stroke-width="6"/>
+  <rect y="300" width="640" height="100" fill="url(#tile)"/>
+  <path d="M0 300 H640" stroke="#c9a46a" stroke-width="4"/>
+  <!-- altar -->
+  <rect x="314" y="226" width="132" height="84" rx="6" fill="#5a2a1a"/>
+  <rect x="320" y="232" width="120" height="72" rx="5" fill="#fbf7ee" stroke="#d9a84e" stroke-width="3"/>
+  <path d="M380 244 V292 M362 262 H398" stroke="#d9a84e" stroke-width="6" stroke-linecap="round"/>
+  <!-- peace dove (prayer of reconciliation) -->
+  <g data-k="peace" role="button" tabindex="0" aria-label="صلاة الصلح">
+    <circle class="peaceglow" cx="380" cy="130" r="80" fill="url(#pg)"/>
+    <g transform="translate(380 135)"><g class="pdove">
+      <path d="M-4 -2 Q-28 -46 -60 -40 Q-36 -18 -10 4 Z" fill="#fff" stroke="#c9c2d8" stroke-width="2"/>
+      <path d="M4 -2 Q28 -46 60 -40 Q36 -18 10 4 Z" fill="#fff" stroke="#c9c2d8" stroke-width="2"/>
+      <ellipse rx="14" ry="25" fill="#fff" stroke="#c9c2d8" stroke-width="2"/>
+      <circle cy="-24" r="10" fill="#fff" stroke="#c9c2d8" stroke-width="2"/>
+      <path d="M-3 -32 L0 -40 L3 -32 Z" fill="#e8a33d"/>
+      <path d="M6 20 Q22 28 30 18 M14 24 l6 -8 M22 26 l6 -6" stroke="#4f8a3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g></g>
+    <circle class="hl hl-peace" cx="380" cy="128" r="62" fill="none" stroke="#ff7a3d" stroke-width="5"/>
+    <circle cx="380" cy="128" r="66" fill="transparent"/>
+  </g>
+  <!-- washing -->
+  <g data-k="wash" role="button" tabindex="0" aria-label="غسل الأيادي">
+    <rect x="40" y="120" width="230" height="250" fill="transparent"/>
+    ${person(105,205,{priest:true,arms:'fwd',s:1.05})}
+    <rect x="178" y="270" width="14" height="70" fill="#a87a2a"/><ellipse cx="185" cy="342" rx="30" ry="8" fill="#a87a2a"/>
+    <path d="M148 254 Q185 290 222 254 Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+    <ellipse cx="185" cy="254" rx="37" ry="8" fill="#7fb7d6" stroke="#a87a2a" stroke-width="3"/>
+    ${person(244,214,{sash:true,arms:'pourL',hair:'#5a3a1a',s:.8})}
+    <g transform="translate(196 168)"><g class="jug"><path d="M10 0 Q-2 0 0 14 L4 38 Q16 46 30 38 L34 14 Q36 0 24 0 Z" fill="#c99a40" stroke="#8a5a2c" stroke-width="2.5"/><path d="M0 6 L-12 0" stroke="#8a5a2c" stroke-width="5" stroke-linecap="round"/><path d="M32 10 Q46 18 32 30" fill="none" stroke="#8a5a2c" stroke-width="4"/></g></g>
+    <g class="drops" fill="#5aa7d6"><ellipse class="drop" cx="178" cy="214" rx="3" ry="6"/><ellipse class="drop" cx="182" cy="220" rx="3" ry="6"/><ellipse class="drop" cx="175" cy="226" rx="3" ry="6"/></g>
+    <rect class="hl hl-wash" x="46" y="128" width="222" height="232" rx="20" fill="none" stroke="#ff7a3d" stroke-width="5"/>
+  </g>
+  <!-- deacon announcing -->
+  <g data-k="deacon" role="button" tabindex="0" aria-label="الشماس">
+    <rect x="480" y="20" width="160" height="290" fill="transparent"/>
+    <g class="bubble"><path d="M488 34 H630 Q636 34 636 40 V92 Q636 98 630 98 H574 L560 116 L558 98 H488 Q482 98 482 92 V40 Q482 34 488 34 Z" fill="#fff" stroke="#9c3d12" stroke-width="3"/>
+      <text x="559" y="62" text-anchor="middle" font-size="19" font-weight="800" fill="#9c3d12" font-family="Tahoma,sans-serif">قبّلوا</text>
+      <text x="559" y="86" text-anchor="middle" font-size="19" font-weight="800" fill="#9c3d12" font-family="Tahoma,sans-serif">بعضكم بعضًا</text></g>
+    ${person(560,175,{sash:true,arms:'reachR',hair:'#4a2c14'})}
+    <rect class="hl hl-deacon" x="510" y="128" width="100" height="160" rx="20" fill="none" stroke="#ff7a3d" stroke-width="5"/>
+  </g>
+  <!-- people greeting -->
+  <g data-k="people" role="button" tabindex="0" aria-label="الشعب">
+    <rect x="380" y="290" width="260" height="110" fill="transparent"/>
+    <g class="armL"><path d="M450 342 Q480 322 512 342" stroke="#3d8a8f" stroke-width="10" stroke-linecap="round" fill="none"/><text x="481" y="322" text-anchor="middle" font-size="22" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">❤️</text></g>
+    ${person(430,330,{robe:'#3d8a8f',edge:'#2a6266',hair:'#2c1a0b',s:.75})}
+    ${person(530,332,{robe:'#c46a3a',edge:'#8a4420',hair:'#5a3a1a',girl:true,s:.72})}
+    <rect class="hl hl-people" x="392" y="296" width="174" height="100" rx="20" fill="none" stroke="#ff7a3d" stroke-width="5"/>
+  </g>`;
+const KEYS=['wash','peace','deacon','people'];
+const INFO={
+  wash:{n:'غسل الأيادي 💧',c:'pour',t:'💧 قبل ما يبدأ أهم جزء، الكاهن <b>بيغسل إيديه</b> بالمية قدام الكل. كأنه بيقول: <b>لازم أكون نضيف من جوه ومن برّه</b> قبل ما أقرب للمذبح.'},
+  peace:{n:'صلاة الصلح 🕊️',c:'calm',t:'🕊️ الكاهن بيصلي <b>صلاة الصلح</b>: بيطلب من ربنا يملّا قلوبنا <b>سلام ومحبة</b>. ربنا صالحنا معاه، فإحنا كمان نتصالح مع بعض.'},
+  deacon:{n:'الشماس 📢',c:'talk',t:'📢 الشماس بينادي: <b>«قبّلوا بعضكم بعضًا»</b>. يعني كل واحد يسلّم على اللي جنبه بمحبة.'},
+  people:{n:'الشعب 🤝',c:'greet',t:'🤝 الناس <b>بتسلّم على بعض</b>. مانقدرش نقف قدام ربنا وإحنا <b>زعلانين من حد</b>.'}
+};
+const found=new Set();
+const chips=$('#chips');
+chips.innerHTML=KEYS.map(k=>`<button class="chip" data-c="${k}">؟</button>`).join('');
+function reveal(k){
+  found.add(k);
+  ex.setAttribute('class','scene live '+[...found].map(x=>'found-'+x+' '+INFO[x].c).join(' ')+' cur-'+k);
+  $$('.chip').forEach(c=>{const f=found.has(c.dataset.c);c.className='chip'+(f?' found':'')+(c.dataset.c===k?' cur':'');c.textContent=f?INFO[c.dataset.c].n:'؟';});
+  const left=KEYS.length-found.size;
+  $('#say0').innerHTML=`<span class="pop">${INFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+$$('#ex [data-k]').forEach(g=>press(g,()=>reveal(g.dataset.k)));
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.c);});
+
+/* ---------- 1: situations ---------- */
+const SIT=[
+  {e:'📺',q:'أخويا الصغير خد الريموت وأنا بتفرّج على الكارتون.',c:[
+    ['أزعق وأشدّ الريموت منه بالعافية.','الزعيق والشدّ بيكبّروا الخناقة 😕'],
+    ['أقوله: تعالى نتفرّج سوا، وبعدين تختار إنت.',''],
+    ['أقعد زعلان منه طول اليوم ومكلّموش.','الزعل الطويل بيبعّدنا عن بعض 😕']]},
+  {e:'✏️',q:'صاحبي خد قلمي من غير ما يستأذن.',c:[
+    ['آخد كراسته أنا كمان علشان يحسّ.','كده بقينا اتنين زعلانين 😕'],
+    ['مكلّموش تاني خالص.','كده بنخسر صاحبنا 😕'],
+    ['أقوله بهدوء: لما تحتاج حاجة قولّي، وخلاص مش زعلان.','']]},
+  {e:'⛪',q:'اتخانقت مع أختي، وإحنا رايحين القداس.',c:[
+    ['أصالحها قبل ما ندخل، وأقولها: حقك عليّا.',''],
+    ['أدخل الكنيسة وأنا لسه زعلان منها.','مانقدرش نقف قدام ربنا وإحنا زعلانين 😕'],
+    ['أستنى هي اللي تيجي تصالحني الأول.','مين يبدأ؟ الشاطر هو اللي يبدأ بالصلح 🙂']]},
+  {e:'📚',q:'زعّقت لماما علشان مش عايز أذاكر.',c:[
+    ['أعمل نفسي ماحصلش حاجة.','ماما زعلت… لازم أصالحها 😕'],
+    ['أروح أقولها: آسف يا ماما، وأحضنها.',''],
+    ['أقفل على نفسي باب الأوضة.','كده بنبعد أكتر 😕']]},
+  {e:'😢',q:'واحد في الفصل ضحك عليّ قدام الكل.',c:[
+    ['أضحك عليه أنا كمان قدام الكل.','كده بنردّ الإساءة بإساءة 😕'],
+    ['أقول للفصل كله يقاطعوه.','كده بنكبّر المشكلة 😕'],
+    ['أسامحه، وأصلّي له، وأكلّمه عادي.','']]}
+];
+const br=$('#bridge');
+br.innerHTML=`<rect x="10" y="150" width="500" height="10" rx="5" fill="#e3cf9f"/>
+  <g class="kidA">${person(70,72,{robe:'#3d8a8f',edge:'#2a6266',hair:'#2c1a0b',s:.72,face:true})}</g>
+  <g class="kidB">${person(450,74,{robe:'#c46a3a',edge:'#8a4420',hair:'#5a3a1a',girl:true,s:.7,face:true})}</g>
+   <g class="link"><text x="260" y="40" text-anchor="middle" font-size="40" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">❤️</text></g>`;
+let si=0;
+$('#sprog').innerHTML='<i></i>'.repeat(SIT.length);
+function bridgeDraw(){
+  const d=si*(150/SIT.length)*1.0;
+  br.querySelector('.kidA').setAttribute('transform',`translate(${d} 0)`);
+  br.querySelector('.kidB').setAttribute('transform',`translate(${-d} 0)`);
+  br.setAttribute('class','bridge'+(si>=SIT.length?' happy allhappy':''));
+  [...$('#sprog').children].forEach((x,n)=>x.className=n<si?'on':'');
+}
+function sitShow(){
+  bridgeDraw();
+  if(si>=SIT.length){
+    $('#sit').innerHTML=`<div class="verse pop">«اذهب أولًا اصطلح مع أخيك، وحينئذٍ تعال وقدّم قربانك»<span>متى 5: 24</span></div><div class="row" style="margin-top:12px"><button class="big" id="sAgain">العب تاني</button></div>`;
+    $('#say1').innerHTML='<span class="pop">برافو! 🎉 إنت <b>صانع سلام</b>. الصلح مش ضعف، الصلح شطارة وقوة.</span>';
+    $('#sAgain').onclick=()=>{si=0;sitShow();};finish(1);return;}
+  const s=SIT[si];
+  $('#sit').innerHTML=`<div class="sit pop"><div class="q"><i>${s.e}</i> ${s.q}</div><div class="chs">${s.c.map((c,i)=>`<button class="ch" data-i="${i}">${c[0]}</button>`).join('')}</div></div>`;
+  $('#say1').innerHTML=`موقف ${si+1} من ${SIT.length}: أعمل إيه؟`;
+  $$('#sit .ch').forEach(b=>b.onclick=()=>{
+    const c=s.c[+b.dataset.i];
+    if(!c[1]){b.classList.add('right');$$('#sit .ch').forEach(x=>x.disabled=true);
+      $('#say1').innerHTML='<span class="pop">صح! ده تصرّف بيصالح 💚</span>';si++;setTimeout(sitShow,1300);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);$('#say1').innerHTML='<span>'+c[1]+' <span class="hint">جرّب تاني</span></span>';}
+  });
+}
+sitShow();
+
+/* ---------- 2: kiss of peace ---------- */
+const pew=$('#pew');
+const PP=[
+  {robe:'#3d8a8f',edge:'#2a6266',hair:'#2c1a0b'},
+  {robe:'#c46a3a',edge:'#8a4420',hair:'#5a3a1a',girl:true},
+  {robe:'#6b5aa8',edge:'#4a3d7a',hair:'#2c1a0b'},
+  {robe:'#d9a84e',edge:'#a87a2a',hair:'#3a2414',girl:true},
+  {robe:'#4f8a3c',edge:'#356127',hair:'#5a3a1a'}
+];
+const PX=[80,200,320,440,560];
+pew.innerHTML=`<rect width="640" height="270" fill="#f3e6c8"/><rect y="226" width="640" height="44" fill="#c89150"/><rect y="218" width="640" height="12" rx="4" fill="#a8723a"/>
+  ${PP.map((p,i)=>`<g data-p="${i}" role="button" tabindex="0" aria-label="شخص ${i+1}"><rect x="${PX[i]-55}" y="20" width="110" height="200" fill="transparent"/>
+    ${person(PX[i],100,Object.assign({s:.95,face:true},p))}
+    <text class="heart" x="${PX[i]}" y="40" text-anchor="middle" font-size="30" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">❤️</text></g>`).join('')}`;
+const happy=new Set();
+const PSAY=['«سلام!» 🤝','«حقك عليّا» 💚','«ربنا معاك» 🙂','«أنا مش زعلان منك» 💛','«بحبك في المسيح» ❤️'];
+$$('#pew [data-p]').forEach(g=>press(g,()=>{
+  const i=+g.dataset.p; if(happy.has(i))return;
+  happy.add(i); g.classList.add('happy');
+  const left=PP.length-happy.size;
+  if(left){$('#say2').innerHTML=`<span class="pop">${PSAY[i]} <span class="hint">لسه ${left} مكشّرين</span></span>`;}
+  else{pew.classList.add('allhappy');$('#say2').innerHTML='<span class="pop">الكنيسة كلها بقت <b>قلب واحد</b> 🎉 كده نقدر نكمّل القداس ونقف قدام ربنا وإحنا متصالحين.</span>';$('#me').hidden=false;finish(2);}
+}));
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['قبل أهم جزء في القداس، الكاهن بيغسل إيه؟',['رجليه','إيديه','الكاس'],1],
+  ['الكاهن بيصلي صلاة اسمها إيه علشان يملّا قلوبنا سلام؟',['صلاة الصلح','صلاة الشكر','صلاة الغروب'],0],
+  ['الشماس بيقول إيه؟',['«قوموا للصلاة»','«قبّلوا بعضكم بعضًا»','«اسمعوا الإنجيل»'],1],
+  ['لو أنا متخانق مع أخويا قبل القداس، أعمل إيه؟',['أصالحه الأول','أستنى هو يصالحني','أتجاهله'],0],
+  ['يسوع قال: «اذهب أولًا…»',['«العب مع أخيك»','«اصطلح مع أخيك»','«اسكت مع أخيك»'],1]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! يلا نبقى صنّاع سلام في البيت والمدرسة والكنيسة.</p><div class="verse">«اذهب أولًا اصطلح مع أخيك»<span>متى 5: 24</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

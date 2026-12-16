@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>من حبة القمح للقربانة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: a warm wheat-field page holding one "lit room" card that changes per step; big tap targets for small kids. Same system as the Bethlehem lesson. */
+:root{
+  color-scheme:dark;
+  --night:#2a2410; --night-2:#4a3d14; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --wheat:#f2c14e; --crust:#b97a2e; --bread:#e8b765; --ember:#ff7a3d;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.55) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px;direction:rtl}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.tap{cursor:pointer;outline:none}
+.tap:focus-visible{outline:4px solid var(--ember);outline-offset:3px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes flick{50%{transform:scale(1.12,.9)}}
+.shake{animation:shake .4s}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.big.ghost{background:#7a4a22;box-shadow:0 5px 0 #4b2a10}
+.big:focus-visible,.opt:focus-visible,.ing:focus-visible,.tile:focus-visible,nav button:focus-visible,.dots button:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+
+/* step 0: seed */
+#seedScene .seed{transform-box:fill-box;transform-origin:center;transition:transform 1.2s cubic-bezier(.5,0,.4,1)}
+#seedScene.s1 .seed,#seedScene.s2 .seed,#seedScene.s3 .seed{transform:translateY(132px)}
+#seedScene .sprout{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.2s ease-out}
+#seedScene.s2 .sprout{transform:scaleY(1)}
+#seedScene.s3 .sprout{transform:scaleY(0)}
+#seedScene .plant{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.6s cubic-bezier(.3,1.3,.5,1)}
+#seedScene.s3 .plant{transform:scaleY(1)}
+#seedScene .plant:nth-of-type(2){transition-delay:.25s}
+#seedScene .plant:nth-of-type(3){transition-delay:.5s}
+#seedScene .sun{transition:opacity 1s;opacity:.25}
+#seedScene.s2 .sun,#seedScene.s3 .sun{opacity:1}
+#seedScene .rain{opacity:0}
+#seedScene.s2 .rain line{animation:rain .8s linear 3}
+@keyframes rain{0%{opacity:0;transform:translateY(-10px)}30%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
+.steps3{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.steps3 i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crust)}
+.steps3 i.on{background:var(--ok);border-color:var(--ok)}
+
+/* step 1: ingredients */
+.bowlwrap{display:flex;flex-direction:column;align-items:center;margin:6px 0 4px}
+.bowl{width:min(300px,80%);height:120px;border-radius:0 0 150px 150px;background:linear-gradient(#c9903f,#9c6a2a);border-top:10px solid #7a4a22;display:flex;justify-content:center;align-items:flex-start;gap:10px;padding-top:10px;font-family:var(--emoji);font-size:40px;line-height:1}
+.bowl span{animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ing{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(15px,3.8vw,18px);line-height:1.3;padding:8px 4px;cursor:pointer;text-align:center;min-height:96px}
+.ing i{display:block;font-style:normal;font-family:var(--emoji);font-size:clamp(30px,8vw,40px);line-height:1.3}
+.ing.in{opacity:.35;border-style:dashed;cursor:default}
+.ing.bad{background:#fde3df;border-color:var(--no)}
+.yeast{display:none;margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+.yeast.on{display:block;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+
+/* step 2: journey */
+.stagebar{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:4px 0 2px}
+.stagebar i{height:10px;border-radius:5px;background:#e6d2a6}
+.stagebar i.on{background:var(--ember)}
+.stagebar i.done{background:var(--wheat)}
+.stg{display:none}
+.stg.on{display:inline}
+.stitle{display:flex;align-items:center;gap:10px;justify-content:center;font-family:var(--display);font-size:clamp(26px,6.6vw,36px);line-height:1.2;margin-top:4px}
+.stitle .k{background:var(--ember);color:#fff;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:26px;padding-top:4px;flex:none}
+.sway{transform-box:fill-box;transform-origin:50% 100%}
+.stg.on .sway{animation:sway 2.4s ease-in-out infinite}
+.stg.on .sway.b{animation-delay:-.8s}.stg.on .sway.c{animation-delay:-1.6s}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.spark{transform-box:fill-box;transform-origin:center}
+.stg.on .spark{animation:twinkle 1.2s infinite}
+@keyframes twinkle{50%{transform:scale(1.5);opacity:.4}}
+.spin{transform-box:fill-box;transform-origin:center}
+.stg.on .spin{animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fallg{opacity:0}
+.stg.on .fallg{animation:fallg 1.4s infinite}
+.stg.on .fallg:nth-child(2){animation-delay:.45s}.stg.on .fallg:nth-child(3){animation-delay:.9s}
+@keyframes fallg{0%{opacity:0;transform:translateY(-20px)}20%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
+.pile{transform-box:fill-box;transform-origin:50% 100%}
+.stg.on .pile{animation:grow 3s ease-out forwards}
+@keyframes grow{from{transform:scale(.3,.3)}}
+.sift{transform-box:fill-box;transform-origin:center}
+.stg.on .sift{animation:sift 1.2s infinite}
+@keyframes sift{0%,100%{transform:translateX(0)}25%{transform:translateX(14px) rotate(4deg)}75%{transform:translateX(-14px) rotate(-4deg)}}
+.flour{opacity:0}
+.stg.on .flour{animation:fall .9s infinite}
+.stg.on .flour:nth-child(2n){animation-delay:.3s}.stg.on .flour:nth-child(3n){animation-delay:.6s}
+@keyframes fall{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(70px)}}
+.dgh{transform-box:fill-box;transform-origin:50% 100%}
+.stg.on .dgh{animation:knead 1.6s infinite}
+@keyframes knead{0%,100%{transform:scale(1)}25%{transform:scale(1.18,.72)}60%{transform:scale(.86,1.22)}}
+.note{opacity:0;font-size:34px;fill:var(--ember);font-family:var(--body)}
+.stg.on .note{animation:noteup 2.4s infinite}
+.stg.on .note.b{animation-delay:.8s}.stg.on .note.c{animation-delay:1.6s}
+@keyframes noteup{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-80px)}}
+.shape{transform-box:fill-box;transform-origin:center}
+.stg.on .shape{animation:shape 2.4s cubic-bezier(.4,1.4,.5,1) forwards}
+@keyframes shape{0%{transform:scale(.55,1.5) rotate(20deg);border-radius:0}50%{transform:scale(1.15,.85)}100%{transform:scale(1)}}
+.ringd{opacity:0}
+.stg.on .ringd{animation:fadein .6s 2.2s forwards}
+@keyframes fadein{to{opacity:1}}
+.stampg{transform-box:fill-box}
+.stg.on .stampg{animation:stamphit 1.6s .3s both}
+@keyframes stamphit{0%{transform:translateY(-90px);opacity:0}30%{opacity:1}45%,65%{transform:translateY(0);opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.mk{opacity:0}
+.stg.on .mk{animation:fadein .2s 1s forwards}
+.hole{opacity:0;transform-box:fill-box;transform-origin:center}
+.stg.on .hole{animation:holein .4s cubic-bezier(.3,1.8,.5,1) forwards}
+.stg.on .hole:nth-of-type(1){animation-delay:.4s}.stg.on .hole:nth-of-type(2){animation-delay:.9s}.stg.on .hole:nth-of-type(3){animation-delay:1.4s}.stg.on .hole:nth-of-type(4){animation-delay:1.9s}.stg.on .hole:nth-of-type(5){animation-delay:2.4s}
+@keyframes holein{from{opacity:0;transform:scale(3)}to{opacity:1;transform:scale(1)}}
+.pin{transform-box:fill-box}
+.stg.on .pin{animation:pin 2.5s .2s both}
+@keyframes pin{0%{transform:translate(0,0)}100%{transform:translate(0,0)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s infinite}
+.inov{transform-box:fill-box}
+.stg.on .inov{animation:inov 4s ease-in-out forwards}
+@keyframes inov{0%{transform:translate(0,0)}30%,60%{transform:translate(250px,0) scale(.6)}100%{transform:translate(0,0)}}
+.bake{fill:#f6ead0}
+.stg.on .bake{animation:bake 4s forwards}
+@keyframes bake{0%,40%{fill:#f6ead0}60%,100%{fill:#e8b765}}
+.hop{transform-box:fill-box}
+.stg.on .hop{animation:hop .9s infinite}
+.stg.on .hop.b{animation-delay:.3s}.stg.on .hop.c{animation-delay:.6s}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.mean{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:84px;text-align:center;margin-top:6px}
+.mean small{display:block;color:var(--ink-soft);font-size:16px;font-weight:700}
+
+/* step 3: order */
+.slots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:8px 0}
+.slots i{aspect-ratio:1;border-radius:10px;border:2px dashed var(--crust);display:grid;place-items:center;font-style:normal;font-family:var(--emoji);font-size:clamp(14px,4vw,26px);background:#fff}
+.slots i.on{border-style:solid;background:var(--wheat)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.tile{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(15px,4vw,19px);line-height:1.3;padding:8px 4px;cursor:pointer;text-align:center;min-height:90px}
+.tile i{display:block;font-style:normal;font-family:var(--emoji);font-size:clamp(28px,7vw,36px);line-height:1.3}
+.tile.ok{background:#dff5e8;border-color:var(--ok);opacity:.45;cursor:default}
+.tile.bad{background:#fde3df;border-color:var(--no)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.ings{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hole,.mk,.ringd{opacity:1!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">من حبة القمح للقربانة<small>الدرس 2 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: seed -->
+    <section data-step>
+      <h2>حبة صغيرة… وسر كبير</h2>
+      <p class="lead">دي حبة قمح. تفتكروا لو فضلت في إيدي هيحصل إيه؟ <span class="hint">اضغط على الصورة 3 مرات.</span></p>
+      <svg class="scene tap" id="seedScene" viewBox="0 0 600 320" role="button" tabindex="0" aria-label="ازرع حبة القمح">
+        <rect width="600" height="320" fill="#bfe3f2"/>
+        <circle class="sun" cx="520" cy="60" r="38" fill="#ffd84d"/>
+        <g class="rain" stroke="#4a90c2" stroke-width="4" stroke-linecap="round">
+          <line x1="120" y1="40" x2="114" y2="62"/><line x1="170" y1="70" x2="164" y2="92"/><line x1="230" y1="35" x2="224" y2="57"/><line x1="380" y1="60" x2="374" y2="82"/><line x1="430" y1="30" x2="424" y2="52"/>
+        </g>
+        <rect y="220" width="600" height="100" fill="#7a4a22"/>
+        <path d="M0 220 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0" fill="#7a4a22"/>
+        <g fill="#5e3616"><circle cx="60" cy="260" r="5"/><circle cx="150" cy="290" r="4"/><circle cx="470" cy="270" r="5"/><circle cx="540" cy="300" r="4"/><circle cx="380" cy="300" r="3"/></g>
+        <g class="plant" id="plants"></g>
+        <path class="sprout" d="M300 254 C300 230 300 214 300 200 M300 222 C286 212 276 212 270 214 M300 214 C314 204 324 204 332 206" stroke="#3f8f3a" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g class="seed"><ellipse cx="300" cy="122" rx="15" ry="22" fill="#d9a23d" stroke="#8a5a1c" stroke-width="3"/><path d="M300 104 V140" stroke="#8a5a1c" stroke-width="2"/></g>
+      </svg>
+      <div class="say" id="say0">حبة واحدة… لوحدها.</div>
+      <div class="steps3" id="steps3"><i></i><i></i><i></i></div>
+      <div class="verse" id="v0" hidden>«إن لم تقع حبة الحنطة في الأرض وتمت فهي تبقى وحدها. ولكن إن ماتت تأتي بثمر كثير»<span>يوحنا 12: 24 · يسوع اتدفن وقام، وبقى خبز الحياة لينا كلنا</span></div>
+    </section>
+
+    <!-- 1: ingredients -->
+    <section data-step hidden>
+      <h2>القربانة معمولة من إيه؟</h2>
+      <p class="lead">اختار الحاجات اللي بتدخل في القربانة <b>بس</b>. <span class="hint">في 3 حاجات صح.</span></p>
+      <div class="bowlwrap"><div class="bowl" id="bowl" aria-label="الطبق"></div></div>
+      <div class="ings" id="ings">
+        <button class="ing" data-ok="1" data-t="<b>دقيق قمح نقي</b>، أحسن قمح."><i>🌾</i>دقيق قمح</button>
+        <button class="ing" data-t="سكر"><i>🍬</i>سكر</button>
+        <button class="ing" data-ok="1" data-t="<b>مية</b> نضيفة."><i>💧</i>مية</button>
+        <button class="ing" data-t="لبن"><i>🥛</i>لبن</button>
+        <button class="ing" data-t="بيض"><i>🥚</i>بيض</button>
+        <button class="ing" data-ok="1" data-t="<b>خميرة</b> علشان العجينة تخمّر."><i>🫧</i>خميرة</button>
+        <button class="ing" data-t="شوكولاتة"><i>🍫</i>شوكولاتة</button>
+        <button class="ing" data-t="زيت"><i>🫒</i>زيت</button>
+      </div>
+      <div class="say" id="say1">اختار…</div>
+      <div class="yeast" id="yeast">🔥 <b>سر الخميرة:</b> الخميرة رمز <b>للخطية</b>. المسيح شال خطايانا كلها، وزي ما النار في الفرن بتموّت الخميرة، المسيح غلب الخطية وهو بيموت على الصليب.</div>
+    </section>
+
+    <!-- 2: journey -->
+    <section data-step hidden>
+      <h2>رحلة القربانة</h2>
+      <div class="stagebar" id="stagebar"></div>
+      <div class="stitle"><span class="k" id="sk">1</span><span id="sname"></span></div>
+      <svg class="scene tap" id="journey" viewBox="0 0 600 300" role="button" tabindex="0" aria-label="اضغط وشوف تاني"></svg>
+      <div class="mean" id="smean"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="big ghost" id="sPrev">→ رجوع</button>
+        <button class="big" id="sNext">الخطوة الجاية ←</button>
+      </div>
+    </section>
+
+    <!-- 3: order -->
+    <section data-step hidden>
+      <h2>رتّب الرحلة</h2>
+      <p class="lead">اضغط على المراحل بالترتيب، من الأول للآخر.</p>
+      <div class="slots" id="slots"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="say" id="say3">إيه أول حاجة؟</div>
+    </section>
+
+    <!-- 4: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- drawing helpers ---------- */
+function marks(r){
+  let d=`M0 ${-r*.22} V${r*.22} M${-r*.22} 0 H${r*.22}`;
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.cos(a)*r*.58,y=Math.sin(a)*r*.58,s=r*.08;
+    d+=` M${(x-s).toFixed(1)} ${y.toFixed(1)} H${(x+s).toFixed(1)} M${x.toFixed(1)} ${(y-s).toFixed(1)} V${(y+s).toFixed(1)}`;}
+  return `<circle r="${r*.8}" fill="none" stroke="#b97a2e" stroke-width="${r*.05}"/><rect x="${-r*.3}" y="${-r*.3}" width="${r*.6}" height="${r*.6}" fill="none" stroke="#b97a2e" stroke-width="${r*.05}"/><path d="${d}" stroke="#8a5320" stroke-width="${r*.07}" stroke-linecap="round" fill="none"/>`;
+}
+const disc=(r,fill='#e8b765',cls='')=>`<circle class="${cls}" r="${r}" fill="${fill}" stroke="#b97a2e" stroke-width="${r*.09}"/>`;
+const qb=r=>disc(r)+marks(r);
+function spike(x,base,h,col,cls=''){
+  let g=`<g class="sway ${cls}"><path d="M${x} ${base} V${base-h}" stroke="#a88a2e" stroke-width="5" stroke-linecap="round"/><path d="M${x} ${base-h*.45} q-26 -8 -34 -30 M${x} ${base-h*.3} q24 -6 32 -26" stroke="#8aa83a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  for(let i=0;i<6;i++){const y=base-h-6-i*13;g+=`<ellipse cx="${x-9}" cy="${y}" rx="8" ry="12" fill="${col}" transform="rotate(-25 ${x-9} ${y})"/><ellipse cx="${x+9}" cy="${y}" rx="8" ry="12" fill="${col}" transform="rotate(25 ${x+9} ${y})"/>`;}
+  g+=`<ellipse cx="${x}" cy="${base-h-86}" rx="7" ry="12" fill="${col}"/></g>`;
+  return g;
+}
+const ROOM='<rect width="600" height="300" fill="#f0d9a8"/><rect y="240" width="600" height="60" fill="#b98a55"/>';
+const OVEN=(x,y)=>`<rect x="${x}" y="${y}" width="170" height="176" rx="16" fill="#a8552e"/><path d="M${x} ${y+50} h170 M${x} ${y+100} h170 M${x+60} ${y} v50 M${x+120} ${y+50} v50" stroke="#8a4020" stroke-width="3"/><path d="M${x+25} ${y+176} V${y+95} a60 60 0 0 1 120 0 V${y+176} Z" fill="#2a1208"/><path class="flame" d="M${x+85} ${y+172} c-34 -8 -30 -40 -12 -58 c2 16 12 16 12 -6 c26 20 34 56 0 64z" fill="#ff7a3d"/>`;
+
+/* seed-scene plants */
+$('#plants').outerHTML=['','b','c'].map((c,i)=>`<g class="plant">${spike(240+i*60,222,110+(i===1?20:0),'#e3b23c',c)}</g>`).join('');
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  if(cur===2) showStage(si);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+
+/* ---------- 0: seed ---------- */
+const SEED=[
+  'الحبة <b>وقعت في الأرض واتدفنت</b>… كأنها ماتت.',
+  'بعد أيام… طلعت <b>نبتة صغيرة خضرا</b>!',
+  'بقت <b>سنابل كتير</b> مليانة قمح! حبة واحدة جابت حبوب كتير.'
+];
+let ss=0;
+press($('#seedScene'),()=>{
+  if(ss>=3){ss=0;$('#seedScene').className.baseVal='scene tap';$('#say0').innerHTML='حبة واحدة… لوحدها.';$$('#steps3 i').forEach(i=>i.classList.remove('on'));return;}
+  ss++;$('#seedScene').className.baseVal='scene tap s'+ss;
+  $('#say0').innerHTML=SEED[ss-1];$$('#steps3 i')[ss-1].classList.add('on');
+  if(ss===3){$('#v0').hidden=false;finish(0);}
+});
+
+/* ---------- 1: ingredients ---------- */
+let good=0;
+$$('#ings .ing').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('in'))return;
+  if(b.dataset.ok){
+    b.classList.add('in');good++;
+    const s=document.createElement('span');s.textContent=b.querySelector('i').textContent;$('#bowl').appendChild(s);
+    $('#say1').innerHTML='صح! '+b.dataset.t+(good<3?` (${good} من 3)`:'');
+    if(good===3){$('#say1').innerHTML='برافو! القربانة <b>دقيق + مية + خميرة</b> بس. بسيطة ونقية.';$('#yeast').classList.add('on');finish(1);}
+  }else{
+    b.classList.remove('shake');void b.offsetWidth;b.classList.add('bad','shake');
+    setTimeout(()=>b.classList.remove('bad','shake'),700);
+    $('#say1').innerHTML=`لأ! مافيش <b>${b.dataset.t}</b> في القربانة.`;
+  }
+});
+
+/* ---------- 2: journey ---------- */
+const HOLES=[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*2*Math.PI/5;return [Math.cos(a)*40,Math.sin(a)*40];});
+const ST=[
+  {n:'اختيار القمح',i:'🌾',m:'بنختار <b>أحسن قمح</b>، نضيف ومن غير سوس.',s:'لربنا بنقدّم أحسن حاجة عندنا',
+   d:`<rect width="600" height="300" fill="#bfe3f2"/><rect y="230" width="600" height="70" fill="#c9a24a"/>`+spike(170,240,90,'#c9a94e','b')+spike(300,240,120,'#f2c14e')+spike(430,240,90,'#c9a94e','c')+
+     `<g fill="#fff6c2"><path class="spark" d="M340 40 l5 12 12 5 -12 5 -5 12 -5 -12 -12 -5 12 -5z"/><path class="spark" d="M255 70 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4z" style="animation-delay:.6s"/></g>`},
+  {n:'الطحن',i:'⚙️',m:'الحبة <b>بتتطحن</b> وتبقى دقيق.',s:'زي ما المسيح اتألم علشاننا',
+   d:ROOM+`<rect x="200" y="150" width="200" height="40" rx="10" fill="#8d8d8d"/><g class="spin"><circle cx="300" cy="110" r="80" fill="#a9a9a9" stroke="#6f6f6f" stroke-width="6"/><path d="M300 30 V190 M220 110 H380 M243 53 L357 167 M357 53 L243 167" stroke="#8a8a8a" stroke-width="3"/><circle cx="300" cy="110" r="16" fill="#555"/><rect x="290" y="34" width="20" height="26" rx="6" fill="#7a4a22"/></g>
+     <g fill="#d9a23d"><ellipse class="fallg" cx="290" cy="20" rx="5" ry="8"/><ellipse class="fallg" cx="305" cy="14" rx="5" ry="8"/><ellipse class="fallg" cx="298" cy="26" rx="5" ry="8"/></g>
+     <path class="pile" d="M190 246 Q300 150 410 246 Z" fill="#fffaf0" stroke="#e2d3b0" stroke-width="3"/>`},
+  {n:'النخل',i:'🥣',m:'المنخل <b>بيشيل أي حاجة وحشة</b>، والدقيق ينزل نضيف.',s:'رمز للنقاوة',
+   d:ROOM+`<g fill="#fffaf0" stroke="#e2d3b0"><circle class="flour" cx="270" cy="150" r="5"/><circle class="flour" cx="290" cy="156" r="4"/><circle class="flour" cx="310" cy="150" r="5"/><circle class="flour" cx="330" cy="158" r="4"/><circle class="flour" cx="280" cy="162" r="4"/><circle class="flour" cx="320" cy="166" r="4"/></g>
+     <g class="sift"><circle cx="300" cy="100" r="78" fill="#e9d3a0" stroke="#7a4a22" stroke-width="12"/><path d="M240 70 h120 M228 100 h144 M240 130 h120 M270 34 v132 M300 26 v148 M330 34 v132" stroke="#b79a62" stroke-width="2"/>
+     <g fill="#5e3616"><circle cx="276" cy="88" r="4"/><circle cx="318" cy="114" r="4"/><path d="M296 80 l8 -3 2 6 -8 3z"/></g></g>
+     <path d="M210 242 h180 l-20 -50 h-140 z" fill="#c9903f" stroke="#7a4a22" stroke-width="4"/>`},
+  {n:'العجن',i:'🙌',m:'بنعجن الدقيق مع المية والخميرة، <b>وإحنا بنصلّي المزامير</b>.',s:'الشغل كله صلاة',
+   d:ROOM+`<rect x="150" y="200" width="300" height="16" rx="4" fill="#7a4a22"/><rect x="166" y="216" width="14" height="40" fill="#5e3616"/><rect x="420" y="216" width="14" height="40" fill="#5e3616"/>
+     <ellipse class="dgh" cx="300" cy="170" rx="80" ry="30" fill="#f6ead0" stroke="#d9c08f" stroke-width="3"/>
+     <text class="note" x="180" y="120">♪</text><text class="note b" x="400" y="110">♫</text><text class="note c" x="300" y="90">♪</text>`},
+  {n:'التشكيل',i:'⚪',m:'بنعمل العجينة <b>مدوّرة</b>.',s:'زي ربنا: ملوش بداية ولا نهاية',
+   d:ROOM+`<g transform="translate(300,140)"><g class="shape">${disc(80,'#f6ead0')}</g><circle class="ringd" r="100" fill="none" stroke="#ff7a3d" stroke-width="5" stroke-dasharray="10 10"/></g>`},
+  {n:'الختم',i:'✝️',m:'بنختمها <b>بالختم</b>، فتتطبع عليها الصلبان.',s:'علشان نعرف إنها بتاعة ربنا',
+   d:ROOM+`<g transform="translate(300,160)">${disc(80,'#f6ead0')}<g class="mk">${marks(80)}</g><g class="stampg"><rect x="-12" y="-150" width="24" height="90" rx="6" fill="#6b3f1d"/><ellipse cx="0" cy="-40" rx="78" ry="26" fill="#a36a30" stroke="#6b3f1d" stroke-width="4"/></g></g>`},
+  {n:'التثقيب',i:'📍',m:'بنعمل فيها <b>5 ثقوب</b>.',s:'جراحات المسيح: إيديه الاتنين ورجليه الاتنين وجنبه',
+   d:ROOM+`<g transform="translate(300,150)">${disc(90,'#f6ead0')}${marks(90)}${HOLES.map(h=>`<circle class="hole" cx="${h[0].toFixed(1)}" cy="${h[1].toFixed(1)}" r="8" fill="#5e3616" stroke="#fff4d9" stroke-width="3"/>`).join('')}</g>`},
+  {n:'الفرن',i:'🔥',m:'بتستوي في الفرن <b>في نفس يوم القداس</b>، والنار بتموّت الخميرة.',s:'القربانة بتبقى طازة وجديدة',
+   d:ROOM+OVEN(400,64)+`<rect x="40" y="200" width="260" height="16" rx="4" fill="#7a4a22"/><g class="inov"><g transform="translate(170,170)"><circle class="bake" r="50" stroke="#b97a2e" stroke-width="4"/>${marks(50)}</g></g>`},
+  {n:'السَبَت',i:'🧺',m:'بنحط القربان في <b>السَبَت</b>، ويروح <b>للمذبح</b>.',s:'وأبونا يختار منه «الحمل»',
+   d:ROOM+`<path d="M470 40 v50 M450 60 h40" stroke="#a8552e" stroke-width="8" stroke-linecap="round"/>
+     <g class="hop"><g transform="translate(250,180)">${qb(32)}</g></g><g class="hop b"><g transform="translate(305,172)">${qb(32)}</g></g><g class="hop c"><g transform="translate(360,180)">${qb(32)}</g></g>
+     <path d="M190 196 h220 l-22 80 h-176 z" fill="#c9903f" stroke="#7a4a22" stroke-width="5"/><path d="M198 222 h204 M204 250 h192 M240 196 l8 80 M300 196 v80 M360 196 l-8 80" stroke="#7a4a22" stroke-width="3"/>`}
+];
+let si=0, seen=new Set();
+$('#stagebar').innerHTML=ST.map(()=>'<i></i>').join('');
+$('#journey').innerHTML=ST.map((s,i)=>`<g class="stg" data-s="${i}">${s.d}</g>`).join('');
+function showStage(n){
+  si=n;seen.add(n);
+  $$('#journey .stg').forEach((g,i)=>g.classList.toggle('on',false));
+  void $('#journey').getBoundingClientRect();
+  $$('#journey .stg')[n].classList.add('on');
+  $$('#stagebar i').forEach((b,i)=>b.className=i===n?'on':(seen.has(i)?'done':''));
+  $('#sk').textContent=n+1;$('#sname').textContent=ST[n].n+' '+ST[n].i;
+  $('#smean').innerHTML=ST[n].m+`<small>${ST[n].s}</small>`;
+  $('#sPrev').disabled=n===0;
+  $('#sNext').textContent=n===ST.length-1?'من الأول ↺':'الخطوة الجاية ←';
+  if(seen.size===ST.length)finish(2);
+}
+$('#sNext').onclick=()=>showStage(si===ST.length-1?0:si+1);
+$('#sPrev').onclick=()=>showStage(Math.max(0,si-1));
+press($('#journey'),()=>showStage(si));
+
+/* ---------- 3: order ---------- */
+let oi=0;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function orderReset(){
+  oi=0;$('#slots').innerHTML=ST.map((_,i)=>`<i>${i+1}</i>`).join('');
+  $('#tiles').innerHTML=shuffle(ST.map((_,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><i>${ST[i].i}</i>${ST[i].n}</button>`).join('');
+  $('#say3').innerHTML='إيه أول حاجة؟';
+  $$('#tiles .tile').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('ok'))return;
+    const i=+b.dataset.i;
+    if(i===oi){b.classList.add('ok');const s=$$('#slots i')[oi];s.textContent=ST[i].i;s.classList.add('on','pop');oi++;
+      if(oi===ST.length){$('#say3').innerHTML='برافو! رتّبت الرحلة كلها 🎉 <button class="big ghost" id="oAgain" style="font-size:20px;padding:6px 16px 2px">العب تاني</button>';$('#oAgain').onclick=orderReset;finish(3);}
+      else $('#say3').innerHTML=`صح! <b>${ST[i].n}</b>. وبعدين؟`;}
+    else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('bad','shake');setTimeout(()=>b.classList.remove('bad','shake'),600);$('#say3').textContent='لسه بدري عليها… فكّر تاني.';}
+  });
+}
+orderReset();
+
+/* ---------- 4: quiz ---------- */
+const QZ=[
+  ['حبة القمح لازم يحصلها إيه علشان تجيب سنابل كتير؟',['تتدفن في الأرض','تفضل في الشنطة','تتغسل بالمية'],0],
+  ['القربانة معمولة من إيه؟',['دقيق وسكر ولبن','دقيق ومية وخميرة','دقيق وزيت وبيض'],1],
+  ['الخميرة رمز لإيه؟',['للفرح','للخطية','للنور'],1],
+  ['القربانة مدوّرة ليه؟',['علشان ربنا ملوش بداية ولا نهاية','علشان تتلف بسهولة','علشان شكلها حلو بس'],0],
+  ['الـ 5 ثقوب رمز لإيه؟',['5 أرغفة','الـ 5 حواس','جراحات المسيح'],2]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! جاوبت على كل الأسئلة.</p><div class="verse">«إن ماتت تأتي بثمر كثير»<span>يوحنا 12: 24</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(4);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

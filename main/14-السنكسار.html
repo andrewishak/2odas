@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>السنكسار</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the sanctuary-purple ground of «قداس الكلمة»; the synaxarium corner, a tear-off Coptic calendar of saints, the lectionary page, then a review of all four closings. */
+:root{
+  color-scheme:dark;
+  --night:#1f1630; --night-2:#3b2556; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e; --wine:#a3202f;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;overflow-x:hidden;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes breathe{from{opacity:.15}to{opacity:.6}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.tile:focus-visible,.chip:focus-visible,.mbtn:focus-visible,nav button:focus-visible,.dots button:focus-visible,.hot:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+
+/* explore hotspots */
+.hot{cursor:pointer;outline:none}
+.hot .ring{fill:rgba(255,255,255,.01);stroke:#ff7a3d;stroke-width:5;stroke-dasharray:12 9;stroke-linecap:round;opacity:0;transition:opacity .3s}
+.hot:not(.found) .ring{animation:breathe 1.4s infinite alternate}
+.hot.cur .ring{opacity:1;animation:none;stroke-dasharray:none}
+.hot .badge{opacity:0;transition:opacity .3s}
+.hot.found .badge{opacity:1}
+.chips{display:grid;gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.6vw,17px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.tile{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(16px,4vw,19px);line-height:1.3;padding:8px 6px;cursor:pointer;text-align:center;min-height:56px;touch-action:manipulation}
+.tile i{display:block;font-style:normal;font-family:var(--emoji);font-size:28px;line-height:1.3}
+.tile.bad{background:#fde3df;border-color:var(--no)}
+.tile.used{opacity:.35;border-color:var(--ok);background:#dff5e8;cursor:default}
+
+/* the lectionary book */
+.lect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#7a1f2b;border-radius:16px;padding:10px 8px 14px;margin:8px 0 12px;box-shadow:0 6px 0 #4f121b,inset 0 0 0 3px var(--gold)}
+.pg{background:#fffaf0;padding:12px 14px 14px;min-width:0;min-height:190px;font-weight:800;font-size:clamp(18px,4.4vw,21px);line-height:2}
+.pg:first-child{border-radius:6px 14px 14px 6px;background:linear-gradient(to right,rgba(90,40,10,.18),transparent 26px),#fffaf0}
+.pg:last-child{border-radius:14px 6px 6px 14px;background:linear-gradient(to left,rgba(90,40,10,.18),transparent 26px),#fffaf0}
+.pg h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:25px;line-height:1.3;color:var(--wine);text-align:center}
+.pg h4::before,.pg h4::after{content:' ✠ ';color:var(--gold)}
+.pg .txt{margin:0}
+.pg .note{display:block;margin-top:8px;font-size:15px;font-weight:700;color:var(--ink-soft);line-height:1.5}
+.slot{display:inline-block;min-width:2.6em;padding:0 6px;margin:0 1px;border-bottom:3px dashed var(--crust);border-radius:8px 8px 0 0;color:var(--ink-soft);text-align:center;line-height:1.6}
+.slot.next{background:#fff1e6;border-bottom-color:var(--ember);animation:pulse 1s infinite}
+.slot.on{border-bottom:3px solid var(--ok);background:#dff5e8;color:var(--ink)}
+.rub{color:var(--wine)}
+
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:560px){
+  .lect{grid-template-columns:1fr;padding:8px 8px 12px}
+  .pg{min-height:0}
+  .pg:first-child{border-radius:14px 14px 6px 6px;background:linear-gradient(to top,rgba(90,40,10,.16),transparent 20px),#fffaf0}
+  .pg:last-child{border-radius:6px 6px 14px 14px;background:linear-gradient(to bottom,rgba(90,40,10,.16),transparent 20px),#fffaf0}
+}
+@media (max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* calendar pad */
+.pad{position:relative;background:#fff;border-radius:16px;box-shadow:0 6px 0 #d9c08a,0 0 0 3px #c9a46a;margin:18px 0 12px}
+.pad::before{content:'';position:absolute;top:-12px;left:18%;right:18%;height:22px;background:radial-gradient(circle,#6d4c2a 0 6px,transparent 7px) 0 0/40px 22px repeat-x}
+.padtop{background:var(--wine);color:#fff;border-radius:16px 16px 0 0;padding:10px 16px 6px;font-family:var(--display);font-size:clamp(22px,5.4vw,28px);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.padtop small{font-family:var(--body);font-size:15px;font-weight:700;opacity:.9}
+.sheet{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:14px 16px 16px;align-items:start;transform-origin:50% 0}
+.sheet.flip{animation:flip .55s ease-in}
+@keyframes flip{0%{transform:none}60%{transform:perspective(600px) rotateX(-80deg);opacity:.2}61%{transform:perspective(600px) rotateX(10deg);opacity:.2}100%{transform:none;opacity:1}}
+.sheet svg{width:130px;height:auto;display:block}
+.who{font-weight:800;font-size:clamp(18px,4.6vw,22px);margin:0 0 4px!important}
+.who b{font-family:var(--display);font-weight:400;font-size:1.25em;color:var(--wine)}
+.story{font-weight:700;font-size:clamp(17px,4.3vw,20px);line-height:1.75;margin:0!important}
+.clue{display:inline-block;font-family:var(--emoji);font-size:26px;vertical-align:middle}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
+/* lectionary */
+.datebox{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:clamp(19px,4.8vw,23px)}
+.datebox .slot{min-width:2.2em}
+.step{width:44px;height:44px;border-radius:50%;border:3px solid var(--crust);background:#fff;font-family:var(--display);font-size:26px;line-height:1;color:var(--ink);cursor:pointer;padding-top:4px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:5px;margin-top:8px}
+.months button{min-height:44px;border:2px solid var(--crust);border-radius:10px;background:#fff;font-family:var(--body);font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;padding:2px}
+.months button.on{background:var(--wine);border-color:var(--wine);color:#fff}
+.ph{color:#c9b48a;transition:color .4s}
+.ph.on{color:var(--ink);background:#dff5e8;border-radius:6px}
+/* match */
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin:8px 0 10px}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.col h3{margin:0;font-size:16px;color:var(--ink-soft);text-align:center}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(15px,3.9vw,19px);line-height:1.35;padding:6px 10px;cursor:pointer;text-align:center}
+.mbtn.rd{font-family:var(--display);font-weight:400;font-size:clamp(20px,5vw,26px)}
+.mbtn.sel{border-color:var(--ember);background:#fff1e6;box-shadow:0 0 0 4px rgba(255,122,61,.3)}
+.mbtn.ok{background:#dff5e8;border-color:var(--ok);cursor:default}
+.mbtn.bad{background:#fde3df;border-color:var(--no)}
+@media (max-width:560px){.sheet{grid-template-columns:1fr;justify-items:center;text-align:center}.sheet svg{width:110px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">السنكسار 📜<small>الدرس 14 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore -->
+    <section data-step>
+      <h2>كتاب حكايات القديسين</h2>
+      <p class="lead">بعد الإبركسيس بنسمع «السنكسار». <span class="hint">اضغط على الصورة، فيه 4 أسرار.</span></p>
+      <svg class="scene" id="syn" viewBox="0 0 600 360" aria-label="كتاب السنكسار على المنجلية وتقويم وأيقونة"></svg>
+      <div class="chips" id="chips0"></div>
+      <div class="say" id="say0">إيه هو «السنكسار»؟ اضغط واكتشف…</div>
+      <div class="verse" id="v0" hidden>«انظروا إلى نهاية سيرتهم فتمثلوا بإيمانهم»<span>عبرانيين 13: 7</span></div>
+    </section>
+
+    <!-- 1: saint of the day -->
+    <section data-step hidden>
+      <h2>اعرف قديس النهارده 📅</h2>
+      <p class="lead">اقرا الحكاية، وخمّن مين القديس! <span class="hint">وبعدين اقلب الورقة.</span></p>
+      <div class="pad">
+        <div class="padtop"><span>التقويم القبطي ✠</span><small id="pgN"></small></div>
+        <div class="sheet" id="sheet"></div>
+      </div>
+      <div class="names" id="names"></div>
+      <div class="say" id="say1">مين صاحب الحكاية دي؟</div>
+      <div class="me" id="me1" hidden>❤️ <b>وأنا؟</b> اختار قديس من الأربعة، واسأل بابا أو ماما يحكولك حكايته كلها. واطلب صلواته، وقلّده في <b>حاجة واحدة</b> الأسبوع ده 🙏.</div>
+    </section>
+
+    <!-- 2: lectionary page -->
+    <section data-step hidden>
+      <h2>صفحة السنكسار 📖</h2>
+      <p class="lead">المقدمة هنا مش كلام ثابت: <span class="hint">هي تاريخ اليوم بالشهر القبطي. جرّب تختار يوم وشهر!</span></p>
+      <div class="lect">
+        <div class="pg"><h4>المقدمة</h4>
+          <p class="txt" style="text-align:center"><span class="rub">تاريخ اليوم بالشهر القبطي</span></p>
+          <div class="datebox"><span class="hint">مثلًا:</span> يوم <button class="step" id="dMinus" aria-label="أقل">−</button><span class="slot on" id="dDay">1</span><button class="step" id="dPlus" aria-label="أكتر">+</button> من شهر <span class="slot on" id="dMon">توت</span></div>
+          <div class="months" id="months"></div>
+        </div>
+        <div class="pg"><h4>الخاتمة</h4><p class="txt" id="tB"></p>
+          <div class="row" style="margin-top:8px"><button class="big" id="sayBtn">🙏 قول معايا</button></div></div>
+      </div>
+      <div class="say" id="say2">اضغط «قول معايا» وقول الخاتمة كلمة كلمة.</div>
+    </section>
+
+    <!-- 3: review -->
+    <section data-step hidden>
+      <h2>كل قراية وخاتمتها 🔗</h2>
+      <p class="lead">خلّصنا قرايات قداس الكلمة! <span class="hint">اضغط على القراية، وبعدين على خاتمتها.</span></p>
+      <div class="match">
+        <div class="col" id="mR"><h3>القراية</h3></div>
+        <div class="col" id="mC"><h3>الخاتمة</h3></div>
+      </div>
+      <div class="say" id="say3">ابدأ بأي قراية…</div>
+    </section>
+
+    <!-- 4: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+function nope(el){el.classList.remove('shake');void el.getBoundingClientRect();el.classList.add('bad','shake');setTimeout(()=>el.classList.remove('bad','shake'),450);}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- explore helpers ---------- */
+function ring(x,y,w,h,r=16,bx=x+w-6,by=y+6){
+  return `<rect class="ring" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/><g class="badge" transform="translate(${bx} ${by})"><circle r="14" fill="#2f9e6a" stroke="#fff" stroke-width="3"/><path d="M-6 0 l4 5 l8 -9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function explore(o){
+  const svg=$(o.svg), ch=$(o.chips), found=new Set();
+  ch.style.gridTemplateColumns=`repeat(${o.keys.length},minmax(0,1fr))`;
+  ch.innerHTML=o.keys.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+  function reveal(k){
+    found.add(k);
+    svg.querySelectorAll('.hot').forEach(g=>{g.classList.toggle('found',found.has(g.dataset.k));g.classList.toggle('cur',g.dataset.k===k);});
+    ch.querySelectorAll('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?o.info[c.dataset.k].n:'؟';});
+    const left=o.keys.length-found.size;
+    $(o.say).innerHTML=`<span class="pop">${o.info[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+    if(!left){$(o.verse).hidden=false;finish(o.step);}
+  }
+  svg.querySelectorAll('.hot').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',o.info[g.dataset.k].n);press(g,()=>reveal(g.dataset.k));});
+  ch.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+}
+
+/* ---------- saint icons ---------- */
+const SKIN='#e0b48a';
+function icon(t,veil){
+  const S={
+    george:{bg:'#2f5fa3',robe:'#b0302a',em:'🐴'},
+    antony:{bg:'#8a5a2c',robe:'#5a3a20',em:'🏜️'},
+    mark:{bg:'#2f7d6d',robe:'#b0302a',em:'🦁'},
+    demiana:{bg:'#7a1f2b',robe:'#2f5fa3',em:'👑'},
+    any:{bg:'#3b2556',robe:'#2f7d6d',em:''}
+  }[t];
+  let s=`<rect x="2" y="2" width="116" height="146" rx="8" fill="#d9a84e"/><rect x="9" y="9" width="102" height="132" rx="4" fill="${S.bg}"/>`;
+  if(veil) return s+`<circle cx="60" cy="58" r="28" fill="#ffe08a" opacity=".35"/><text x="60" y="96" text-anchor="middle" font-size="64" font-weight="800" fill="#ffe08a" font-family="Tahoma,sans-serif">؟</text>`;
+  s+=`<circle cx="60" cy="52" r="30" fill="#ffd966" stroke="#e0a93a" stroke-width="2"/>`;
+  s+=`<path d="M22 141Q24 96 60 90Q96 96 98 141Z" fill="${S.robe}"/>`;
+  if(t==='george') s+=`<path d="M30 108Q60 98 92 112L96 128Q60 116 26 124Z" fill="#9aa3ad"/><path d="M98 30L84 141" stroke="#7a4a22" stroke-width="4"/><path d="M98 22l5 12h-10z" fill="#c9c2b0"/>`;
+  if(t==='antony') s+=`<path d="M32 70Q30 26 60 22Q90 26 88 70L92 100H28Z" fill="#1e1a1a"/><path d="M38 40H82" stroke="#d9a84e" stroke-width="2" stroke-dasharray="3 4"/>`;
+  if(t==='demiana') s+=`<path d="M30 92Q28 26 60 24Q92 26 90 92Z" fill="#2f5fa3"/>`;
+  s+=`<rect x="54" y="72" width="12" height="16" fill="#d9a77a"/><ellipse cx="60" cy="56" rx="17" ry="20" fill="${SKIN}"/>`;
+  if(t==='george') s+=`<path d="M43 52Q42 32 60 32Q78 32 77 52Q72 40 60 40Q48 40 43 52Z" fill="#5a3010"/>`;
+  if(t==='mark'||t==='any') s+=`<path d="M43 52Q42 32 60 32Q78 32 77 52Q72 40 60 40Q48 40 43 52Z" fill="#4a2c17"/><path d="M44 60Q46 86 60 88Q74 86 76 60Q70 70 60 70Q50 70 44 60Z" fill="${t==='mark'?'#8a7a6a':'#4a2c17'}"/>`;
+  if(t==='antony') s+=`<path d="M44 62Q46 100 60 104Q74 100 76 62Q70 72 60 72Q50 72 44 62Z" fill="#f2efe8"/>`;
+  if(t==='demiana') s+=`<path d="M44 28l6 8 10-12 10 12 6-8v10H44z" fill="#ffd24a" stroke="#c99a40" stroke-width="1.5"/>`;
+  s+=`<circle cx="53" cy="54" r="2.2" fill="#2c1a0b"/><circle cx="67" cy="54" r="2.2" fill="#2c1a0b"/>`;
+  if(t==='mark') s+=`<rect x="44" y="104" width="32" height="26" rx="3" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/><path d="M60 108v18M52 117h16" stroke="#7a1f2b" stroke-width="3"/>`;
+  if(S.em) s+=`<circle cx="96" cy="126" r="15" fill="#fff"/><text x="96" y="133" text-anchor="middle" font-size="19" font-family="Segoe UI Emoji,Apple Color Emoji,Noto Color Emoji,sans-serif">${S.em}</text>`;
+  return s;
+}
+
+/* ---------- 0: explore ---------- */
+$('#syn').innerHTML=`
+  <rect width="600" height="360" fill="#f3e4c4"/>
+  <path d="M150 360V120A150 110 0 0 1 450 120V360" fill="#ecd9b0" stroke="#dcc193" stroke-width="3"/>
+  <rect y="330" width="600" height="30" fill="#c89a62"/>
+  <g class="hot" data-k="martyrs">
+    <path d="M70 330Q74 200 104 60" stroke="#4f7a32" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <g fill="#6aa84f">${Array.from({length:9},(_,i)=>{const y=80+i*26,x=102-i*3.2;return `<path d="M${x} ${y}q-36 0-50 22q30-4 50-12z"/><path d="M${x} ${y}q30-6 40 14q-24-2-40-6z"/>`;}).join('')}</g>
+    <g transform="translate(70 300)"><rect x="-48" y="-16" width="96" height="30" rx="6" fill="#a3202f"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Tahoma,sans-serif">سنة الشهداء</text></g>
+    ${ring(14,44,124,290,16,128,52)}
+  </g>
+  <g class="hot" data-k="book">
+    <path d="M230 330L250 210H290L310 330Z" fill="#7a4a22"/><rect x="214" y="324" width="112" height="10" rx="3" fill="#5a3010"/>
+    <path d="M176 214L270 186L364 214L356 232L270 206L184 232Z" fill="#8a5a2c"/>
+    <path d="M186 206Q228 180 270 196Q312 180 354 206L360 172Q314 150 270 166Q226 150 180 172Z" fill="#fffaf0" stroke="#c9a46a" stroke-width="2"/>
+    <path d="M270 166V196" stroke="#c9a46a" stroke-width="2"/>
+    <text x="226" y="186" text-anchor="middle" font-size="15" font-weight="800" fill="#a3202f" font-family="Tahoma,sans-serif">السنكسار</text>
+    <path d="M286 180h52M288 188h46" stroke="#b9a27a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M300 196v22" stroke="#a3202f" stroke-width="4"/>
+    ${ring(166,130,208,206)}
+  </g>
+  <g class="hot" data-k="cal">
+    <rect x="410" y="34" width="156" height="150" rx="10" fill="#fff" stroke="#c9a46a" stroke-width="3"/>
+    <rect x="410" y="34" width="156" height="44" rx="10" fill="#a3202f"/><rect x="410" y="62" width="156" height="16" fill="#a3202f"/>
+    <circle cx="450" cy="34" r="6" fill="#6d4c2a"/><circle cx="526" cy="34" r="6" fill="#6d4c2a"/>
+    <text x="488" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Tahoma,sans-serif">توت</text>
+    <g fill="#c9b48a">${Array.from({length:15},(_,i)=>`<rect x="${422+(i%5)*28}" y="${90+Math.floor(i/5)*28}" width="20" height="20" rx="4"/>`).join('')}</g>
+    <rect x="478" y="118" width="20" height="20" rx="4" fill="#ff7a3d"/>
+    ${ring(400,24,176,170)}
+  </g>
+  <g class="hot" data-k="icon">
+    <g transform="translate(420 200) scale(.78)">${icon('any')}</g>
+    <rect x="524" y="300" width="44" height="8" rx="3" fill="#d9a84e"/><rect x="543" y="308" width="6" height="22" fill="#c99a40"/>
+    <rect x="530" y="262" width="10" height="38" fill="#fff8e6" stroke="#e0d4b8"/><rect x="552" y="270" width="10" height="30" fill="#fff8e6" stroke="#e0d4b8"/>
+    <path d="M535 262q-7-10 0-20q7 10 0 20zM557 270q-7-10 0-20q7 10 0 20z" fill="#ff9a3d"/>
+    ${ring(406,196,176,140,16,412,202)}
+  </g>`;
+explore({svg:'#syn',chips:'#chips0',say:'#say0',verse:'#v0',step:0,keys:['book','cal','icon','martyrs'],info:{
+  book:{n:'السنكسار',t:'«<b>السنكسار</b>» كتاب فيه <b>حكايات القديسين</b> 📜. كل يوم في السنة ليه قديسين بنعيّد بيهم ونسمع حكايتهم.'},
+  cal:{n:'التقويم القبطي',t:'الكنيسة عندها <b>تقويم قبطي</b>: <b>13 شهر</b>، أولهم <b>توت</b>، وآخرهم شهر صغير اسمه «<b>النسيء</b>» 📅.'},
+  icon:{n:'الأيقونة',t:'لما بنسمع حكاية قديس، بنعرف إنه كان <b>إنسان زيّنا</b> وحب يسوع جدًا. وبنطلب <b>صلواته</b> عننا 🕯️.'},
+  martyrs:{n:'سنة الشهداء',t:'السنين في التقويم القبطي اسمها «<b>سنة الشهداء</b>»، علشان نفتكر الشهداء الكتير اللي ماتوا علشان يسوع 🌿.'}
+}});
+
+/* ---------- 1: saint of the day ---------- */
+const SAINTS=[
+  {k:'george',n:'مارجرجس',st:'كان <b>جندي</b> شجاع. لما الإمبراطور أمر الكل يعبدوا الأصنام، وقف بجرأة وقال: «أنا مسيحي!».<br>استحمل عذابات كتير، وفضل أمين ليسوع لحد ما <b>استشهد</b>.',ok:'صح! ده <b>مارجرجس</b> 🐴. في الأيقونة بنشوفه راكب حصان وبيغلب التنين: علامة إنه غلب الشر بقوة يسوع.'},
+  {k:'antony',n:'الأنبا أنطونيوس',st:'سمع في الكنيسة كلام يسوع: «<b>اذهب وبع أملاكك وأعط الفقراء</b>»، فباع كل حاجة واداها للفقرا.<br>وراح يعيش في <b>البرية</b> يصلي، وبقى <b>أبو كل الرهبان</b>.',ok:'صح! ده <b>الأنبا أنطونيوس</b> 🏜️، أبو الرهبان. ومن مصر الرهبنة انتشرت في العالم كله!'},
+  {k:'mark',n:'مارمرقس',st:'كتب واحد من <b>الأناجيل الأربعة</b>، وجه <b>مصر</b> يبشّر في <b>إسكندرية</b>.<br>شفى إيد <b>إنيانوس</b> الإسكافي اللي اتعورت، فآمن هو وبيته.',ok:'صح! ده <b>مارمرقس الرسول</b> 🦁، كاروز الديار المصرية، و<b>أول بابا</b> لكنيستنا.'},
+  {k:'demiana',n:'الشهيدة دميانة',st:'كانت بنت <b>الوالي</b>، وعاشت مع <b>40 عذراء</b> بيصلّوا ويحبّوا يسوع.<br>لما أبوها ساب الإيمان، شجّعته يرجع ليسوع. وفي الآخر <b>استشهدت</b> هي والعذارى.',ok:'صح! دي <b>الشهيدة دميانة</b> 👑، البطلة الشجاعة هي والـ 40 عذراء.'}
+];
+const NAMES=['mark','demiana','george','antony'];
+let sp=0, got=false;
+$('#names').innerHTML=NAMES.map(k=>`<button class="tile" data-k="${k}">${SAINTS.find(s=>s.k===k).n}</button>`).join('');
+function sheetDraw(anim){
+  const s=SAINTS[sp]; got=false;
+  $('#pgN').textContent=`ورقة ${sp+1} من ${SAINTS.length}`;
+  $('#sheet').innerHTML=`<svg viewBox="0 0 120 150" aria-hidden="true">${icon(s.k,true)}</svg><div><p class="who">قديس النهارده: <b>؟؟؟</b></p><p class="story">${s.st}</p></div>`;
+  if(anim){const sh=$('#sheet');sh.classList.remove('flip');void sh.offsetWidth;sh.classList.add('flip');}
+  $('#say1').innerHTML='مين صاحب الحكاية دي؟ 🤔';
+}
+$$('#names .tile').forEach(b=>b.onclick=()=>{
+  if(got)return; const s=SAINTS[sp];
+  if(b.dataset.k!==s.k){nope(b);$('#say1').innerHTML='لأ… اقرا الحكاية تاني 🙂';return;}
+  got=true;
+  $('#sheet svg').innerHTML=icon(s.k,false);$('#sheet .who b').textContent=s.n;$('#sheet .who b').classList.add('pop');
+  if(sp<SAINTS.length-1){$('#say1').innerHTML=`<span class="pop">${s.ok}</span> <button class="big" id="flip" style="font-size:20px;padding:6px 16px 2px">اقلب الورقة ⤵</button>`;
+    $('#flip').onclick=()=>{sp++;sheetDraw(true);};}
+  else{$('#say1').innerHTML=`<span class="pop">${s.ok}<br>🎉 عرفت الـ 4 قديسين! <button class="big" id="flip" style="font-size:20px;padding:6px 16px 2px">من الأول ↻</button></span>`;
+    $('#flip').onclick=()=>{sp=0;sheetDraw(true);};$('#me1').hidden=false;finish(1);}
+});
+sheetDraw(false);
+
+/* ---------- 2: lectionary page ---------- */
+const MONTHS=['توت','بابه','هاتور','كيهك','طوبة','أمشير','برمهات','برمودة','بشنس','بؤونة','أبيب','مسرى','النسيء'];
+let day=1, mon=0;
+$('#months').innerHTML=MONTHS.map((m,i)=>`<button data-m="${i}">${m}</button>`).join('');
+function dateDraw(){
+  const max=mon===12?6:30; if(day>max)day=max;
+  $('#dDay').textContent=day;$('#dMon').textContent=MONTHS[mon];
+  $$('#months button').forEach((b,i)=>b.classList.toggle('on',i===mon));
+}
+$$('#months button').forEach(b=>b.onclick=()=>{mon=+b.dataset.m;dateDraw();
+  $('#say2').innerHTML=mon===12?'«<b>النسيء</b>» شهر صغير: <b>5 أيام</b> بس (وأحيانًا 6).':`شهر <b>${MONTHS[mon]}</b> هو الشهر رقم ${mon+1} في السنة القبطية. كل شهر فيه <b>30 يوم</b>.`;});
+$('#dMinus').onclick=()=>{day=Math.max(1,day-1);dateDraw();};
+$('#dPlus').onclick=()=>{day=Math.min(mon===12?6:30,day+1);dateDraw();};
+dateDraw();
+const PH=[['بركة صلواتهم','القديسين في السما <b>بيصلّوا عننا</b>، وبنطلب بركة صلواتهم.'],['تكون معنا.','تكون معانا إحنا كمان، النهارده 🤝.'],['ولربنا المجد','بس المجد مش للقديسين: <b>المجد لربنا</b>، هو اللي خلّاهم قديسين!'],['دائمًا أبديًا.','على طول، ولحد الأبد ✨.'],['آمين','«<b>آمين</b>» يعني: أكيد، يا رب يكون كده! 🎉']];
+let pn=0;
+function phInit(){pn=0;$('#tB').innerHTML='«'+PH.map(p=>`<span class="ph">${p[0]}</span>`).join(' ')+'»';$('#sayBtn').textContent='🙏 قول معايا';}
+$('#sayBtn').onclick=()=>{
+  if(pn>=PH.length){phInit();$('#say2').innerHTML='يلا تاني! اضغط «قول معايا».';return;}
+  const el=$('#tB').querySelectorAll('.ph')[pn];el.classList.add('on','pop');
+  $('#say2').innerHTML=`<span class="pop">${PH[pn][1]}</span>`;pn++;
+  if(pn===PH.length){$('#sayBtn').textContent='تاني ↻';finish(2);}
+};
+phInit();
+
+/* ---------- 3: review match ---------- */
+const RD=[
+  ['paul','البولس ✉️','«نعمة الله الآب فلتحل على أرواحنا يا آبائي وإخوتي. آمين»'],
+  ['cath','الكاثوليكون 🌍','«لا تحبوا العالم ولا الأشياء التي في العالم…»'],
+  ['acts','الإبركسيس 🔥','«لم تزل كلمة الرب تنمو وتكثر وتعتز وتثبت…»'],
+  ['syn','السنكسار 📜','«بركة صلواتهم تكون معنا…»']
+];
+$('#mR').insertAdjacentHTML('beforeend',RD.map(r=>`<button class="mbtn rd" data-side="r" data-k="${r[0]}">${r[1]}</button>`).join(''));
+$('#mC').insertAdjacentHTML('beforeend',[2,0,3,1].map(i=>`<button class="mbtn" data-side="c" data-k="${RD[i][0]}">${RD[i][2]}</button>`).join(''));
+let sel=null, matched=0;
+$$('.mbtn').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('ok'))return;
+  if(!sel||sel.dataset.side===b.dataset.side){
+    if(sel)sel.classList.remove('sel'); sel=b; b.classList.add('sel');
+    $('#say3').innerHTML=b.dataset.side==='r'?'دلوقتي اختار <b>خاتمتها</b> 👈':'دلوقتي اختار <b>القراية</b> 👉'; return;}
+  if(sel.dataset.k===b.dataset.k){
+    [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok','pop');});sel=null;matched++;
+    if(matched===RD.length){$('#say3').innerHTML='<span class="pop">برافو! 🎉 عرفت خاتمة كل قراية. وبعد السنكسار بنستعد لأهم قراية: <b>الإنجيل</b> ✨</span>';finish(3);}
+    else $('#say3').innerHTML='صح! 👏 كمّل…';
+  }else{
+    nope(b);$('#say3').innerHTML='لأ… حاول تاني 🙂';
+  }
+});
+
+/* ---------- 4: quiz ---------- */
+const QZ=[
+  ['السنكسار فيه إيه؟',['حكايات القديسين','رسايل بولس','المزامير'],0],
+  ['التقويم القبطي فيه كام شهر؟',['12 شهر','13 شهر','10 شهور'],1],
+  ['أول شهر في السنة القبطية اسمه إيه؟',['توت','طوبة','مسرى'],0],
+  ['مين القديس اللي باع كل حاجة وراح يعيش في البرية؟',['مارجرجس','الأنبا أنطونيوس','مارمرقس'],1],
+  ['خاتمة السنكسار بتقول إيه؟',['«بركة صلواتهم تكون معنا…»','«الله محبة»','«نعمة الله الآب…»'],0]
+];
+const QEND='شاطر! القديسين أصحابنا في السما، وبيصلّوا عننا 🙏';
+const QVERSE='<div class="verse">«انظروا إلى نهاية سيرتهم فتمثلوا بإيمانهم»<span>عبرانيين 13: 7</span></div>';
+
+/* ---------- quiz ---------- */
+let qi=0; const qz=$('#quiz'), QSTEP=steps.length-1;
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML=`<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">${QEND}</p>${QVERSE}<div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>`;
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(QSTEP);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

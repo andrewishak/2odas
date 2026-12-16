@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الشموع والنور</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the teal ground of part 2; each scene starts dim and brightens as the kids light candles. */
+:root{
+  color-scheme:dark;
+  --night:#0f2a2c; --night-2:#1f4f52; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed;overflow-x:hidden}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:12px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px}
+.say .big{vertical-align:middle;margin-inline-start:6px}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.chip:focus-visible,.tile:focus-visible,nav button:focus-visible,.dots button:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* flames */
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{30%{transform:scaleY(1.08) skewX(2deg)}70%{transform:scaleY(.94) skewX(-2deg)}}
+.lit-in{transform-box:fill-box;transform-origin:50% 100%;animation:litin .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes litin{from{transform:scale(0);opacity:0}}
+.dim{transition:opacity 1s}
+
+/* explore */
+#cExplore [data-k]{cursor:pointer}
+.h,.lb,.qm{transition:opacity .3s}
+.h{opacity:0}
+.lb{opacity:0}
+.qm{animation:pulse 1.3s infinite;transform-box:fill-box;transform-origin:center}
+.f2{opacity:0;transition:opacity .5s}
+.f-share .f2{opacity:1}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(14px,3.5vw,17px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+.cbig{max-width:420px;margin-inline:auto}
+
+/* place */
+#church [data-k]{cursor:pointer}
+.spot{fill:none;stroke:#ffe08a;stroke-width:3;stroke-dasharray:7 6;opacity:.9}
+.bad-zone{fill:rgba(217,72,59,.35)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(14px,3.6vw,18px);line-height:1.25;padding:6px 4px;cursor:pointer;text-align:center;min-height:110px;touch-action:manipulation}
+.tile svg{width:58px;height:58px;flex:none}
+.tile.sel{border-color:var(--ember);background:#fff1e6;box-shadow:0 0 0 4px rgba(255,122,61,.3);transform:translateY(-4px)}
+.tile.ok{background:#dff5e8;border-color:var(--ok);cursor:default;opacity:.7}
+.tile.bad{background:#fde3df;border-color:var(--no)}
+
+/* pass the light */
+#pass .cn{cursor:pointer}
+.deeds{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px;min-height:10px}
+.deeds span{background:#fff;border:3px solid var(--gold);border-radius:999px;padding:2px 12px;font-weight:800;font-size:clamp(15px,3.8vw,18px)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:96px}}
+@media (max-width:480px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الشموع والنور<small>الدرس 7 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: explore a candle -->
+    <section data-step>
+      <h2>الشمعة بتقول إيه؟ 🕯️</h2>
+      <p class="lead">الشمعة دي بتعلّمنا حاجات عن يسوع! <span class="hint">اضغط على كل علامة ؟</span></p>
+      <div class="cbig"><svg class="scene" id="cExplore" viewBox="0 0 400 400" aria-label="شمعة كبيرة منوّرة، اضغط على أجزائها"></svg></div>
+      <div class="chips" id="chips"></div>
+      <div class="say" id="say0">فيه 4 أسرار في الشمعة…</div>
+      <div class="verse" id="v0" hidden>«أنا هو نور العالم. من يتبعني فلا يمشي في الظلمة بل يكون له نور الحياة»<span>يوحنا 8: 12</span></div>
+    </section>
+
+    <!-- 1: light candles in their places -->
+    <section data-step hidden>
+      <h2>ولّع الشموع في أماكنها</h2>
+      <p class="lead">الكنيسة لسه ضلمة! <span class="hint">اختار شمعة من تحت، وبعدين اضغط على مكانها في الكنيسة.</span></p>
+      <svg class="scene" id="church" viewBox="0 0 600 440" aria-label="الكنيسة من جوّه: الهيكل وحامل الأيقونات"></svg>
+      <div class="tiles" id="tiles"></div>
+      <div class="say" id="say1">اختار شمعة 👇</div>
+    </section>
+
+    <!-- 2: pass the light -->
+    <section data-step hidden>
+      <h2>وإنت كمان نور! ✨</h2>
+      <p class="lead">يسوع نوّر لنا، وإحنا ننقل نوره لغيرنا. <span class="hint">اضغط على الشمعة اللي جنب المنوّرة.</span></p>
+      <svg class="scene" id="pass" viewBox="0 0 600 300" aria-label="صف شموع، النور بيتنقل من شمعة لشمعة"></svg>
+      <div class="deeds" id="deeds"></div>
+      <div class="say" id="say2">شمعة يسوع منوّرة… مين يولّع الأولى؟</div>
+      <div id="passEnd" hidden>
+        <div class="verse">«فليضئ نوركم هكذا قدام الناس، لكي يروا أعمالكم الحسنة، ويمجدوا أباكم الذي في السماوات»<span>متى 5: 16</span></div>
+        <div class="me">❤️ <b>وأنا؟</b> هختار <b>حاجة واحدة</b> من دول وأعملها الأسبوع ده. ولما أروح الكنيسة، أولّع <b>شمعة قدّام أيقونة</b> (مع بابا أو ماما) وأطلب <b>صلوات القديس</b>.</div>
+      </div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const FONT="'Baloo Bhaijaan 2',Tahoma,sans-serif";
+const crossP=(x,y,s)=>`M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}`;
+
+/* ---------- drawing helpers ---------- */
+let gid=0;
+/* flame whose base sits at (x,y), height h */
+function flame(x,y,h,cls){
+  const w=h*.36;
+  return `<g class="${cls||''}"><g class="flame"><path d="M${x} ${y-h} Q${x+w*1.3} ${y-h*.45} ${x+w*.7} ${y-h*.12} Q${x} ${y+h*.12} ${x-w*.7} ${y-h*.12} Q${x-w*1.3} ${y-h*.45} ${x} ${y-h}Z" fill="#ffb43b"/>
+    <path d="M${x} ${y-h*.62} Q${x+w*.6} ${y-h*.3} ${x+w*.32} ${y-h*.1} Q${x} ${y} ${x-w*.32} ${y-h*.1} Q${x-w*.6} ${y-h*.3} ${x} ${y-h*.62}Z" fill="#fff3b0"/></g></g>`;
+}
+function glow(x,y,r,o){const id='gl'+(gid++);return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#ffe9a0" stop-opacity="${o||.75}"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})" pointer-events="none"/>`;}
+/* candle with bottom-center at (x,y), width w, height h */
+function candle(x,y,w,h,lit,col){
+  return `<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="${w*.15}" fill="${col||'#f6efe0'}" stroke="#d9c9a6" stroke-width="1.5"/>
+    <path d="M${x} ${y-h}V${y-h-w*.32}" stroke="#3a2a1a" stroke-width="${Math.max(1.5,w*.08)}" stroke-linecap="round"/>${lit?flame(x,y-h-w*.2,w*1.1):''}`;
+}
+function candlestick(x,y,ch,lit){ /* gold stand + candle; y = floor of stand */
+  return `<path d="M${x-14} ${y}H${x+14}L${x+6} ${y-8}H${x-6}Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="1.5"/><rect x="${x-3}" y="${y-26}" width="6" height="20" fill="#c99a40"/><ellipse cx="${x}" cy="${y-27}" rx="11" ry="3.5" fill="#d9a84e" stroke="#a87a2a" stroke-width="1.5"/>${candle(x,y-28,12,ch,lit)}`;
+}
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+
+/* ---------- 0: explore ---------- */
+const KEYS=['flame','wax','light','share'];
+const INFO={
+  flame:{n:'اللهب',t:'اللهب دايمًا <b>بيطلع لفوق</b> ☝️ حتى لو ميّلت الشمعة! زي صلاتنا وقلبنا: <b>بيطلعوا لربنا</b>.'},
+  wax:{n:'الشمع',t:'الشمع <b>بيدوب</b> علشان الشمعة تنوّر. زي يسوع اللي <b>بذل نفسه</b> علشاننا. والمحبة كده: بتدّي.'},
+  light:{n:'النور',t:'النور <b>بيطرد الضلمة</b>. يسوع قال: «<b>أنا هو نور العالم</b>». معاه مافيش ضلمة ولا خوف.'},
+  share:{n:'شمعة تانية',t:'ولّعنا شمعة من شمعة، والأولى <b>ماقلّتش خالص</b>! النور <b>بيكتر لما نشاركه</b>. وده اللي ربنا عايزه مننا.'}
+};
+const LB={flame:[200,46],wax:[200,300],light:[84,110],share:[322,214]};
+document.head.insertAdjacentHTML('beforeend','<style>'+KEYS.map(k=>`.f-${k} .h-${k}{opacity:.35}.hl-${k} .h-${k}{opacity:1}.f-${k} .lb-${k}{opacity:1}.f-${k} .q-${k}{opacity:0;animation:none}`).join('')+'</style>');
+let ce=`<defs><radialGradient id="room" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#4a3424"/><stop offset="1" stop-color="#140e0a"/></radialGradient></defs>
+  <rect width="400" height="400" fill="url(#room)"/>
+  <g class="dim" id="eGlow">${glow(200,130,190,.55)}</g>
+  <ellipse cx="200" cy="384" rx="70" ry="13" fill="#d9a84e" stroke="#a87a2a" stroke-width="3"/>
+  <rect x="165" y="180" width="70" height="200" rx="8" fill="#f6efe0" stroke="#d9c9a6" stroke-width="2"/>
+  <path d="M165 192 Q165 180 177 180 H223 Q235 180 235 192 V206 Q229 214 225 204 Q221 196 217 214 Q213 232 209 212 Q205 200 197 206 Q191 210 187 200 Q181 190 177 222 Q173 236 169 210 Q166 200 165 198Z" fill="#fffaf0"/>
+  <path d="M200 180V160" stroke="#3a2a1a" stroke-width="4" stroke-linecap="round"/>
+  ${flame(200,166,78)}
+  <ellipse cx="318" cy="388" rx="38" ry="8" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/>
+  ${candle(318,384,30,120,false)}
+  <g class="f2">${glow(318,240,90,.5)}${flame(318,258,32)}</g>
+  <g fill="none" stroke="#ff7a3d" stroke-width="5" pointer-events="none">
+    <ellipse class="h h-flame" cx="200" cy="128" rx="36" ry="54"/>
+    <rect class="h h-wax" x="158" y="174" width="84" height="214" rx="12"/>
+    <circle class="h h-light" cx="200" cy="150" r="185" stroke-dasharray="14 10"/>
+    <rect class="h h-share" x="290" y="226" width="56" height="170" rx="12"/></g>`;
+ce+=KEYS.map(k=>{const [x,y]=LB[k];return `<g class="qm q-${k}" pointer-events="none"><circle cx="${x}" cy="${y}" r="17" fill="#ff7a3d" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="${FONT}">؟</text></g>`;}).join('');
+ce+=KEYS.map(k=>{const [x,y]=LB[k], n=INFO[k].n, w=n.length*12+30;return `<g class="lb lb-${k}" pointer-events="none"><rect x="${x-w/2}" y="${y-17}" width="${w}" height="34" rx="17" fill="#2c1a0b" stroke="#ffe08a" stroke-width="2"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" font-weight="800" fill="#ffe08a" font-family="${FONT}">${n}</text></g>`;}).join('');
+ce+=`<rect data-k="light" width="400" height="400" fill="transparent"/><rect data-k="wax" x="158" y="176" width="84" height="214" fill="transparent"/>
+  <ellipse data-k="flame" cx="200" cy="118" rx="44" ry="76" fill="transparent"/><rect data-k="share" x="284" y="196" width="68" height="200" fill="transparent"/>`;
+const cx=$('#cExplore'); cx.innerHTML=ce;
+const found=new Set(), chips=$('#chips');
+chips.innerHTML=KEYS.map(k=>`<button class="chip" data-k="${k}">؟</button>`).join('');
+function reveal(k){
+  found.add(k);
+  cx.setAttribute('class','scene '+[...found].map(x=>'f-'+x).join(' ')+' hl-'+k);
+  $$('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?INFO[c.dataset.k].n:'؟';});
+  const left=KEYS.length-found.size;
+  $('#say0').innerHTML=`<span class="pop">${INFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+cx.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(t.dataset.k);});
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+
+/* ---------- 1: light the church ---------- */
+const PL=['altar','gospel','lamp','icon'];
+const PINFO={
+  altar:{n:'شمعتين على المذبح',t:'<b>شمعتين على المذبح</b> 🕯️🕯️ زي <b>الملاكين</b> اللي كانوا عند قبر يسوع.'},
+  gospel:{n:'شموع الإنجيل',t:'<b>شموع الإنجيل</b>: الشمامسة بيشيلوها قدّام الإنجيل، لأن <b>كلامه نور</b>. «سراج لرجلي كلامك ونور لسبيلي» (مز 119: 105)'},
+  lamp:{n:'القنديل قدّام الهيكل',t:'<b>القنديل قدّام الهيكل</b> منوّر <b>على طول</b>، ليل ونهار: <b>ربنا حاضر في بيته</b>.'},
+  icon:{n:'شمعة قدّام الأيقونة',t:'<b>شمعة قدّام الأيقونة</b>: بنولّعها ونطلب <b>صلوات القديس</b>. القديسين أصحابنا في السما.'}
+};
+const ZONE={altar:[244,196,112,108],gospel:[420,236,172,204],lamp:[256,0,88,120],icon:[22,214,150,226]};
+const lit=new Set(); let sel=null;
+function iconPanel(x,y,w,h,robe){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#e9c46a" stroke="#8a5320" stroke-width="2"/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" fill="#2f5d8a"/>
+    <circle cx="${x+w/2}" cy="${y+h*.3}" r="${w*.24}" fill="#ffe08a"/><circle cx="${x+w/2}" cy="${y+h*.3}" r="${w*.14}" fill="#e0b48a"/>
+    <path d="M${x+w*.2} ${y+h-5} Q${x+w*.22} ${y+h*.48} ${x+w/2} ${y+h*.46} Q${x+w*.78} ${y+h*.48} ${x+w*.8} ${y+h-5}Z" fill="${robe}"/>`;
+}
+function churchSVG(){
+  const n=lit.size, L=k=>lit.has(k);
+  let s=`<defs><pattern id="ft" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d9c7a3"/><path d="M40 0H0V40" fill="none" stroke="#c4b08a" stroke-width="2"/></pattern></defs>
+    <rect width="600" height="440" fill="#6b5038"/><rect y="340" width="600" height="100" fill="url(#ft)"/>
+    <rect y="112" width="600" height="228" fill="#7a4a22"/><rect y="106" width="600" height="14" fill="#5a3010"/>`;
+  /* iconostasis icons */
+  const robes=['#b0182a','#2f7a5a','#6b3fa0','#b0182a','#2f7a5a','#6b3fa0'];
+  [30,95,160,388,453,518].forEach((x,i)=>{s+=iconPanel(x,150,52,82,robes[i]);});
+  [30,95,160,388,453,518].forEach((x,i)=>{s+=`<rect x="${x}" y="250" width="52" height="74" rx="4" fill="#6a3d1a" stroke="#4a2810" stroke-width="2"/><path d="${crossP(x+26,287,12)}" stroke="#d9a84e" stroke-width="4"/>`;});
+  /* haikal door, open */
+  s+=`<path d="M226 340V196A74 74 0 0 1 374 196V340Z" fill="#a8743e" stroke="#5a3010" stroke-width="6"/>
+    <path d="M236 340V200A64 64 0 0 1 364 200V340Z" fill="#c99a5e"/>
+    <path d="M300 150v24M290 160h20" stroke="#ffe08a" stroke-width="4" opacity=".6"/>
+    <path d="M236 200 Q250 260 244 340 H236Z M364 200 Q350 260 356 340 H364Z" fill="#b0182a"/>`;
+  /* altar */
+  s+=`<rect x="252" y="282" width="96" height="58" rx="4" fill="#fbf7ee" stroke="#d9a84e" stroke-width="3"/><path d="${crossP(300,311,14)}" stroke="#d9a84e" stroke-width="5" stroke-linecap="round"/>`;
+  s+=L('altar')?`${candlestick(266,282,26,false)}${candlestick(334,282,26,false)}`
+              :`<rect class="spot" x="256" y="224" width="20" height="56" rx="4"/><rect class="spot" x="324" y="224" width="20" height="56" rx="4"/>`;
+  /* lamp */
+  s+=`<path d="M300 0V64" stroke="#8a6a2a" stroke-width="3"/><path d="M282 64H318" stroke="#8a6a2a" stroke-width="3"/><path d="M282 64L300 40L318 64" fill="none" stroke="#8a6a2a" stroke-width="2"/>
+    <path d="M274 70H326Q324 98 300 104Q276 98 274 70Z" fill="#c9a046" stroke="#8a6a2a" stroke-width="2.5"/><ellipse cx="300" cy="70" rx="26" ry="6" fill="#e9c46a" stroke="#8a6a2a" stroke-width="2"/>`;
+  s+=L('lamp')?'':`<rect class="spot" x="288" y="30" width="24" height="38" rx="10"/>`;
+  /* icon on its stand + candle tray */
+  s+=`<path d="M60 430L82 230M136 430L114 230M98 230V430" stroke="#6d4320" stroke-width="6" stroke-linecap="round"/>
+    ${iconPanel(46,226,104,140,'#2f5d8a')}
+    <rect x="52" y="392" width="92" height="10" rx="3" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/>`;
+  s+=L('icon')?candle(98,392,12,34,false):`<rect class="spot" x="88" y="350" width="20" height="40" rx="4"/>`;
+  /* gospel on its lectern, with two candle staffs */
+  s+=`<path d="M506 430V340M480 430H532" stroke="#6d4320" stroke-width="7" stroke-linecap="round"/><path d="M462 344L550 330L554 346L466 360Z" fill="#8a5a2c"/>
+    <path d="M472 318L540 306L546 336L478 348Z" fill="#d9a84e" stroke="#8a5320" stroke-width="2.5"/><path d="M502 316L516 336M500 330L518 320" stroke="#b0182a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M444 436V300M570 436V300" stroke="#c99a40" stroke-width="6"/><ellipse cx="444" cy="300" rx="12" ry="4" fill="#d9a84e"/><ellipse cx="570" cy="300" rx="12" ry="4" fill="#d9a84e"/>`;
+  s+=L('gospel')?candle(444,298,12,32,false)+candle(570,298,12,32,false)
+               :`<rect class="spot" x="434" y="258" width="20" height="38" rx="4"/><rect class="spot" x="560" y="258" width="20" height="38" rx="4"/>`;
+  /* darkness, then glows on top */
+  s+=`<rect class="dim" width="600" height="440" fill="#0b0705" opacity="${(.62*(1-n/4)).toFixed(2)}" pointer-events="none"/>`;
+  const A=k=>lastLit===k?'lit-in':'';
+  if(L('altar'))s+=glow(266,214,60)+glow(334,214,60)+flame(266,226,22,A('altar'))+flame(334,226,22,A('altar'));
+  if(L('lamp'))s+=glow(300,56,70)+flame(300,70,28,A('lamp'));
+  if(L('icon'))s+=glow(98,344,70)+flame(98,356,22,A('icon'));
+  if(L('gospel'))s+=glow(444,252,60)+glow(570,252,60)+flame(444,264,22,A('gospel'))+flame(570,264,22,A('gospel'));
+  /* names of lit places */
+  const NL={altar:[300,186],lamp:[300,128],icon:[124,212],gospel:[507,226]};
+  PL.forEach(k=>{if(!L(k))return;const [x,y]=NL[k],t=PINFO[k].n,w=t.length*10.5+24;s+=`<g pointer-events="none"><rect x="${x-w/2}" y="${y-15}" width="${w}" height="30" rx="15" fill="#2c1a0b" stroke="#ffe08a" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe08a" font-family="${FONT}">${t}</text></g>`;});
+  s+=`<g id="badz"></g>`;
+  /* zones */
+  s+=PL.map(k=>{const [x,y,w,h]=ZONE[k];return `<rect data-k="${k}" x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>`;}).join('');
+  return s;
+}
+let lastLit='';
+const church=$('#church'), tiles=$('#tiles');
+const TICON={
+  altar:`<svg viewBox="0 0 60 60"><rect x="6" y="40" width="48" height="16" rx="2" fill="#fbf7ee" stroke="#d9a84e" stroke-width="2"/>${candlestick(16,40,12,true)}${candlestick(44,40,12,true)}</svg>`,
+  gospel:`<svg viewBox="0 0 60 60"><path d="M18 34L42 30L44 48L20 52Z" fill="#d9a84e" stroke="#8a5320" stroke-width="2"/><path d="M8 60V30M52 60V30" stroke="#c99a40" stroke-width="3"/>${candle(8,30,7,14,true)}${candle(52,30,7,14,true)}</svg>`,
+  lamp:`<svg viewBox="0 0 60 60"><path d="M30 0V24" stroke="#8a6a2a" stroke-width="2"/><path d="M14 28H46Q44 48 30 52Q16 48 14 28Z" fill="#c9a046" stroke="#8a6a2a" stroke-width="2"/>${flame(30,28,18)}</svg>`,
+  icon:`<svg viewBox="0 0 60 60">${iconPanel(10,2,40,44,'#2f5d8a')}<rect x="14" y="52" width="32" height="5" fill="#d9a84e"/>${candle(30,52,6,12,true)}</svg>`
+};
+const TORDER=['lamp','icon','altar','gospel'];
+function tDraw(){
+  tiles.innerHTML=TORDER.map(k=>`<button class="tile${lit.has(k)?' ok':''}${sel===k?' sel':''}" data-k="${k}">${TICON[k]}<span>${PINFO[k].n}</span></button>`).join('');
+}
+function cDraw(){church.innerHTML=churchSVG();tDraw();}
+tiles.addEventListener('click',e=>{
+  const t=e.target.closest('.tile'); if(!t||lit.has(t.dataset.k))return;
+  sel=t.dataset.k; tDraw(); $('#say1').innerHTML=`<span class="pop">معاك <b>${PINFO[sel].n}</b>. دلوقتي اضغط على <b>مكانها</b> في الكنيسة 👆</span>`;
+});
+church.addEventListener('click',e=>{
+  const z=e.target.closest('[data-k]'); if(!z)return; const k=z.dataset.k;
+  if(lit.has(k)){$('#say1').innerHTML=`<span class="pop">${PINFO[k].t}</span>`;return;}
+  if(!sel){$('#say1').innerHTML='اختار شمعة من تحت الأول 👇';tiles.classList.remove('shake');void tiles.offsetWidth;tiles.classList.add('shake');return;}
+  if(k===sel){
+    lit.add(k); lastLit=k; sel=null; cDraw(); lastLit='';
+    const left=PL.length-lit.size;
+    $('#say1').innerHTML=`<span class="pop">✨ ${PINFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+    if(!left){$('#say1').insertAdjacentHTML('beforeend',' <b>الكنيسة كلها نوّرت! 🎉</b> <button class="big" id="cAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button>');$('#cAgain').onclick=()=>{lit.clear();sel=null;cDraw();$('#say1').innerHTML='اختار شمعة 👇';};finish(1);}
+  }else{
+    const [x,y,w,h]=ZONE[k]; $('#badz').innerHTML=`<rect class="bad-zone" x="${x}" y="${y}" width="${w}" height="${h}" rx="12"/>`;
+    setTimeout(()=>{const b=$('#badz');if(b)b.innerHTML='';},600);
+    const st=tiles.querySelector('.tile.sel'); if(st){st.classList.add('bad','shake');setTimeout(()=>st.classList.remove('bad','shake'),450);}
+    $('#say1').innerHTML=`مش هنا 🙂 ده مكان <b>${PINFO[k].n}</b>. دوّر على مكان <b>${PINFO[sel].n}</b>.`;
+  }
+});
+cDraw();
+
+/* ---------- 2: pass the light ---------- */
+const DEEDS=[['🧹','أساعد ماما في البيت'],['🤝','أصالح صاحبي اللي زعلان مني'],['✅','أقول الحق حتى لو صعب'],['🧸','أشارك لعبي مع إخواتي'],['🙏','أصلي قبل ما أنام'],['😊','أسلّم على واحد قاعد لوحده']];
+const PX=[452,380,308,236,164,92], COLS=['#9fd3c7','#f2b5a0','#f7d98b','#b9a6e0','#a8d08d','#f5a9c8'];
+let np=0;
+const pass=$('#pass');
+function pDraw(newI){
+  let s=`<defs><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2638"/><stop offset="1" stop-color="#3a2a20"/></linearGradient></defs>
+    <rect width="600" height="300" fill="url(#pbg)"/>
+    <rect class="dim" width="600" height="300" fill="#ffe9a0" opacity="${(np/DEEDS.length*.35).toFixed(2)}"/>
+    <g fill="#fff" opacity=".5"><circle cx="40" cy="30" r="2"/><circle cx="130" cy="60" r="1.5"/><circle cx="260" cy="24" r="2"/><circle cx="400" cy="50" r="1.6"/></g>`;
+  /* Jesus' candle */
+  s+=glow(536,120,110,.7)+`<ellipse cx="536" cy="262" rx="40" ry="9" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/>`+candle(536,258,40,110,true)+`<path d="${crossP(536,205,10)}" stroke="#d9a84e" stroke-width="4"/>`;
+  s+=`<text x="536" y="290" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe08a" font-family="${FONT}">نور المسيح</text>`;
+  PX.forEach((x,i)=>{
+    const on=i<np;
+    if(on)s+=glow(x,166,70,.6);
+    s+=`<g class="cn" data-i="${i}" role="button" tabindex="0" aria-label="شمعة ${i+1}"><rect x="${x-32}" y="140" width="64" height="150" fill="transparent"/>
+      <path d="M${x-22} 226 Q${x} 240 ${x+22} 226 L${x+16} 238 Q${x} 246 ${x-16} 238Z" fill="${COLS[i]}" stroke="rgba(0,0,0,.2)"/>`
+      +candle(x,252,18,70,false)+(on?flame(x,177,24,i===newI?'lit-in':''):'')+
+      (on?`<text x="${x}" y="278" text-anchor="middle" font-size="24" style="font-family:var(--emoji)">${DEEDS[i][0]}</text>`:(i===np?`<circle cx="${x}" cy="160" r="12" fill="none" stroke="#ffe08a" stroke-width="3" stroke-dasharray="5 4"><animate attributeName="r" values="10;15;10" dur="1.4s" repeatCount="indefinite"/></circle>`:''))+`</g>`;
+  });
+  pass.innerHTML=s;
+  $('#deeds').innerHTML=DEEDS.slice(0,np).map(d=>`<span>${d[0]} ${d[1]}</span>`).join('');
+}
+pass.addEventListener('click',e=>{
+  const c=e.target.closest('.cn'); if(!c)return; const i=+c.dataset.i;
+  if(i<np){$('#say2').innerHTML=`<span class="pop">${DEEDS[i][0]} ${DEEDS[i][1]}</span>`;return;}
+  if(i>np){const sy=$('#say2');sy.innerHTML='النور <b>بيتنقل</b> للشمعة اللي <b>جنب</b> المنوّرة 🙂';sy.classList.remove('shake');void sy.offsetWidth;sy.classList.add('shake');return;}
+  np++; pDraw(i);
+  const left=DEEDS.length-np;
+  $('#say2').innerHTML=`<span class="pop">✨ نوري يبان لما: <b>${DEEDS[i][1]}</b> ${DEEDS[i][0]}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#say2').insertAdjacentHTML('beforeend',' <button class="big" id="pAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button>');$('#pAgain').onclick=()=>{np=0;pDraw();$('#passEnd').hidden=true;$('#say2').innerHTML='شمعة يسوع منوّرة… مين يولّع الأولى؟';};$('#passEnd').hidden=false;finish(2);}
+});
+pDraw();
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['مين اللي قال «أنا هو نور العالم»؟',['موسى','يسوع','داود'],1],
+  ['الشمعتين اللي على المذبح بيفكّرونا بإيه؟',['الملاكين اللي كانوا عند قبر يسوع','الـ 12 تلميذ','الشمس والقمر'],0],
+  ['ليه الشمامسة بيشيلوا شموع قدّام الإنجيل؟',['علشان الكنيسة ضلمة','علشان كلام ربنا نور','علشان شكلها حلو'],1],
+  ['القنديل اللي قدّام الهيكل بيبقى منوّر إمتى؟',['وقت القداس بس','على طول','في العيد بس'],1],
+  ['لما بنولّع شمعة قدّام الأيقونة، بنعمل إيه؟',['بنطلب صلوات القديس','بنلعب بالنار','بنزيّن الكنيسة بس'],0]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! كل شمعة في الكنيسة بقت بتكلّمك عن يسوع.</p><div class="verse">«أنا هو نور العالم»<span>يوحنا 8: 12</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

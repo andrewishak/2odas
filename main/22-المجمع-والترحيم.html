@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الأواشي الصغار والمجمع والترحيم</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+/* Layout: same "lit room" card system as lessons 3–4. Wine-dark ground (قداس المؤمنين); a carved iconostasis row is the interactive surface, then three prayer candles. */
+:root{
+  color-scheme:dark;
+  --night:#2a1216; --night-2:#4d1f24; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+button:focus-visible,[tabindex]:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+/* explore hotspots + chips */
+.hot{cursor:pointer}
+.hot .ring{fill:none;stroke:var(--ember);stroke-width:5;opacity:0;transition:opacity .3s}
+.hot:not(.found) .ring{animation:blink 1.8s infinite}
+.hot.found .ring{opacity:0;animation:none}
+.hot.cur .ring{opacity:1;animation:none}
+@keyframes blink{50%{opacity:.55}}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.chip{font-family:var(--body);font-weight:800;font-size:clamp(13px,3.4vw,16px);line-height:1.25;border:3px dashed var(--crust);border-radius:14px;background:#fff;color:var(--ink-soft);padding:6px 2px;cursor:pointer;min-height:50px}
+.chip.found{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.chip.cur{border-color:var(--ember);background:#fff1e6}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* iconostasis */
+.icono{background:linear-gradient(#7a4422,#5a2e16);border:5px solid #3d1d0c;border-radius:22px;padding:8px 10px 12px;margin:8px 0 10px;box-shadow:inset 0 0 0 3px #d9a84e}
+.crest{display:flex;justify-content:center;margin-bottom:4px}
+.crest svg{width:120px;height:auto}
+.irow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.ic{background:transparent;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--room);font-family:var(--body);font-weight:800;font-size:clamp(13px,3.3vw,16px);line-height:1.25;touch-action:manipulation;min-height:44px;border-radius:14px}
+.ic svg{width:100%;height:auto;display:block;transition:transform .25s,filter .25s}
+.ic .nm{min-height:2.5em;display:flex;align-items:center;text-align:center}
+.ic.cur svg{transform:translateY(-4px) scale(1.04);filter:drop-shadow(0 0 8px #ffe08a)}
+.ic.found .nm{color:var(--star)}
+.ic.ok svg{filter:drop-shadow(0 0 0 #2f9e6a) drop-shadow(0 0 6px #7be0ad)}
+.ic.bad{animation:shake .4s}
+.ic.bad svg{filter:drop-shadow(0 0 6px #ff6a5a)}
+.ic.dim{opacity:.45}
+.count{font-family:var(--display);font-size:20px;color:var(--ink-soft);text-align:center;margin:0 0 6px}
+/* riddle */
+.clue{background:#fff;border:4px solid var(--gold);border-radius:20px;padding:10px 14px;text-align:center;font-weight:800;font-size:clamp(20px,5vw,26px);line-height:1.5;margin:6px 0 4px}
+.clue small{display:block;font-size:15px;color:var(--ink-soft);font-weight:700}
+.prog{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.prog i{width:16px;height:16px;border-radius:50%;border:2px solid var(--crust)}
+.prog i.on{background:var(--ok);border-color:var(--ok)}
+/* candles */
+.prays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+.pray{border:4px solid var(--crust);border-radius:20px;background:#fff;color:var(--ink);font-family:var(--body);cursor:pointer;padding:6px 6px 10px;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center;touch-action:manipulation}
+.pray svg{width:100%;height:auto;border-radius:14px;display:block}
+.pray b.t{font-family:var(--display);font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:1.3}
+.pray .pl{font-weight:800;font-size:clamp(15px,3.8vw,18px);color:#9c3d12;min-height:1.6em}
+.pray.lit{border-color:var(--ok);background:#f2fbf5}
+.flame{opacity:0;transition:opacity .5s;transform-box:fill-box;transform-origin:50% 100%}
+.lit .flame{opacity:1;animation:flick 1.1s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.9,1.08) rotate(3deg)}}
+.lit .glowc{opacity:.6}
+.glowc{opacity:0;transition:opacity .8s}
+@media (max-width:620px){.irow{grid-template-columns:repeat(3,minmax(0,1fr))}.prays{grid-template-columns:1fr}.pray{flex-direction:row;align-items:center;text-align:right}.pray svg{width:44%;flex:none}}
+.ic .nm:empty{display:none}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الأواشي الصغار والمجمع والترحيم<small>الدرس 22 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+    <!-- 0: iconostasis -->
+    <section data-step>
+      <h2>سحابة من الشهود 👼</h2>
+      <p class="lead">في <b>المجمع</b> بنفتكر العدرا والقديسين. <span class="hint">اضغط على كل أيقونة واعرف صاحبها.</span></p>
+      <div class="icono">
+        <div class="crest" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M6 36 Q60 -6 114 36" fill="none" stroke="#d9a84e" stroke-width="4"/><path d="M60 4 V36 M48 16 H72" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/></svg></div>
+        <div class="irow" id="row0"></div>
+      </div>
+      <p class="count" id="cnt0"></p>
+      <div class="say" id="say0">مين صاحب كل أيقونة؟ اضغط وشوف…</div>
+      <div class="verse" id="v0" hidden>«لنا سحابة من الشهود مقدار هذه محيطة بنا»<span>عبرانيين 12: 1</span></div>
+    </section>
+
+    <!-- 1: riddle -->
+    <section data-step hidden>
+      <h2>مين أنا؟ 🤔</h2>
+      <p class="lead">اسمع اللغز، واضغط على الأيقونة الصح.</p>
+      <div class="clue" id="clue"></div>
+      <div class="prog" id="prog1"></div>
+      <div class="icono"><div class="irow" id="row1"></div></div>
+      <div class="say" id="say1">بص على الحاجة اللي في إيد كل قديس 👀</div>
+    </section>
+
+    <!-- 2: candles -->
+    <section data-step hidden>
+      <h2>بنصلي لمين؟ 🕯️</h2>
+      <p class="lead">في <b>الأواشي الصغار</b> و<b>الترحيم</b> بنصلي لحاجات كتير. <span class="hint">ولّع شمعة لكل طلبة.</span></p>
+      <div class="prays" id="prays"></div>
+      <div class="say" id="say2">اضغط على أي صورة علشان تولّع شمعتها.</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> الأسبوع ده اختار <b>حد عيان</b> أو <b>حد بتحبه في السما</b>، وصلّي علشانه كل يوم صلاة صغيرة قبل ما تنام. وفي القداس لما نفتكر القديسين، اطلب صلواتهم علشانك.</div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+  if(typeof onStep==='function')onStep(cur);
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+function press(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn(e);}});}
+function bad(el,ms){el.classList.add('bad','shake');setTimeout(()=>el.classList.remove('bad','shake'),ms||450);}
+/* explore: tap hotspots [data-k] (class .hot) in a scene; chips show names once found */
+function explore(o){
+  const found=new Set(), keys=Object.keys(o.info);
+  o.chips.innerHTML=keys.map(k=>'<button class="chip" data-k="'+k+'">؟</button>').join('');
+  o.chips.style.gridTemplateColumns='repeat('+Math.min(keys.length,5)+',minmax(0,1fr))';
+  function reveal(k){
+    found.add(k);
+    o.svg.querySelectorAll('.hot').forEach(h=>{h.classList.toggle('found',found.has(h.dataset.k));h.classList.toggle('cur',h.dataset.k===k);});
+    o.chips.querySelectorAll('.chip').forEach(c=>{const f=found.has(c.dataset.k);c.className='chip'+(f?' found':'')+(c.dataset.k===k?' cur':'');c.textContent=f?o.info[c.dataset.k].n:'؟';});
+    const left=keys.length-found.size;
+    o.say.innerHTML='<span class="pop">'+o.info[k].t+(left?' <span class="hint">(لسه '+left+')</span>':'')+'</span>';
+    if(o.onFind)o.onFind(k);
+    if(!left&&!o.fin){o.fin=true;o.done();}
+  }
+  o.svg.querySelectorAll('.hot').forEach(h=>{h.setAttribute('tabindex','0');h.setAttribute('role','button');h.setAttribute('aria-label',o.info[h.dataset.k].n);press(h,()=>reveal(h.dataset.k));});
+  o.chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)reveal(c.dataset.k);});
+}
+/* quiz: same as reference */
+function makeQuiz(QZ,endHTML,step){
+  let qi=0; const qz=$('#quiz');
+  function quiz(){
+    if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div>'+endHTML+'<div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+      $('#qAgain').onclick=()=>{qi=0;quiz();};finish(step);return;}
+    const q=QZ[qi];
+    qz.innerHTML='<p class="hint">سؤال '+(qi+1)+' من '+QZ.length+'</p><p class="lead pop">'+q[0]+'</p><div class="opts">'+q[1].map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div>';
+    qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+      else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+    });
+  }
+  quiz();
+}
+
+/* ---------- icons (flat, drawn in code) ---------- */
+const SKIN='#e8bf8f', EYE='#3a2410';
+function face(){return `<circle cx="50" cy="50" r="12" fill="${SKIN}"/><circle cx="45.5" cy="49" r="1.5" fill="${EYE}"/><circle cx="54.5" cy="49" r="1.5" fill="${EYE}"/><path d="M47 55 Q50 57 53 55" stroke="#9a5a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;}
+function body(robe,mantle){return `<path d="M24 134 Q24 92 50 74 Q76 92 76 134 Z" fill="${robe}"/><path d="M26 134 Q28 94 50 76 Q72 94 74 134 L63 134 Q60 100 50 90 Q40 100 37 134 Z" fill="${mantle}"/>`;}
+function icon(k){
+  let s=`<defs><linearGradient id="ig${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset="1" stop-color="#d9a84e"/></linearGradient></defs>
+  <path d="M5 136 V44 A45 45 0 0 1 95 44 V136 Z" fill="url(#ig${k})" stroke="#3d1d0c" stroke-width="4"/>
+  <path d="M11 130 V46 A39 39 0 0 1 89 46 V130 Z" fill="none" stroke="#b5832e" stroke-width="1.5"/>
+  <circle cx="50" cy="46" r="21" fill="#fff1bf" stroke="#c9932e" stroke-width="2"/>`;
+  if(k==='mary'){
+    s+=body('#2f5aa8','#2f5aa8');
+    s+=`<path d="M50 30 Q32 32 33 54 L28 100 Q50 88 72 100 L67 54 Q68 32 50 30 Z" fill="#7a1a2a" stroke="#e0b050" stroke-width="2"/>`+face();
+    s+=`<path d="M50 34 l1.5 3 3 .4 -2.2 2 .6 3 -2.9 -1.5 -2.9 1.5 .6 -3 -2.2 -2 3 -.4 Z" fill="#ffd34d"/>`;
+    s+=`<circle cx="50" cy="90" r="11" fill="#fff1bf" stroke="#c9932e" stroke-width="1.5"/><path d="M50 80 V100 M40 90 H60" stroke="#c0392b" stroke-width="1.5" opacity=".7"/><circle cx="50" cy="90" r="6.5" fill="${SKIN}"/><path d="M41 104 Q50 96 59 104 L58 116 H42 Z" fill="#f4ecd8"/>`;
+    s+=`<path d="M36 112 Q50 120 64 108" stroke="${SKIN}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  }else if(k==='michael'){
+    s+=`<path d="M42 82 Q8 58 10 112 Q24 102 40 108 Z" fill="#f7f1e2" stroke="#c9b892" stroke-width="2"/><path d="M58 82 Q92 58 90 112 Q76 102 60 108 Z" fill="#f7f1e2" stroke="#c9b892" stroke-width="2"/>`;
+    s+=body('#b0242f','#e0b050');
+    s+=`<path d="M37 46 Q38 32 50 32 Q62 32 63 46 Q58 38 50 38 Q42 38 37 46 Z" fill="#c98a2e"/>`+face();
+    s+=`<path d="M76 62 V134" stroke="#7a4a1e" stroke-width="4" stroke-linecap="round"/><path d="M76 50 V64 M70 56 H82" stroke="#ffd34d" stroke-width="4" stroke-linecap="round"/>`;
+  }else if(k==='john'){
+    s+=body('#a9773d','#3f6b3a');
+    s+=`<path d="M34 62 Q32 34 50 32 Q68 34 66 62 L62 80 Q60 58 50 56 Q40 58 38 80 Z" fill="#5a3418"/>`+face();
+    s+=`<path d="M40 56 Q50 74 60 56 Q58 64 50 70 Q42 64 40 56 Z" fill="#5a3418"/>`;
+    s+=`<path d="M30 100 l4 -6 4 6 4 -6 4 6" stroke="#7a5228" stroke-width="2" fill="none"/>`;
+    s+=`<path d="M24 64 V134" stroke="#7a4a1e" stroke-width="4" stroke-linecap="round"/><path d="M24 52 V66 M18 58 H30" stroke="#7a4a1e" stroke-width="4" stroke-linecap="round"/>`;
+  }else if(k==='mark'){
+    s+=body('#f1e6cf','#b23a2e');
+    s+=`<path d="M38 46 Q38 34 50 34 Q62 34 62 46 Q56 40 50 40 Q44 40 38 46 Z" fill="#3a2410"/>`+face();
+    s+=`<path d="M41 55 Q50 68 59 55 Q57 62 50 64 Q43 62 41 55 Z" fill="#3a2410"/>`;
+    s+=`<rect x="37" y="92" width="26" height="32" rx="3" fill="#8e2a1e" stroke="#e0b050" stroke-width="2"/><path d="M50 99 V117 M43 106 H57" stroke="#ffd34d" stroke-width="3" stroke-linecap="round"/>`;
+    s+=`<circle cx="80" cy="122" r="11" fill="#d98f2a"/><circle cx="80" cy="123" r="6.5" fill="#f2c15a"/><circle cx="78" cy="122" r="1" fill="${EYE}"/><circle cx="82" cy="122" r="1" fill="${EYE}"/>`;
+  }else if(k==='george'){
+    s+=body('#8d96a3','#b5232e');
+    s+=`<path d="M38 88 H62" stroke="#c6ccd5" stroke-width="5"/><path d="M38 46 Q38 34 50 34 Q62 34 62 46 Q56 40 50 40 Q44 40 38 46 Z" fill="#3a2410"/>`+face();
+    s+=`<path d="M18 138 L82 58" stroke="#6d4320" stroke-width="4" stroke-linecap="round"/><path d="M82 58 L88 46 L76 54 Z" fill="#c6ccd5" stroke="#6d7684" stroke-width="1.5"/>`;
+    s+=`<path d="M28 98 h16 v14 q-8 10 -16 0 Z" fill="#f4f4f4" stroke="#6d7684" stroke-width="2"/><path d="M36 99 V114 M29 105 H43" stroke="#c0392b" stroke-width="3"/>`;
+  }else if(k==='anthony'){
+    s+=body('#3b2a20','#5a4030');
+    s+=`<path d="M33 56 Q32 30 50 29 Q68 30 67 56 L70 84 Q50 76 30 84 Z" fill="#141414"/><g stroke="#f4ecd8" stroke-width="1.6"><path d="M42 40 h5 M44.5 37.5 v5"/><path d="M53 40 h5 M55.5 37.5 v5"/></g>`+face();
+    s+=`<path d="M40 56 Q50 80 60 56 Q60 68 50 76 Q40 68 40 56 Z" fill="#f4f1ea" stroke="#d6d0c4" stroke-width="1"/>`;
+    s+=`<path d="M26 64 V134" stroke="#7a4a1e" stroke-width="4" stroke-linecap="round"/><path d="M18 64 H34" stroke="#7a4a1e" stroke-width="5" stroke-linecap="round"/>`;
+  }
+  return s;
+}
+const KEYS=['mary','michael','john','mark','george','anthony'];
+const INFO={
+  mary:{n:'العدرا مريم',t:'<b>العدرا مريم</b> أم ربنا يسوع. أطهر وأقدس إنسانة، وبنبدأ بيها المجمع. بتصلي علشانّا زي أي أم حنينة 💙'},
+  michael:{n:'الملاك ميخائيل',t:'<b>الملاك ميخائيل</b> رئيس الملايكة. بيسبّح ربنا على طول، وبيحمي شعب ربنا من الشر 🪽'},
+  john:{n:'يوحنا المعمدان',t:'<b>يوحنا المعمدان</b> عمّد يسوع في <b>نهر الأردن</b>، وشاور عليه وقال: «<b>هوذا حمل الله</b>» 🌊'},
+  mark:{n:'مارمرقس',t:'<b>مارمرقس</b> كتب <b>إنجيل مرقس</b>، وجه <b>مصر</b> وبشّرها بيسوع. علشان كده كنيستنا اسمها <b>الكنيسة المرقسية</b> 🦁'},
+  george:{n:'مارجرجس',t:'<b>مارجرجس</b> كان ضابط في الجيش، وفضل يحب يسوع ومخافش من حد لحد ما بقى <b>شهيد</b> 🛡️'},
+  anthony:{n:'الأنبا أنطونيوس',t:'<b>الأنبا أنطونيوس</b> ساب كل حاجة وعاش في الصحرا يصلي. اسمه <b>أب الرهبان</b> 🏜️'}
+};
+const iconBtn=(k,label)=>`<button class="ic" data-k="${k}" aria-label="${label}"><svg viewBox="0 0 100 140" aria-hidden="true">${icon(k)}</svg><span class="nm">${label==='أيقونة'?'؟':''}</span></button>`;
+
+/* ---------- 0: explore the iconostasis ---------- */
+const found=new Set();
+$('#row0').innerHTML=KEYS.map(k=>iconBtn(k,'أيقونة')).join('');
+function count0(){$('#cnt0').textContent=`عرفت ${found.size} من ${KEYS.length}`;}
+count0();
+$$('#row0 .ic').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k; found.add(k);
+  $$('#row0 .ic').forEach(x=>x.classList.toggle('cur',x===b));
+  b.classList.add('found'); b.querySelector('.nm').textContent=INFO[k].n; b.setAttribute('aria-label',INFO[k].n);
+  count0();
+  const left=KEYS.length-found.size;
+  if(left){$('#say0').innerHTML=`<span class="pop">${INFO[k].t} <span class="hint">(لسه ${left})</span></span>`;}
+  else{
+    $('#say0').innerHTML=`<span class="pop">${INFO[k].t}<br>🙏 القديسين دول <b>عايشين مع ربنا</b>، وبيصلّوا معانا في كل قداس. ده معنى <b>المجمع</b>: بنفتكرهم ونطلب صلواتهم.</span>`;
+    if(!done[0]){$('#v0').hidden=false;finish(0);}
+  }
+});
+
+/* ---------- 1: who am I? ---------- */
+const CLUES=[
+  ['john','أنا اللي عمّدت يسوع في نهر الأردن 🌊'],
+  ['mark','أنا اللي بشّرت مصر، ومعايا كتاب الإنجيل وأسد صغير 🦁'],
+  ['michael','أنا رئيس الملايكة، وعندي جناحات 🪽'],
+  ['mary','أنا أم يسوع، وشايلاه في حضني 💙'],
+  ['anthony','أنا عشت في الصحرا، وبقيت أب الرهبان 🏜️'],
+  ['george','أنا ضابط شجاع، ومعايا رمح ودرع 🛡️']
+];
+const R1=['george','mary','anthony','john','michael','mark'];
+let ci=0, lock=false;
+$('#row1').innerHTML=R1.map(k=>iconBtn(k,'أيقونة')).join('');
+$('#prog1').innerHTML='<i></i>'.repeat(CLUES.length);
+function clue(){
+  if(ci>=CLUES.length){
+    $('#clue').innerHTML='🎉 عرفتهم كلهم!<small>القديسين أصحابنا، وبيصلّوا علشانّا</small>';
+    $('#say1').innerHTML='برافو! <button class="big" id="cAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button>';
+    $('#cAgain').onclick=()=>{ci=0;clue();}; finish(1);
+  }else{
+    $('#clue').innerHTML=`<small>لغز ${ci+1} من ${CLUES.length}</small>${CLUES[ci][1]}`;
+    if(ci===0)$('#say1').innerHTML='بص على الحاجة اللي في إيد كل قديس 👀';
+  }
+  [...$('#prog1').children].forEach((x,i)=>x.className=i<ci?'on':'');
+  $$('#row1 .ic').forEach(b=>{b.classList.remove('ok','dim');b.querySelector('.nm').textContent='';});
+}
+$$('#row1 .ic').forEach(b=>b.onclick=()=>{
+  if(lock||ci>=CLUES.length)return;
+  const k=b.dataset.k;
+  if(k===CLUES[ci][0]){
+    lock=true; b.classList.add('ok'); b.querySelector('.nm').textContent=INFO[k].n;
+    $$('#row1 .ic').forEach(x=>{if(x!==b)x.classList.add('dim');});
+    $('#say1').innerHTML=`<span class="pop">صح! ده <b>${INFO[k].n}</b> ✨</span>`;
+    setTimeout(()=>{lock=false;ci++;clue();},1100);
+  }else{
+    b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),450);
+    $('#say1').innerHTML='لأ… بص تاني على اللي في إيده 🙂';
+  }
+});
+clue();
+
+/* ---------- 2: prayer candles ---------- */
+const CANDLE=`<g transform="translate(176 72)"><ellipse class="glowc" cx="0" cy="-14" rx="22" ry="26" fill="#ffe9a0" opacity=".0"/><rect x="-6" y="0" width="12" height="40" rx="2" fill="#fff8e6" stroke="#d6c39a" stroke-width="1.5"/><path d="M0 0 V-4" stroke="#3a2410" stroke-width="1.5"/><path class="flame" d="M0 -22 Q8 -10 0 -3 Q-8 -10 0 -22 Z" fill="#ffb02e"/></g>`;
+const PR=[
+  {t:'الأرض والزرع 🌾',s:`<defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f0"/><stop offset="1" stop-color="#e6f4fb"/></linearGradient></defs><rect width="200" height="130" fill="url(#sk1)"/><circle cx="34" cy="28" r="14" fill="#ffd34d"/><g fill="#fff"><ellipse cx="112" cy="26" rx="26" ry="11"/><ellipse cx="96" cy="30" rx="16" ry="9"/></g><g stroke="#5aa0d8" stroke-width="2.5" stroke-linecap="round"><path d="M96 44 l-3 8"/><path d="M110 46 l-3 8"/><path d="M124 42 l-3 8"/></g><path d="M0 96 Q60 78 120 92 T200 88 V130 H0 Z" fill="#7cb85a"/><path d="M0 112 Q70 98 200 110 V130 H0 Z" fill="#5f9a40"/><g stroke="#c9932e" stroke-width="2"><path d="M30 118 V88 M46 116 V84 M62 118 V90 M78 116 V86"/></g><g fill="#e6b34a"><ellipse cx="30" cy="86" rx="4" ry="8"/><ellipse cx="46" cy="82" rx="4" ry="8"/><ellipse cx="62" cy="88" rx="4" ry="8"/><ellipse cx="78" cy="84" rx="4" ry="8"/></g>`,
+    l:'بنصلي علشان ربنا يبعت <b>المية</b> ويبارك <b>الزرع</b> والأرض، فالناس كلها تلاقي تاكل 🌾',p:'«يا رب بارك الأرض والزرع»'},
+  {t:'المرضى 🤒',s:`<rect width="200" height="130" fill="#fbeedd"/><rect x="0" y="100" width="200" height="30" fill="#e2c9a6"/><path d="M60 14 V34 M52 22 H68" stroke="#b5832e" stroke-width="4" stroke-linecap="round"/><rect x="18" y="66" width="128" height="34" rx="6" fill="#f4f1ea" stroke="#c9b892" stroke-width="2"/><rect x="14" y="52" width="10" height="56" rx="3" fill="#a0682f"/><rect x="140" y="70" width="10" height="38" rx="3" fill="#a0682f"/><ellipse cx="44" cy="66" rx="18" ry="8" fill="#fff"/><circle cx="46" cy="58" r="11" fill="${SKIN}"/><path d="M36 54 Q46 42 57 54" fill="#3a2410"/><path d="M58 64 H140 V78 Q100 86 58 78 Z" fill="#7fb4d9"/><path d="M108 30 c-6 -8 -18 -2 -12 8 l12 12 12 -12 c6 -10 -6 -16 -12 -8 Z" fill="#e2574c"/>`,
+    l:'بنصلي <b>للعيانين</b> علشان ربنا يشفيهم ويطمّنهم. فكّر في أي حد تعبان في بيتك أو فصلك 💗',p:'«يا رب اشفي كل العيانين»'},
+  {t:'أحبابنا في السما ☁️',s:`<defs><linearGradient id="sk3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3b8"/><stop offset="1" stop-color="#fdf3e2"/></linearGradient></defs><rect width="200" height="130" fill="url(#sk3)"/><g stroke="#ffe08a" stroke-width="6" opacity=".7" stroke-linecap="round"><path d="M100 20 V2"/><path d="M80 26 L66 12"/><path d="M120 26 L134 12"/></g><circle cx="100" cy="40" r="18" fill="#fff4c8"/><g fill="#fff"><ellipse cx="50" cy="96" rx="40" ry="16"/><ellipse cx="80" cy="88" rx="26" ry="14"/><ellipse cx="146" cy="100" rx="44" ry="16"/><ellipse cx="124" cy="92" rx="24" ry="12"/></g><g transform="translate(100 64)"><path d="M-2 0 Q-18 -16 -30 -12 Q-18 -2 -4 4 Z" fill="#fff" stroke="#c9c2d8" stroke-width="1.5"/><path d="M2 0 Q18 -16 30 -12 Q18 -2 4 4 Z" fill="#fff" stroke="#c9c2d8" stroke-width="1.5"/><ellipse rx="7" ry="11" fill="#fff" stroke="#c9c2d8" stroke-width="1.5"/></g>`,
+    l:'ده اسمه <b>الترحيم</b>: بنفتكر أحبابنا اللي سبقونا للسما، زي جدو أو تيتة. هما في حضن ربنا، وإحنا بنحبهم وبنصلي لهم ☁️',p:'«يا رب نيّح نفوسهم»'}
+];
+const lit=new Set();
+$('#prays').innerHTML=PR.map((p,i)=>`<button class="pray" data-i="${i}"><svg viewBox="0 0 200 130" aria-hidden="true">${p.s}${CANDLE}</svg><span><b class="t">${p.t}</b><br><span class="pl"></span></span></button>`).join('');
+$$('.pray').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i, p=PR[i]; lit.add(i); b.classList.add('lit');
+  b.querySelector('.pl').textContent=p.p;
+  $('#say2').innerHTML=`<span class="pop">🕯️ ${p.l}${lit.size<PR.length?` <span class="hint">(لسه ${PR.length-lit.size})</span>`:''}</span>`;
+  if(lit.size===PR.length&&!done[2]){$('#me').hidden=false;finish(2);}
+});
+
+/* ---------- 3: quiz ---------- */
+makeQuiz([
+  ['في <b>المجمع</b> بنفتكر مين؟',['أصحابنا في المدرسة','العدرا والقديسين','أبطال الكارتون'],1],
+  ['مين اللي عمّد يسوع في نهر الأردن؟',['مارجرجس','مارمرقس','يوحنا المعمدان'],2],
+  ['مين اللي بشّر مصر بيسوع؟',['مارمرقس','الملاك ميخائيل','مارجرجس'],0],
+  ['<b>الترحيم</b> يعني إيه؟',['بنطفي الشموع','بنرتّب الكراسي','بنصلي لأحبابنا اللي سبقونا للسما'],2],
+  ['في <b>الأواشي الصغار</b> بنصلي لإيه؟',['للأرض والزرع والمرضى','للعب والحلويات','لمحدش'],0]
+],'<p class="lead" style="text-align:center">شاطر! إحنا مش لوحدنا في القداس: العدرا والقديسين بيصلّوا معانا.</p><div class="verse">«لنا سحابة من الشهود مقدار هذه محيطة بنا»<span>عبرانيين 12: 1</span></div>',3);
+
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>

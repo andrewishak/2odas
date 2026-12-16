@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الإنجيل والعظة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: same "lit room" card system as lessons 1–4, on the purple ground of «قداس الكلمة»; the Gospel scene is the interactive surface. */
+:root{
+  color-scheme:dark;
+  --night:#1f1630; --night-2:#3b2556; --star:#ffe08a;
+  --room:#fff4d9; --room-2:#f6e3b4; --ink:#2c1a0b; --ink-soft:#6d4c2a;
+  --crust:#b97a2e; --ember:#ff7a3d; --gold:#d9a84e;
+  --ok:#2f9e6a; --no:#d9483b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif;
+  --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  --emoji:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--room);font-family:var(--body);font-size:18px;line-height:1.7;direction:rtl;
+  padding-block:18px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background-image:radial-gradient(circle at 85% 6%,rgba(255,224,138,.45) 0 40px,transparent 120px),linear-gradient(var(--night-2),var(--night) 60%);
+  background-attachment:fixed}
+.app{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.2;color:var(--star)}
+.brand small{display:block;font-family:var(--body);font-size:15px;font-weight:500;color:var(--room);opacity:.85}
+.dots{display:flex;gap:7px}
+.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--star);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--star)}
+.dots button.done{background:rgba(255,224,138,.45)}
+.card{background:var(--room);color:var(--ink);border-radius:26px;padding:18px clamp(14px,4vw,26px) 22px;box-shadow:0 0 0 5px rgba(242,193,78,.25),0 18px 50px rgba(0,0,0,.45);min-width:0}
+.card h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.25;margin:0 0 4px;text-wrap:balance}
+.card p{margin:0 0 10px}
+.lead{font-size:clamp(19px,4.6vw,23px);font-weight:700}
+.hint{color:var(--ink-soft);font-size:17px}
+.say{background:var(--room-2);border-radius:16px;padding:10px 16px;font-weight:700;font-size:clamp(18px,4.4vw,21px);min-height:58px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say b{color:#9c3d12}
+.verse{background:var(--ink);color:var(--star);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:clamp(20px,5vw,28px);line-height:1.5;text-align:center;margin-top:10px}
+.verse span{display:block;font-family:var(--body);font-size:15px;color:var(--room);opacity:.85}
+.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+@keyframes shake{20%,60%{transform:translateX(8px)}40%,80%{transform:translateX(-8px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.shake{animation:shake .4s}
+.scene{display:block;width:100%;height:auto;border-radius:18px;margin:8px 0 10px;touch-action:manipulation}
+.big{font-family:var(--display);font-size:clamp(22px,5.4vw,28px);border:0;border-radius:18px;padding:10px 26px 6px;background:var(--ember);color:#fff;cursor:pointer;box-shadow:0 5px 0 #b84a17;touch-action:manipulation;min-height:48px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #b84a17}
+.big:disabled{background:#c9b48a;box-shadow:none;cursor:default}
+.big.ready{animation:pulse 1s infinite}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav{display:flex;justify-content:space-between;gap:12px}
+nav button{font-family:var(--display);font-size:24px;border-radius:16px;border:3px solid var(--star);background:transparent;color:var(--star);padding:6px 26px 2px;cursor:pointer}
+nav button.go{background:var(--star);color:var(--night)}
+nav button:disabled{opacity:.3;cursor:default}
+nav button.ready{animation:pulse 1s infinite}
+.big:focus-visible,.opt:focus-visible,.book:focus-visible,.do:focus-visible,nav button:focus-visible,.dots button:focus-visible,[data-k]:focus-visible{outline:4px solid var(--night-2);outline-offset:3px}
+.counter{font-weight:800;color:var(--ink-soft);text-align:center;margin:-4px 0 8px}
+.me{margin-top:10px;background:#fff;border:3px dashed var(--ember);border-radius:16px;padding:10px 14px;font-weight:700;font-size:clamp(17px,4.2vw,20px)}
+
+/* 0: the Gospel scene */
+#church [data-k]{cursor:pointer}
+#church .ppl{transform:translateY(44px);transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+#church.up .ppl{transform:none}
+#church .ppl:nth-child(2n){transition-delay:.12s}
+#church .flame{opacity:0;transition:opacity .6s .5s}
+#church.up .flame{opacity:1}
+#church .flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.18) scaleX(.9)}}
+#church .smoke{animation:smoke 3s ease-in-out infinite}
+@keyframes smoke{50%{transform:translateY(-8px);opacity:.5}}
+#church .ring{opacity:0;transition:opacity .3s}
+#church .found .ring{opacity:1}
+#church .bubT{font-family:var(--display)}
+
+/* 1: stairs */
+.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-items:end;margin:8px 0 10px;padding:8px;background:linear-gradient(#efe0bf,#fbf3df);border-radius:18px}
+.st{border:3px dashed var(--crust);border-radius:12px 12px 4px 4px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:4px 2px;font-weight:800;font-size:clamp(12px,3.1vw,16px);line-height:1.2;text-align:center;color:#c9b48a}
+.st i{font-style:normal;font-family:var(--emoji);font-size:clamp(20px,5vw,28px);line-height:1.3}
+.st b{font-family:var(--display);font-weight:400;font-size:18px}
+.st.on{border-style:solid;border-color:var(--ok);background:#dff5e8;color:var(--ink)}
+.st.top.on{background:#ffe9a8;border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,168,78,.35)}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.book{border:0;border-radius:6px 16px 16px 6px;border-right:10px solid rgba(0,0,0,.22);color:#fff;font-family:var(--display);font-size:clamp(18px,4.6vw,23px);line-height:1.25;padding:10px 6px 6px;cursor:pointer;min-height:70px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.book i{display:block;font-style:normal;font-family:var(--emoji);font-size:24px}
+.book.ok{display:none}
+.st span{display:flex;flex-direction:column;align-items:center}
+.book.bad{background:var(--no)!important}
+
+/* 2: lectionary page */
+.lect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#7a1020;border-radius:18px;padding:8px;gap:4px;margin:8px 0 10px}
+.pg{background:#fffaf0;border-radius:10px;padding:10px;min-height:190px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:inset 0 0 0 2px #e6cf9b}
+.pg h3{margin:0;font-family:var(--display);font-weight:400;font-size:22px;color:#7a1020}
+.pg .txt{font-family:var(--display);font-size:clamp(18px,4.4vw,23px);line-height:1.45}
+.pg .who{display:block;font-family:var(--body);font-weight:800;font-size:14px;color:var(--ink-soft)}
+.pg .ans{color:#9c3d12}
+.pg .big{font-size:20px;padding:6px 16px 2px}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+.do{border:4px solid var(--crust);border-radius:18px;background:#fff;color:var(--ink);font-family:var(--body);font-weight:800;font-size:clamp(15px,4vw,19px);line-height:1.3;padding:8px;cursor:pointer;min-height:80px}
+.do i{display:block;font-style:normal;font-family:var(--emoji);font-size:28px}
+.do.ok{background:#dff5e8;border-color:var(--ok)}
+.do.bad{background:#fde3df;border-color:var(--no)}
+
+/* quiz */
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{font-family:var(--body);font-weight:800;font-size:clamp(19px,4.8vw,23px);padding:12px;border-radius:18px;border:4px solid var(--crust);background:#fff;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt.right{background:#dff5e8;border-color:var(--ok)}
+.opt.wrong{background:#fde3df;border-color:var(--no)}
+.stars{font-size:40px;text-align:center;letter-spacing:6px;color:var(--crust)}
+@media (max-width:480px){.lect{grid-template-columns:1fr}.pg{min-height:0}.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <a class="home" href="index.html" style="align-self:flex-start;color:var(--star);font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--star);border-radius:999px;padding:2px 14px">🏠 كل الدروس</a>
+  <header>
+    <div class="brand">الإنجيل والعظة<small>الدرس 16 من 25 · القداس خطوة خطوة · أسرة لوجوس</small></div>
+    <div class="dots" id="dots" aria-label="خطوات الدرس"></div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- 0: stand for the Gospel -->
+    <section data-step>
+      <h2>قفوا بخوف! 📖</h2>
+      <p class="lead">جه وقت أهم قراية: <b>الإنجيل</b>، كلام يسوع نفسه. <span class="hint">اسمع الشماس، واضغط «قوموا».</span></p>
+      <svg class="scene" id="church" viewBox="0 0 600 400" aria-label="الكنيسة وقت قراية الإنجيل"></svg>
+      <div class="row" id="upRow"><button class="big ready" id="up">🧍 قوموا</button></div>
+      <p class="counter" id="cnt0" hidden>لقيت 0 من 4</p>
+      <div class="say" id="say0" style="margin-top:10px">الشماس بيقول بصوت عالي: <b>«قفوا بخوف أمام الله لنسمع الإنجيل المقدس»</b></div>
+      <div class="verse" id="v0" hidden>«طوبى للذين يسمعون كلام الله ويحفظونه»<span>لوقا 11: 28</span></div>
+    </section>
+
+    <!-- 1: order the six readings -->
+    <section data-step hidden>
+      <h2>رتّب القرايات الست</h2>
+      <p class="lead">اطلع السلّم لحد الإنجيل! <span class="hint">اضغط على الكتب بالترتيب: مين بيتقري الأول؟</span></p>
+      <div class="stairs" id="stairs"></div>
+      <div class="books" id="books"></div>
+      <div class="say" id="say1">إيه أول قراية في قداس الكلمة؟</div>
+    </section>
+
+    <!-- 2: lectionary + sermon -->
+    <section data-step hidden>
+      <h2>أول الإنجيل وآخره، والعظة</h2>
+      <p class="lead">افتح كتاب القراءات. <span class="hint">اضغط على الزراير علشان تكشف الكلام.</span></p>
+      <div class="lect">
+        <div class="pg"><h3>في الأول</h3><div id="intro"><button class="big" id="bIntro">اكشف 👀</button></div></div>
+        <div class="pg"><h3>في الآخر</h3><div id="outro"><button class="big" id="bOutro">اكشف 👀</button></div></div>
+      </div>
+      <div id="sermon" hidden>
+        <p class="lead">🗣️ وبعد الإنجيل، أبونا بيشرحه لنا في <b>العظة</b>. <span class="hint">أعمل إيه وأنا بسمع العظة؟ اختار الحاجات الصح.</span></p>
+        <div class="dos" id="dos"></div>
+      </div>
+      <div class="say" id="say2">إيه اللي بنسمعه في أول الإنجيل؟</div>
+      <div class="me" id="me" hidden>❤️ <b>وأنا؟</b> القداس الجاي هاقف كويس وقت الإنجيل ومش هاتكلم. وهاحفظ <b>جملة واحدة</b> من الإنجيل أو العظة، وأحكيها لبابا وماما على الغدا.</div>
+    </section>
+
+    <!-- 3: quiz -->
+    <section data-step hidden>
+      <h2>مين فاكر؟</h2>
+      <div id="quiz"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="prev">السابق</button>
+    <button id="next" class="go">التالي</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- navigation ---------- */
+const steps=$$('[data-step]'), dots=$('#dots'), prev=$('#prev'), next=$('#next');
+const done=steps.map(()=>false); let cur=0;
+steps.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الخطوة '+(i+1));b.onclick=()=>go(i);dots.appendChild(b);});
+function go(n){
+  cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach((s,i)=>s.hidden=i!==cur);
+  [...dots.children].forEach((b,i)=>{b.className=i===cur?'on':(done[i]?'done':'');});
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'من الأول':'التالي';
+  next.classList.toggle('ready',done[cur]&&cur<steps.length-1);
+  const h='#s'+(cur+1); if(location.hash!==h){try{history.replaceState(null,'',h);}catch(e){}}
+  $('#card').classList.remove('pop'); void $('#card').offsetWidth; $('#card').classList.add('pop');
+}
+function finish(i){done[i]=true; if(i===cur) next.classList.toggle('ready',cur<steps.length-1);}
+prev.onclick=()=>go(cur-1);
+next.onclick=()=>go(cur===steps.length-1?0:cur+1);
+
+/* ---------- 0: the Gospel scene ---------- */
+function server(x,y,candle){ // deacon in white tunic, holding a candle
+  return `<g transform="translate(${x} ${y})">
+    <path d="M-34 130 L-26 34 Q0 20 26 34 L34 130 Z" fill="#fff" stroke="#d8ccb4" stroke-width="2"/>
+    <path d="M-22 36 L26 112" stroke="#c0392b" stroke-width="8" stroke-linecap="round"/>
+    <circle cy="6" r="26" fill="#d9a77a"/><path d="M-26 2 Q-24 -24 0 -22 Q24 -24 26 2 Q12 -10 0 -8 Q-12 -10 -26 2 Z" fill="#2a180c"/>
+    <circle cx="-9" cy="8" r="3" fill="#2c1a0b"/><circle cx="9" cy="8" r="3" fill="#2c1a0b"/><path d="M-6 18 Q0 22 6 18" stroke="#7a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    ${candle?`<g data-k="candle"><rect x="${candle*30-5}" y="-40" width="10" height="66" rx="3" fill="#fff8e1" stroke="#d6bd8e" stroke-width="2"/><rect x="${candle*30-14}" y="24" width="28" height="7" rx="3" fill="#d9a84e"/>
+      <g class="flame"><ellipse cx="${candle*30}" cy="-54" rx="16" ry="20" fill="#fff3b0" opacity=".5"/><path class="flick" d="M${candle*30} -66 Q${candle*30+8} -52 ${candle*30} -42 Q${candle*30-8} -52 ${candle*30} -66 Z" fill="#ffb347"/></g>
+      <circle class="ring" cx="${candle*30}" cy="-30" r="38" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/>
+      <rect x="${candle*30-26}" y="-76" width="52" height="110" fill="transparent"/></g>
+      <circle cx="${candle*30}" cy="34" r="8" fill="#d9a77a"/>`:''}
+  </g>`;
+}
+function person(x,hair,veil){ // seen from behind
+  return `<g class="ppl"><g transform="translate(${x} 0)">
+    <path d="M-44 420 Q-44 362 0 356 Q44 362 44 420 Z" fill="${veil?'#5b7fa8':'#8a5a3c'}"/>
+    <circle cy="334" r="26" fill="${veil?'#fff':hair}"/>
+    ${veil?'<path d="M-26 334 Q-30 370 -40 378 L40 378 Q30 370 26 334 Z" fill="#fff"/>':`<path d="M-24 342 Q-26 362 -18 360 M24 342 Q26 362 18 360" stroke="#d9a77a" stroke-width="6" fill="none"/>`}
+  </g></g>`;
+}
+const church=$('#church');
+church.innerHTML=`
+  <defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3270"/><stop offset="1" stop-color="#2a1d45"/></linearGradient></defs>
+  <rect width="600" height="400" fill="url(#wall)"/>
+  <rect y="300" width="600" height="100" fill="#cfb98e"/><path d="M0 300 H600" stroke="#a8925f" stroke-width="3"/>
+  <path d="M248 300 V150 Q300 88 352 150 V300 Z" fill="#7a1020" stroke="#d9a84e" stroke-width="5"/>
+  <path d="M300 160 V230 M274 186 H326" stroke="#d9a84e" stroke-width="6" stroke-linecap="round"/>
+  <g transform="translate(528 96)"><path d="M0 -96 V0" stroke="#a87a2a" stroke-width="2"/><path d="M-22 0 H22 L14 30 H-14 Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/><ellipse cy="-2" rx="10" ry="12" fill="#fff3b0" opacity=".8"/><path d="M0 -12 Q6 -4 0 4 Q-6 -4 0 -12 Z" fill="#ffb347"/></g>
+  <g data-k="censer">
+    <g transform="translate(86 158)">
+      <path d="M-30 142 L-22 34 Q0 20 22 34 L30 142 Z" fill="#fff" stroke="#d8ccb4" stroke-width="2"/>
+      <path d="M0 34 V142 M-18 70 H18" stroke="#d9a84e" stroke-width="6"/>
+      <circle cy="6" r="25" fill="#c99470"/><path d="M-27 4 Q-26 -30 0 -30 Q26 -30 27 4 Z" fill="#1c1410"/>
+      <path d="M-23 4 Q-24 50 0 54 Q24 50 23 4 Q16 24 0 24 Q-16 24 -23 4 Z" fill="#2a2420"/>
+      <circle cx="-9" cy="6" r="3" fill="#2c1a0b"/><circle cx="9" cy="6" r="3" fill="#2c1a0b"/>
+      <circle cx="30" cy="60" r="8" fill="#c99470"/>
+      <path d="M30 60 L44 118 M30 60 L56 118" stroke="#a87a2a" stroke-width="2"/>
+      <path d="M38 118 H62 Q62 138 50 140 Q38 138 38 118 Z" fill="#d9a84e" stroke="#a87a2a" stroke-width="2"/>
+      <g class="smoke" fill="#e8e1f2" opacity=".75"><circle cx="52" cy="104" r="7"/><circle cx="60" cy="90" r="9"/><circle cx="54" cy="72" r="11"/></g>
+      <circle class="ring" cx="50" cy="110" r="38" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/>
+      <rect x="-34" y="-34" width="110" height="180" fill="transparent"/>
+    </g>
+  </g>
+  ${server(188,170,1)}${server(412,170,-1)}
+  <g data-k="gospel">
+    <rect x="292" y="262" width="16" height="66" fill="#6d4320"/><rect x="266" y="322" width="68" height="10" rx="4" fill="#6d4320"/>
+    <path d="M250 250 L350 250 L340 272 L260 272 Z" fill="#8a5a2c"/>
+    <path d="M300 252 Q276 236 250 240 L254 252 Z M300 252 Q324 236 350 240 L346 252 Z" fill="#fffaf0" stroke="#d9a84e" stroke-width="2"/>
+    <path d="M300 238 V254" stroke="#d9a84e" stroke-width="2"/>
+    <path d="M276 240 v8 M272 244 h8 M324 240 v8 M320 244 h8" stroke="#c0392b" stroke-width="2"/>
+    <circle class="ring" cx="300" cy="258" r="56" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/>
+    <rect x="244" y="224" width="112" height="110" fill="transparent"/>
+  </g>
+  <g data-k="people">
+    ${person(60,'#2a180c')}${person(160,'#5a3a1e',1)}${person(255,'#1c1410')}${person(345,'#7a4a24')}${person(440,'#fff',1)}${person(540,'#2a180c')}
+    <rect y="372" width="600" height="28" fill="#8a5a2c"/><path d="M0 372 H600" stroke="#6d4320" stroke-width="4"/>
+    <rect class="ring" x="8" y="296" width="584" height="100" rx="20" fill="none" stroke="#ff7a3d" stroke-width="4" stroke-dasharray="8 6"/>
+  </g>
+  <g id="bubble"></g>`;
+const BUB={
+  deacon:{t:'«قفوا بخوف أمام الله لنسمع الإنجيل المقدس»',who:'الشماس',fill:'#fff',x:412,stroke:'#d9a84e'},
+  people:{t:'«المجد لك يا رب»',who:'الشعب كله',fill:'#dff5e8',x:300,stroke:'#2f9e6a'}
+};
+function bubble(k){
+  const b=BUB[k], w=k==='deacon'?540:300, x0=300-w/2, ty=k==='deacon'?330:372;
+  $('#bubble').innerHTML=`<g class="pop" style="transform-origin:300px 50px">
+    <path d="M${b.x-12} 82 L${b.x} ${k==='deacon'?150:104} L${b.x+14} 82 Z" fill="${b.fill}" stroke="${b.stroke}" stroke-width="3"/>
+    <rect x="${x0}" y="14" width="${w}" height="70" rx="30" fill="${b.fill}" stroke="${b.stroke}" stroke-width="4"/>
+    <path d="M${b.x-10} 80 H${b.x+12}" stroke="${b.fill}" stroke-width="6"/>
+    <text x="${x0+w-24}" y="38" font-size="15" font-weight="800" fill="#6d4c2a" font-family="Tahoma,sans-serif">${b.who}:</text>
+    <text class="bubT" x="300" y="70" text-anchor="middle" font-size="${k==='deacon'?23:28}" fill="#2c1a0b">${b.t}</text></g>`;
+}
+bubble('deacon');
+const INFO={
+  gospel:{t:'📖 ده <b>الإنجيل</b>: كلام <b>يسوع نفسه</b>. علشان كده هو أهم قراية في القداس، وآخر قراية.'},
+  candle:{t:'🕯️ الشمامسة ماسكين <b>شموع</b> منوّرة، علشان كلام يسوع <b>نور</b>: «سراج لرجلي كلامك ونور لسبيلي» (مزمور 119: 105).'},
+  censer:{t:'💨 أبونا بيرفع <b>البخور</b> قدام الإنجيل، علشان ده <b>يسوع نفسه</b> اللي بيكلّمنا.'},
+  people:{t:'🧍 كل الناس <b>واقفين</b> بخشوع، ساكتين ومركّزين، زي ما نقف قدام ملك. ومحدش بيتكلم ولا بيلعب.'}
+};
+const KEYS=Object.keys(INFO);
+let stood=false; const found=new Set();
+$('#up').onclick=()=>{
+  if(stood)return; stood=true;
+  church.classList.add('up'); bubble('people'); $('#upRow').hidden=true; $('#cnt0').hidden=false;
+  $('#say0').innerHTML='<span class="pop">الشعب وقف، والشموع نوّرت، وكلنا قلنا: <b>«المجد لك يا رب»</b> 🙏 <span class="hint">دلوقتي اضغط على حاجات في الصورة: فيه 4 أسرار.</span></span>';
+};
+function reveal(k){
+  if(!stood){$('#say0').innerHTML='استنى! 🤫 الشماس بيقول: <b>«قفوا بخوف أمام الله لنسمع الإنجيل المقدس»</b>. اضغط <b>«قوموا»</b> الأول.';$('#up').classList.add('shake');setTimeout(()=>$('#up').classList.remove('shake'),450);return;}
+  found.add(k);
+  $$('#church [data-k]').forEach(g=>g.classList.toggle('found',found.has(g.dataset.k)));
+  const left=KEYS.length-found.size;
+  $('#cnt0').textContent=`لقيت ${found.size} من 4`;
+  $('#say0').innerHTML=`<span class="pop">${INFO[k].t}${left?` <span class="hint">(لسه ${left})</span>`:''}</span>`;
+  if(!left){$('#v0').hidden=false;finish(0);}
+}
+church.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)reveal(t.dataset.k);});
+
+/* ---------- 1: order the six readings ---------- */
+const RD=[['✉️','البولس','#6b4fa0'],['🌍','الكاثوليكون','#2f7f8a'],['🔥','الإبركسيس','#c0532b'],['📜','السنكسار','#8a6a2c'],['🎶','المزمور','#3f7a3a'],['📖','الإنجيل','#a8323e']];
+const SHUF=[3,5,0,4,2,1]; let on=0;
+const RSAY=['','صح! رسايل بولس الرسول ✉️ وبعدها؟','صح! رسايل الرسل للكنيسة كلها 🌍 وبعدها؟','صح! أعمال الرسل 🔥 وبعدها؟','صح! حكايات القديسين 📜 وبعدها التسبحة… وبعدين؟','صح! المزمور بيجهّزنا 🎶 واللي فوق خالص؟'];
+function orderInit(){
+  on=0;
+  $('#stairs').innerHTML=RD.map((_,i)=>`<div class="st${i===5?' top':''}" style="height:${92+i*20}px"><b>${i+1}</b><span></span></div>`).join('');
+  $('#books').innerHTML=SHUF.map(i=>`<button class="book" data-i="${i}" style="background:${RD[i][2]}"><i>${RD[i][0]}</i>${RD[i][1]}</button>`).join('');
+  $('#say1').innerHTML='إيه أول قراية في قداس الكلمة؟';
+  $$('.book').forEach(t=>t.onclick=()=>{
+    const i=+t.dataset.i;
+    if(i===on){const st=$('#stairs').children[on];st.classList.add('on','pop');st.querySelector('span').innerHTML=`<i>${RD[i][0]}</i>${RD[i][1]}`;t.classList.add('ok');on++;
+      if(on===RD.length){$('#say1').innerHTML='<span class="pop">برافو! 🎉 وصلت لفوق: <b>الإنجيل</b> أعلى درجة، علشان ده كلام يسوع نفسه. <button class="big" id="oAgain" style="font-size:20px;padding:6px 16px 2px">تاني</button></span>';$('#oAgain').onclick=orderInit;finish(1);}
+      else $('#say1').innerHTML=RSAY[on];}
+    else{t.classList.add('bad','shake');setTimeout(()=>t.classList.remove('bad','shake'),450);$('#say1').innerHTML='لأ… فكّر تاني 🙂 <span class="hint">افتكر الدروس اللي فاتت.</span>';}
+  });
+}
+orderInit();
+
+/* ---------- 2: lectionary + sermon ---------- */
+let gotIn=false, gotOut=false;
+function lectCheck(){if(gotIn&&gotOut&&$('#sermon').hidden){$('#sermon').hidden=false;$('#say2').innerHTML='دلوقتي العظة 🗣️ اختار <b>حاجتين صح</b>.';}}
+$('#bIntro').onclick=()=>{gotIn=true;
+  $('#intro').innerHTML='<div class="pop"><span class="txt">«قفوا بخوف أمام الله لنسمع الإنجيل المقدس»</span><span class="who">الشماس</span><span class="txt ans">«المجد لك يا رب»</span><span class="who">الشعب</span></div>';
+  $('#say2').innerHTML='في الأول بنقف، وبنمجّد ربنا. '+(gotOut?'':'<span class="hint">وفي الآخر؟</span>');lectCheck();};
+$('#bOutro').onclick=()=>{gotOut=true;
+  $('#outro').innerHTML='<div class="pop"><span class="txt ans">«والمجد لله دائمًا»</span><span class="who">في آخر الإنجيل</span></div>';
+  $('#say2').innerHTML='الإنجيل بيبدأ بمجد ربنا، وبيخلص بمجد ربنا ✨ '+(gotIn?'':'<span class="hint">وفي الأول؟</span>');lectCheck();};
+const DOS=[['👀','أبص لأبونا وأسمع كويس',1,'صح! 👀 العظة هي أبونا بيشرح لنا الإنجيل علشان نفهمه ونعيشه.'],
+  ['💬','أتكلم مع صاحبي',0,'لأ… الكلام ده نكمّله بعد القداس 🙂'],
+  ['🎮','ألعب في الموبايل',0,'لأ… الموبايل مستني بره، ربنا بيكلّمني دلوقتي 🙂'],
+  ['🧠','أحفظ جملة وأحكيها في البيت',1,'صح! 🧠 كده الإنجيل مش هيفضل في الكنيسة بس، هيروح معايا البيت.']];
+$('#dos').innerHTML=DOS.map((d,i)=>`<button class="do" data-i="${i}"><i>${d[0]}</i>${d[1]}</button>`).join('');
+let good=0;
+$$('.do').forEach(b=>b.onclick=()=>{
+  const d=DOS[+b.dataset.i]; if(b.classList.contains('ok'))return;
+  if(d[2]){b.classList.add('ok','pop');good++;$('#say2').innerHTML=`<span class="pop">${d[3]}</span>`;if(good===2){$('#me').hidden=false;finish(2);}}
+  else{b.classList.add('bad','shake');setTimeout(()=>b.classList.remove('bad','shake'),450);$('#say2').innerHTML=d[3];}
+});
+
+/* ---------- 3: quiz ---------- */
+const QZ=[
+  ['الإنجيل هو كلام مين؟',['كلام يسوع نفسه','كلام الشماس','حكاية قديس'],0],
+  ['الشماس بيقول إيه قبل الإنجيل؟',['«قوموا نلعب»','«قفوا بخوف أمام الله لنسمع الإنجيل المقدس»','«اقعدوا»'],1],
+  ['الشعب بيرد بإيه؟',['«آمين يا رب»','«المجد لك يا رب»','«شكرًا»'],1],
+  ['إيه آخر قراية من القرايات الست؟',['البولس','السنكسار','الإنجيل'],2],
+  ['بعد الإنجيل أبونا بيشرحه في…',['العظة','الصلح','التناول'],0]
+];
+let qi=0; const qz=$('#quiz');
+function quiz(){
+  if(qi>=QZ.length){qz.innerHTML='<div class="stars pop">★ ★ ★ ★ ★</div><p class="lead" style="text-align:center">شاطر! المرة الجاية لما الشماس يقول «قفوا بخوف»، هتقف وتسمع بقلبك.</p><div class="verse">«طوبى للذين يسمعون كلام الله ويحفظونه»<span>لوقا 11: 28</span></div><div class="row" style="margin-top:14px"><button class="big" id="qAgain">العب تاني</button></div>';
+    $('#qAgain').onclick=()=>{qi=0;quiz();};finish(3);return;}
+  const q=QZ[qi];
+  qz.innerHTML=`<p class="hint">سؤال ${qi+1} من ${QZ.length}</p><p class="lead pop">${q[0]}</p><div class="opts">${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(+b.dataset.i===q[2]){b.classList.add('right');qz.querySelectorAll('.opt').forEach(x=>x.disabled=true);qi++;setTimeout(quiz,800);}
+    else{b.classList.add('wrong','shake');setTimeout(()=>b.classList.remove('shake'),450);}
+  });
+}
+quiz();
+
+/* ---------- start ---------- */
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);return m?+m[1]-1:0;}
+window.addEventListener('hashchange',()=>{const n=fromHash();if(n!==cur)go(n);});
+go(fromHash());
+})();
+</script>
+
+</body>
+</html>
